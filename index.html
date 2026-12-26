@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="বারাকাহ লাইফ হাব" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23fff'/%3E%3Ccircle cx='60' cy='60' r='53' fill='%230e5a4d' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M60 16A26 26 0 1 0 84 52A21 21 0 1 1 60 16Z' fill='%23fbbf24'/%3E%3Cpath d='M42 79L60 64L78 79V94H42Z' fill='%23fff'/%3E%3C/svg%3E" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
@@ -172,6 +173,9 @@
           </button>
           <button onclick="openRestoreModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600/80 hover:bg-blue-500 text-xs font-semibold flex items-center gap-1 transition" title="রিস্টোর">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>রিস্টোর</span>
+          </button>
+          <button id="pwa-install-btn" onclick="triggerPWAInstall()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-bold items-center gap-1 transition shadow-sm" title="অ্যাপ ইনস্টল করুন">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Install</span>
           </button>
           <button onclick="openGuideModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold flex items-center gap-1 transition shadow-sm" title="ব্যবহার ও ইনস্টল গাইড">
             <i data-lucide="help-circle" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">গাইড</span>
@@ -579,6 +583,7 @@ function getAmolDayLog(memberId = state.amol.activeMemberId, dateStr = state.amo
       salat: {
         Fajr: { sunnah: 0, farz: 'none', nafl: false },
         Dhuhr: { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false },
+        Jumuah: { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false },
         Asr: { sunnah: 0, farz: 'none', nafl: false },
         Maghrib: { farz: 'none', sunnah: 0, nafl: false },
         Isha: { sunnah: 0, farz: 'none', witr: false, nafl: false }
@@ -594,19 +599,29 @@ function getAmolDayLog(memberId = state.amol.activeMemberId, dateStr = state.amo
   return state.amol.logs[memberId][dateStr];
 }
 
+function isFridayDate(dateStr) {
+  try {
+    return new Date((dateStr || todayISO()) + 'T12:00:00').getDay() === 5;
+  } catch (e) { return false; }
+}
 function calcSalatSummary(log) {
   const s = log.salat;
-  const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  if (!s.Jumuah) s.Jumuah = { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false };
+  const useJumuah = (s.Jumuah && s.Jumuah.farz && s.Jumuah.farz !== 'none') || isFridayDate(state.amol.selectedDate);
+  const middayKey = (s.Jumuah.farz !== 'none') ? 'Jumuah' : 'Dhuhr';
+  const prayers = ['Fajr', middayKey, 'Asr', 'Maghrib', 'Isha'];
   let farz = 0, jamaat = 0, alone = 0, qaza = 0;
   prayers.forEach(p => {
-    const f = s[p].farz;
+    const f = (s[p] && s[p].farz) || 'none';
     if (f === 'jamaat') { farz++; jamaat++; }
     else if (f === 'alone') { farz++; alone++; }
     else if (f === 'qaza') { qaza++; }
   });
-  const sunnah = (s.Fajr.sunnah || 0) + (s.Dhuhr.sunnahPre || 0) + (s.Dhuhr.sunnahPost || 0) + (s.Asr.sunnah || 0) + (s.Maghrib.sunnah || 0) + (s.Isha.sunnah || 0);
+  const jSun = (s.Jumuah.sunnahPre || 0) + (s.Jumuah.sunnahPost || 0);
+  const dSun = (s.Dhuhr.sunnahPre || 0) + (s.Dhuhr.sunnahPost || 0);
+  const sunnah = (s.Fajr.sunnah || 0) + Math.max(dSun, jSun) + (s.Asr.sunnah || 0) + (s.Maghrib.sunnah || 0) + (s.Isha.sunnah || 0);
   const witr = s.Isha.witr ? 1 : 0;
-  return { farz, jamaat, alone, qaza, sunnah, witr };
+  return { farz, jamaat, alone, qaza, sunnah, witr, useJumuah };
 }
 
 function calcAmolDayCompletion(log) {
@@ -1221,9 +1236,11 @@ function renderAmolDashboard(log, sal, pct) {
 
 function renderAmolSalat(log, sal) {
   const s = log.salat;
+  if (!s.Jumuah) s.Jumuah = { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false };
   const rows = [
     { key: 'Fajr', title: 'Fajr (ফজর)', sunnahMax: 2, hasPrePost: false, hasWitr: false },
     { key: 'Dhuhr', title: 'Dhuhr (যোহর)', sunnahMax: 6, hasPrePost: true, hasWitr: false },
+    { key: 'Jumuah', title: "Jumu'ah (জুমু'আ)", sunnahMax: 8, hasPrePost: true, hasWitr: false, isJumuah: true },
     { key: 'Asr', title: 'Asr (আসর)', sunnahMax: 4, hasPrePost: false, hasWitr: false },
     { key: 'Maghrib', title: 'Maghrib (মাগরিব)', sunnahMax: 2, hasPrePost: false, hasWitr: false },
     { key: 'Isha', title: 'Isha (এশা)', sunnahMax: 4, hasPrePost: false, hasWitr: true }
@@ -1243,7 +1260,7 @@ function renderAmolSalat(log, sal) {
         ${rows.map(r => {
           const p = s[r.key];
           return `
-            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl border ${r.isJumuah ? 'border-amber-400 bg-amber-50/50 dark:bg-amber-950/20' : 'border-slate-200 dark:border-slate-700'} flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div class="font-bold text-sm min-w-[130px]">${r.title}</div>
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="text-slate-500 font-semibold">Farz:</span>
@@ -1256,7 +1273,7 @@ function renderAmolSalat(log, sal) {
                     ${[0,2,4].map(v => `<option value="${v}" ${p.sunnahPre==v?'selected':''}>Pre: ${v}</option>`).join('')}
                   </select>
                   <select onchange="setSalatSunnah('${r.key}','sunnahPost',this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
-                    ${[0,2].map(v => `<option value="${v}" ${p.sunnahPost==v?'selected':''}>Post: ${v}</option>`).join('')}
+                    ${(r.isJumuah ? [0,2,4] : [0,2]).map(v => `<option value="${v}" ${p.sunnahPost==v?'selected':''}>Post: ${v}</option>`).join('')}
                   </select>
                 ` : `
                   <span class="text-slate-500 font-semibold ml-2">Sunnah:</span>
@@ -2554,9 +2571,9 @@ function toggleAmolDeed(deed) {
   else log.deedsDone.push(deed);
   saveState(); renderApp();
 }
-function setSalatFarz(prayer, val) { getAmolDayLog().salat[prayer].farz = val; saveState(); renderApp(); }
-function setSalatSunnah(prayer, field, val) { getAmolDayLog().salat[prayer][field] = Number(val); saveState(); renderApp(); }
-function toggleSalatBool(prayer, field) { const p = getAmolDayLog().salat[prayer]; p[field] = !p[field]; saveState(); renderApp(); }
+function setSalatFarz(prayer, val) { const s = getAmolDayLog().salat; if (!s[prayer]) s[prayer] = { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false }; s[prayer].farz = val; saveState(); renderApp(); }
+function setSalatSunnah(prayer, field, val) { const s = getAmolDayLog().salat; if (!s[prayer]) s[prayer] = { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false }; s[prayer][field] = Number(val); saveState(); renderApp(); }
+function toggleSalatBool(prayer, field) { const s = getAmolDayLog().salat; if (!s[prayer]) s[prayer] = { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false }; s[prayer][field] = !s[prayer][field]; saveState(); renderApp(); }
 function addExtraPrayer(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -3575,7 +3592,8 @@ function mergeParsedBackup(parsed, forcedType = null) {
           state.amol.logs[mid][dateStr] = {
             salat: {
               Fajr: convertPrayer(sal.fajr),
-              Dhuhr: convertPrayer(sal.dhuhr || sal.jumuah, true, false),
+              Dhuhr: convertPrayer(sal.dhuhr, true, false),
+              Jumuah: convertPrayer(sal.jumuah, true, false),
               Asr: convertPrayer(sal.asr),
               Maghrib: convertPrayer(sal.maghrib),
               Isha: convertPrayer(sal.isha, false, true)
@@ -3722,6 +3740,36 @@ function downloadPWAIcon(size = 512) {
     a.download = `icon-${size}.png`;
     a.click();
     showToast(`icon-${size}.png ডাউনলোড হয়েছে`);
+  });
+}
+
+// --- Native PWA Install Prompt (beforeinstallprompt) ---
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) {
+    btn.classList.remove('hidden');
+    btn.classList.add('flex');
+  }
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
+  showToast('অ্যাপটি সফলভাবে ইনস্টল হয়েছে!');
+});
+function triggerPWAInstall() {
+  if (!deferredInstallPrompt) {
+    openGuideModal();
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('pwa-install-btn');
+    if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
   });
 }
 
