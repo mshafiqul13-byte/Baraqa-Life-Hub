@@ -9,9 +9,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="বারাকাহ লাইফ হাব" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23fff'/%3E%3Ccircle cx='60' cy='60' r='53' fill='%230e5a4d' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M60 16A26 26 0 1 0 84 52A21 21 0 1 1 60 16Z' fill='%23fbbf24'/%3E%3Cpath d='M42 79L60 64L78 79V94H42Z' fill='%23fff'/%3E%3C/svg%3E" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
-  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+  <link id="pwa-manifest-link" rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -166,8 +167,11 @@
           <button onclick="openBrandingModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="লোগো ও হেডার কাস্টমাইজ">
             <i data-lucide="palette" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">লোগো</span>
           </button>
-          <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="ব্যাকআপ ও রিস্টোর">
-            <i data-lucide="database" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">ব্যাকআপ</span>
+          <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="ব্যাকআপ">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i><span>ব্যাকআপ</span>
+          </button>
+          <button onclick="openRestoreModal()" class="px-2.5 py-1.5 rounded-lg bg-blue-600/80 hover:bg-blue-500 text-xs font-semibold flex items-center gap-1 transition" title="রিস্টোর">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>রিস্টোর</span>
           </button>
           <button onclick="openGuideModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold flex items-center gap-1 transition shadow-sm" title="ব্যবহার ও ইনস্টল গাইড">
             <i data-lucide="help-circle" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">গাইড</span>
@@ -2405,7 +2409,8 @@ function renderShonsharDebts() {
                 <div class="flex items-center gap-2">
                   <span class="font-extrabold text-sm">${formatBDT(x.amount)}</span>
                   <button onclick="toggleDebtSettled('${x.id}')" class="px-2.5 py-1 rounded-lg font-semibold ${x.settled ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white'}">${x.settled ? 'পরিশোধিত ✓' : 'পরিশোধ করুন'}</button>
-                  <button onclick="deleteDebt('${x.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  <button onclick="openEditDebtModal('${x.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg" title="এডিট করুন"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                  <button onclick="deleteDebt('${x.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg" title="মুছে ফেলুন"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                 </div>
               </div>
             `).join('')}
@@ -2760,6 +2765,55 @@ function addShonsharDebt(e) {
   saveState(); renderApp(); showToast('দেনা-পাওনা সেভ হয়েছে');
 }
 function toggleDebtSettled(id) { const d = state.shonshar.debts.find(x => x.id === id); if (d) d.settled = !d.settled; saveState(); renderApp(); }
+function openEditDebtModal(id) {
+  const x = state.shonshar.debts.find(d => d.id === id);
+  if (!x) return;
+  openModal('দেনা-পাওনা এডিট করুন', `
+    <form onsubmit="submitEditDebt(event, '${x.id}')" class="space-y-3 text-sm">
+      <label class="block text-xs font-semibold">ধরন
+        <select name="type" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold">
+          <option value="receivable" ${x.type==='receivable'?'selected':''}>পাওনা (আমি পাব)</option>
+          <option value="payable" ${x.type==='payable'?'selected':''}>দেনা (কাছে পাবে)</option>
+        </select>
+      </label>
+      <label class="block text-xs font-semibold">ব্যক্তি বা প্রতিষ্ঠানের নাম *
+        <input name="person" required value="${esc(x.person)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      </label>
+      <label class="block text-xs font-semibold">টাকার পরিমাণ *
+        <input name="amount" type="number" step="any" min="0.01" required value="${Number(x.amount)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+      </label>
+      <label class="block text-xs font-semibold">তারিখ *
+        <input name="date" type="date" required value="${esc(x.date)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      </label>
+      <label class="block text-xs font-semibold">বিবরণ / ফোন (ঐচ্ছিক)
+        <input name="note" value="${esc(x.note || '')}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      </label>
+      <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+        <input name="settled" type="checkbox" ${x.settled ? 'checked' : ''} class="accent-emerald-700 w-4 h-4" /> পরিশোধিত হিসেবে চিহ্নিত করুন
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">বাতিল</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold">আপডেট করুন</button>
+      </div>
+    </form>
+  `);
+}
+function submitEditDebt(e, id) {
+  e.preventDefault();
+  const x = state.shonshar.debts.find(d => d.id === id);
+  if (!x) return;
+  const fd = new FormData(e.target);
+  x.type = fd.get('type');
+  x.person = fd.get('person').trim();
+  x.amount = Number(fd.get('amount') || 0);
+  x.date = fd.get('date');
+  x.note = fd.get('note').trim();
+  x.settled = Boolean(fd.get('settled'));
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('দেনা-পাওনা আপডেট হয়েছে');
+}
 function deleteDebt(id) { state.shonshar.debts = state.shonshar.debts.filter(x => x.id !== id); saveState(); renderApp(); }
 
 // =========================================================================
@@ -3079,6 +3133,38 @@ function loadAllSampleData() {
   saveState(); renderApp(); showToast('তিনটি অ্যাপেই নমুনা ডেটা লোড হয়েছে!');
 }
 
+function openRestoreModal() {
+  openModal('ব্যাকআপ ফাইল রিস্টোর করুন', `
+    <div class="space-y-4 text-sm">
+      <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 space-y-2.5">
+        <p class="text-xs font-bold text-blue-900 dark:text-blue-300">১. একসাথে সিলেক্ট করে রিস্টোর (অটো-শনাক্তকরণ)</p>
+        <label class="w-full p-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i> ১টি বা একাধিক JSON ফাইল সিলেক্ট করুন
+          <input type="file" accept=".json" multiple onchange="restoreSmartJSONFiles(event)" class="hidden" />
+        </label>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300">একীভূত ব্যাকআপ ফাইল অথবা আগের ৩টি অ্যাপের ফাইল একসাথে সিলেক্ট করলে অটোমেটিক চিনে রিস্টোর হবে।</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 space-y-2.5">
+        <p class="text-xs font-bold text-amber-900 dark:text-amber-300">২. আলাদা আলাদাভাবে রিস্টোর করুন</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-400 text-emerald-800 dark:text-emerald-300 text-xs font-bold text-center cursor-pointer hover:bg-emerald-50">
+            🌙 আমল ট্র্যাকার JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'amol')" class="hidden" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-400 text-amber-800 dark:text-amber-300 text-xs font-bold text-center cursor-pointer hover:bg-amber-50">
+            ✦ সাদাকাহ ট্র্যাকার JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'sadaqah')" class="hidden" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-teal-400 text-teal-800 dark:text-teal-300 text-xs font-bold text-center cursor-pointer hover:bg-teal-50">
+            🏠 সংসারখাতা JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'shonshar')" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
 // --- Hijri Offset Control ---
 function adjustHijriOffset(delta) {
   const cur = typeof state.amol.hijriOffset === 'number' ? state.amol.hijriOffset : 0;
@@ -3089,64 +3175,437 @@ function adjustHijriOffset(delta) {
 }
 
 // --- Smart Individual & Multi-File JSON Import ---
-function mergeParsedBackup(parsed, forcedType = null) {
-  if (!parsed || typeof parsed !== 'object') return null;
+function unwrapBackupRoot(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) return obj.data;
+  if (obj.state && typeof obj.state === 'object' && !Array.isArray(obj.state)) return obj.state;
+  if (obj.backup && typeof obj.backup === 'object' && !Array.isArray(obj.backup)) return obj.backup;
+  return obj;
+}
 
-  // Case 1: Unified backup
+function showBackupKeysModal(fileName, parsed) {
+  const root = unwrapBackupRoot(parsed);
+  const sample = {};
+  Object.keys(root || {}).forEach(k => {
+    const v = root[k];
+    if (Array.isArray(v)) sample[k] = `Array(${v.length})` + (v.length ? ` sampleKeys=${Object.keys(v[0] || {}).slice(0,8).join(',')}` : '');
+    else if (v && typeof v === 'object') sample[k] = `Object(${Object.keys(v).slice(0,8).join(',')})`;
+    else sample[k] = typeof v;
+  });
+  const text = JSON.stringify(sample, null, 2);
+  openModal('ফাইলের স্ট্রাকচার পাওয়া গেছে (মিলেনি)', `
+    <div class="space-y-3 text-xs sm:text-sm">
+      <p class="text-slate-600 dark:text-slate-300"><b>${esc(fileName)}</b> ফাইলের ডেটা ফরম্যাটটি নতুন অ্যাপের সাথে সরাসরি মেলেনি। নিচের তথ্যটি কপি করে চ্যাটে পেস্ট করলে আমি আপনার হুবহু ফরম্যাট অনুযায়ী রিস্টোর কোড যুক্ত করে দেব:</p>
+      <pre class="p-3 rounded-xl bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto max-h-60">${esc(text)}</pre>
+      <button onclick="copyText(${JSON.stringify(text)})" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">এই স্ট্রাকচারটি কপি করুন</button>
+    </div>
+  `);
+}
+
+function mergeParsedBackup(parsed, forcedType = null) {
+  if (!parsed || typeof parsed !== 'object') return { ok: false, label: null, count: 0 };
+
+  // Case 1: Unified Barakah Life Hub backup
   if (!forcedType && parsed.amol && parsed.sadaqah && parsed.shonshar) {
     state = { ...createDefaultState(), ...parsed };
-    return 'একীভূত (সব ৩টি অ্যাপ)';
+    const total = (state.sadaqah.transactions?.length || 0) + (state.shonshar.transactions?.length || 0) + Object.keys(state.amol.logs || {}).length;
+    return { ok: true, label: 'একীভূত (সব ৩টি অ্যাপ)', count: total };
   }
 
-  const keys = Object.keys(parsed).map(k => k.toLowerCase());
+  const root = unwrapBackupRoot(parsed);
+
+  // Detect exact real backup schemas first
+  const isRealShonshar = !!(root.categories && !Array.isArray(root.categories) && (root.entries || root.denaPaona || root.accountTransfers));
+  const isRealSadaqah = !!(root.friday && root.institutions && root.transactions);
+  const isRealAmol = !!(root.memberData && root.members);
+
   const detected = forcedType || (
-    (parsed.institutions || parsed.fridaysPaid || keys.some(k => k.includes('sadaqah') || k.includes('friday'))) ? 'sadaqah' :
-    (parsed.wallets || parsed.savingsTx || parsed.debts || parsed.incomeCategories || parsed.expenseCategories) ? 'shonshar' :
-    (parsed.logs || parsed.duas || parsed.deeds || parsed.members || parsed.surahTargets) ? 'amol' : null
+    isRealShonshar ? 'shonshar' :
+    isRealSadaqah ? 'sadaqah' :
+    isRealAmol ? 'amol' :
+    (root.institutions || root.fridaysPaid || root.friday) ? 'sadaqah' :
+    (root.wallets || root.savingsTx || root.debts || root.denaPaona || root.entries) ? 'shonshar' :
+    (root.logs || root.dailyLogs || root.memberData || root.duas) ? 'amol' : null
   );
 
-  if (detected === 'amol') {
-    const def = createDefaultState().amol;
-    state.amol = {
-      ...state.amol,
-      ...parsed,
-      members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : state.amol.members,
-      deeds: Array.isArray(parsed.deeds) && parsed.deeds.length ? parsed.deeds : state.amol.deeds,
-      duas: Array.isArray(parsed.duas) && parsed.duas.length ? parsed.duas : state.amol.duas,
-      logs: parsed.logs && typeof parsed.logs === 'object' ? { ...state.amol.logs, ...parsed.logs } : state.amol.logs,
-      hijriOffset: typeof parsed.hijriOffset === 'number' ? parsed.hijriOffset : def.hijriOffset
-    };
-    return 'আমল ট্র্যাকার';
-  }
-
-  if (detected === 'sadaqah') {
-    state.sadaqah = {
-      ...state.sadaqah,
-      ...parsed,
-      categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : state.sadaqah.categories,
-      institutions: Array.isArray(parsed.institutions) && parsed.institutions.length ? parsed.institutions : state.sadaqah.institutions,
-      fridaysPaid: parsed.fridaysPaid && typeof parsed.fridaysPaid === 'object' ? { ...state.sadaqah.fridaysPaid, ...parsed.fridaysPaid } : state.sadaqah.fridaysPaid,
-      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : state.sadaqah.transactions
-    };
-    return 'সাদাকাহ ট্র্যাকার';
-  }
-
+  // =========================================================================
+  // 1) SHONSHAR KHATA (Exact real schema: shongsharkhata_backup_*.json)
+  // =========================================================================
   if (detected === 'shonshar') {
-    state.shonshar = {
-      ...state.shonshar,
-      ...parsed,
-      incomeCategories: Array.isArray(parsed.incomeCategories) && parsed.incomeCategories.length ? parsed.incomeCategories : state.shonshar.incomeCategories,
-      expenseCategories: Array.isArray(parsed.expenseCategories) && parsed.expenseCategories.length ? parsed.expenseCategories : state.shonshar.expenseCategories,
-      savingsCategories: Array.isArray(parsed.savingsCategories) && parsed.savingsCategories.length ? parsed.savingsCategories : state.shonshar.savingsCategories,
-      wallets: Array.isArray(parsed.wallets) && parsed.wallets.length ? parsed.wallets : state.shonshar.wallets,
-      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : state.shonshar.transactions,
-      savingsTx: Array.isArray(parsed.savingsTx) ? parsed.savingsTx : state.shonshar.savingsTx,
-      debts: Array.isArray(parsed.debts) ? parsed.debts : state.shonshar.debts
-    };
-    return 'সংসারখাতা';
+    let count = 0;
+    const catIdToName = {};
+    const accIdToName = {};
+    const savIdToName = {};
+
+    if (root.categories && !Array.isArray(root.categories)) {
+      if (Array.isArray(root.categories.income)) {
+        state.shonshar.incomeCategories = root.categories.income.map(c => {
+          catIdToName[c.id] = c.name;
+          return c.name;
+        });
+      }
+      if (Array.isArray(root.categories.expense)) {
+        state.shonshar.expenseCategories = root.categories.expense.map(c => {
+          catIdToName[c.id] = c.name;
+          return c.name;
+        });
+      }
+      if (Array.isArray(root.categories.savings)) {
+        state.shonshar.savingsCategories = root.categories.savings.map(c => {
+          savIdToName[c.id] = c.name;
+          return c.name;
+        });
+      }
+      if (Array.isArray(root.categories.accounts)) {
+        state.shonshar.wallets = root.categories.accounts.map(a => {
+          accIdToName[a.id] = a.name;
+          return a.name;
+        });
+      }
+    }
+
+    const defaultWallet = state.shonshar.wallets[0] || 'হাতে নগদ (Cash)';
+
+    // entries[]
+    const entries = Array.isArray(root.entries) ? root.entries : (Array.isArray(root.transactions) ? root.transactions : []);
+    if (entries.length) {
+      state.shonshar.transactions = entries.map(t => {
+        const isInc = String(t.type || '').toLowerCase() === 'income';
+        return {
+          id: t.id || uid('shtx'),
+          type: isInc ? 'income' : 'expense',
+          amount: Number(t.amount || 0),
+          category: t.category || catIdToName[t.categoryId] || (isInc ? 'বেতন' : 'অন্যান্য খরচ'),
+          wallet: t.wallet || accIdToName[t.accountId] || defaultWallet,
+          date: String(t.date || todayISO()).slice(0, 10),
+          note: t.note || ''
+        };
+      });
+      count += state.shonshar.transactions.length;
+    }
+
+    // savings[]
+    const savArr = Array.isArray(root.savings) ? root.savings : (Array.isArray(root.savingsTx) ? root.savingsTx : []);
+    if (savArr.length) {
+      state.shonshar.savingsTx = savArr.map(s => ({
+        id: s.id || uid('sav'),
+        type: String(s.action || s.type || 'deposit').toLowerCase().includes('with') ? 'withdraw' : 'deposit',
+        amount: Number(s.amount || 0),
+        category: s.category || savIdToName[s.categoryId] || state.shonshar.savingsCategories[0] || 'অন্যান্য সঞ্চয়',
+        date: String(s.date || todayISO()).slice(0, 10),
+        note: s.note || ''
+      }));
+      count += state.shonshar.savingsTx.length;
+    }
+
+    // accountTransfers[] -> apply directly to walletAdjustments
+    if (Array.isArray(root.accountTransfers) && root.accountTransfers.length) {
+      state.shonshar.walletAdjustments = {};
+      root.accountTransfers.forEach(tr => {
+        const fromW = accIdToName[tr.fromAccountId] || tr.fromAccountId;
+        const toW = accIdToName[tr.toAccountId] || tr.toAccountId;
+        const amt = Number(tr.amount || 0);
+        if (tr.mode === 'transfer' && fromW) {
+          state.shonshar.walletAdjustments[fromW] = Number(state.shonshar.walletAdjustments[fromW] || 0) - amt;
+        }
+        if (toW) {
+          state.shonshar.walletAdjustments[toW] = Number(state.shonshar.walletAdjustments[toW] || 0) + amt;
+        }
+      });
+      count += root.accountTransfers.length;
+    }
+
+    // denaPaona[]
+    const dpArr = Array.isArray(root.denaPaona) ? root.denaPaona : (Array.isArray(root.debts) ? root.debts : []);
+    if (dpArr.length) {
+      state.shonshar.debts = dpArr.map(d => {
+        const rt = String(d.type || '').toLowerCase();
+        const isPaona = rt === 'paona' || rt === 'receivable' || rt.includes('পাওনা');
+        return {
+          id: d.id || uid('dbt'),
+          type: isPaona ? 'receivable' : 'payable',
+          person: d.person || d.name || 'অজ্ঞাত',
+          amount: Number(d.amount || 0),
+          date: String(d.date || todayISO()).slice(0, 10),
+          note: d.note || '',
+          settled: Boolean(d.settled)
+        };
+      });
+      count += state.shonshar.debts.length;
+    }
+
+    // Jump month selector to latest transaction month
+    if (state.shonshar.transactions.length) {
+      const latest = state.shonshar.transactions.map(t => t.date).sort().reverse()[0];
+      if (latest) state.ui.shonsharMonth = latest.slice(0, 7);
+    }
+
+    return { ok: count > 0, label: 'সংসারখাতা', count };
   }
 
-  return null;
+  // =========================================================================
+  // 2) SADAQAH TRACKER (Exact real schema: sadaqah_tracker_backup_*.json)
+  // =========================================================================
+  if (detected === 'sadaqah') {
+    let count = 0;
+    const catIdToName = {};
+
+    if (Array.isArray(root.categories) && root.categories.length) {
+      state.sadaqah.categories = root.categories.map(c => {
+        if (typeof c === 'string') return { id: uid('cat'), name: c, color: '#10b981' };
+        catIdToName[c.id] = c.name;
+        return { id: c.id || uid('cat'), name: c.name, color: c.color || '#10b981' };
+      });
+      count += state.sadaqah.categories.length;
+    }
+
+    if (root.salary !== undefined) state.sadaqah.salary = Number(root.salary || 0);
+    if (root.percentage !== undefined) state.sadaqah.rate = Number(root.percentage || 2.5);
+    else if (root.rate !== undefined) state.sadaqah.rate = Number(root.rate || 2.5);
+    if (root.selectedYear) state.ui.sadaqahYear = Number(root.selectedYear);
+    if (typeof root.autoDeductInstitution === 'boolean') state.sadaqah.autoDeductInst = root.autoDeductInstitution;
+
+    // friday: { amount, autoDeduct, categoryId, payments: { "2026": { "2026-12-18": true } } }
+    if (root.friday && typeof root.friday === 'object') {
+      if (root.friday.amount !== undefined) state.sadaqah.fridayAmount = Number(root.friday.amount || 100);
+      if (typeof root.friday.autoDeduct === 'boolean') state.sadaqah.autoDeductFriday = root.friday.autoDeduct;
+      if (root.friday.categoryId && catIdToName[root.friday.categoryId]) {
+        state.sadaqah.fridayCategory = catIdToName[root.friday.categoryId];
+      }
+      if (root.friday.payments && typeof root.friday.payments === 'object') {
+        Object.keys(root.friday.payments).forEach(yr => {
+          const yrObj = root.friday.payments[yr];
+          if (yrObj && typeof yrObj === 'object') {
+            Object.keys(yrObj).forEach(dt => {
+              if (yrObj[dt]) { state.sadaqah.fridaysPaid[dt] = true; count++; }
+            });
+          }
+        });
+      }
+    } else if (root.fridaysPaid && typeof root.fridaysPaid === 'object') {
+      state.sadaqah.fridaysPaid = { ...state.sadaqah.fridaysPaid, ...root.fridaysPaid };
+      count += Object.keys(root.fridaysPaid).length;
+    }
+
+    // institutions: [{ id, name, monthlyAmount, categoryId, note, payments: { "2026": { "0": true } } }]
+    if (Array.isArray(root.institutions) && root.institutions.length) {
+      state.sadaqah.institutions = root.institutions.map(i => {
+        const paidMap = { ...(i.paid || {}) };
+        if (i.payments && typeof i.payments === 'object') {
+          Object.keys(i.payments).forEach(yr => {
+            const yrMap = i.payments[yr];
+            if (yrMap && typeof yrMap === 'object') {
+              Object.keys(yrMap).forEach(mIdxStr => {
+                const mNum = Number(mIdxStr) + 1;
+                if (!isNaN(mNum) && yrMap[mIdxStr]) {
+                  paidMap[`${yr}-${String(mNum).padStart(2, '0')}`] = true;
+                }
+              });
+            }
+          });
+        }
+        return {
+          id: i.id || uid('inst'),
+          name: i.name || 'প্রতিষ্ঠান',
+          category: i.category || catIdToName[i.categoryId] || 'মসজিদ ও মাদরাসা',
+          monthlyAmount: Number(i.monthlyAmount || 0),
+          note: i.note || '',
+          paid: paidMap
+        };
+      });
+      count += state.sadaqah.institutions.length;
+    }
+
+    // transactions: [{ id, type: 'deposit'|'disburse', amount, categoryId, date, note, linkedKey }]
+    if (Array.isArray(root.transactions) && root.transactions.length) {
+      state.sadaqah.transactions = root.transactions.map(t => {
+        const rt = String(t.type || '').toLowerCase();
+        const isInc = rt === 'deposit' || rt === 'income' || rt === 'in';
+        const date = String(t.date || todayISO()).slice(0, 10);
+        return {
+          id: t.id || uid('stx'),
+          type: isInc ? 'income' : 'expense',
+          amount: Number(t.amount || 0),
+          category: t.category || catIdToName[t.categoryId] || (isInc ? 'বেতন থেকে বরাদ্দ' : 'অন্যান্য'),
+          date,
+          month: t.month || date.slice(0, 7),
+          note: t.note || '',
+          sourceRef: t.linkedKey || t.sourceRef || ''
+        };
+      });
+      count += state.sadaqah.transactions.length;
+    }
+
+    return { ok: count > 0, label: 'সাদাকাহ ট্র্যাকার', count };
+  }
+
+  // =========================================================================
+  // 3) AMOL TRACKER (Exact real schema: amol-tracker-backup-*.json)
+  // =========================================================================
+  if (detected === 'amol') {
+    let count = 0;
+
+    if (Array.isArray(root.members) && root.members.length) {
+      state.amol.members = root.members.map(m => ({
+        id: m.id || uid('mem'),
+        name: m.name || 'Member',
+        relation: m.relation || 'Personal'
+      }));
+      state.amol.activeMemberId = root.activeMemberId || state.amol.members[0].id;
+      count += state.amol.members.length;
+    }
+
+    if (root.memberData && typeof root.memberData === 'object') {
+      const activeId = state.amol.activeMemberId;
+      const activeData = root.memberData[activeId] || root.memberData[Object.keys(root.memberData)[0]];
+
+      // Build deeds list from active member
+      const amolIdToTitle = {};
+      if (activeData && Array.isArray(activeData.amols) && activeData.amols.length) {
+        state.amol.deeds = activeData.amols.map(a => {
+          const title = typeof a === 'string' ? a : (a.title || a.name || a.id);
+          if (a && a.id) amolIdToTitle[a.id] = title;
+          return title;
+        });
+      }
+      // Also collect any custom amol IDs across members
+      Object.values(root.memberData).forEach(md => {
+        if (md && Array.isArray(md.amols)) {
+          md.amols.forEach(a => { if (a && a.id && a.title) amolIdToTitle[a.id] = a.title; });
+        }
+      });
+
+      // Duas
+      if (activeData && Array.isArray(activeData.duas) && activeData.duas.length) {
+        state.amol.duas = activeData.duas.map(d => ({
+          id: d.id || uid('dua'),
+          title: d.title || 'Dua',
+          category: d.category || 'Other',
+          arabic: d.arabic || '',
+          meaning: (d.translit ? d.translit + '\n' : '') + (d.meaning || '')
+        }));
+        count += state.amol.duas.length;
+      }
+
+      // Books
+      if (activeData && Array.isArray(activeData.books)) {
+        state.amol.books = activeData.books.map(b => ({
+          id: b.id || uid('bk'),
+          title: b.title || 'Book',
+          totalPages: Number(b.total || b.totalPages || 100),
+          readPages: Number(b.read || b.readPages || 0),
+          completed: Number(b.read || 0) >= Number(b.total || 1)
+        }));
+        count += state.amol.books.length;
+      }
+      if (activeData && activeData.booksMonthlyTarget) {
+        state.amol.bookTarget = {
+          targetBooks: Number(activeData.booksMonthlyTarget.books || 1),
+          targetPages: Number(activeData.booksMonthlyTarget.pages || 150)
+        };
+      }
+      if (activeData && typeof activeData.qazaFastingRemaining === 'number') {
+        state.amol.qazaRemaining = activeData.qazaFastingRemaining;
+      }
+      if (activeData && Array.isArray(activeData.customFastingTypes)) {
+        activeData.customFastingTypes.forEach(ft => {
+          const lbl = typeof ft === 'string' ? ft : ft.label;
+          if (lbl && !state.amol.fastingTypes.includes(lbl)) state.amol.fastingTypes.push(lbl);
+        });
+      }
+
+      // Quran Monthly Read/Hifz targets
+      if (activeData) {
+        const mergedTargets = [];
+        if (Array.isArray(activeData.quranMonthlyReadTargets)) {
+          activeData.quranMonthlyReadTargets.forEach(t => mergedTargets.push({
+            id: t.id || uid('st'), surah: t.surah, type: 'Reading',
+            targetAyahs: Number(t.target || 10), memorized: Number(t.done || 0),
+            status: Number(t.done || 0) >= Number(t.target || 1) ? 'Achieved (Succeeded)' : 'In Progress'
+          }));
+        }
+        if (Array.isArray(activeData.quranMonthlyHifzTargets)) {
+          activeData.quranMonthlyHifzTargets.forEach(t => mergedTargets.push({
+            id: t.id || uid('st'), surah: t.surah, type: 'Hifz',
+            targetAyahs: Number(t.target || 10), memorized: Number(t.done || 0),
+            status: Number(t.done || 0) >= Number(t.target || 1) ? 'Achieved (Succeeded)' : 'In Progress'
+          }));
+        }
+        if (activeData.hifz && activeData.hifz.surahName) {
+          mergedTargets.push({
+            id: 'hifz_main', surah: activeData.hifz.surahName, type: 'Hifz',
+            targetAyahs: Number(activeData.hifz.targetAyahs || 5),
+            memorized: Number(activeData.hifz.ayahsMemorized || 0),
+            status: activeData.hifz.status === 'achieved' ? 'Achieved (Succeeded)' : 'In Progress'
+          });
+        }
+        if (mergedTargets.length) state.amol.surahTargets = mergedTargets;
+      }
+
+      // Convert every member's daily records{}
+      Object.keys(root.memberData).forEach(mid => {
+        const md = root.memberData[mid];
+        if (!md || !md.records || typeof md.records !== 'object') return;
+        if (!state.amol.logs[mid]) state.amol.logs[mid] = {};
+
+        Object.keys(md.records).forEach(dateStr => {
+          const rec = md.records[dateStr] || {};
+          const sal = rec.salat || {};
+          const convertPrayer = (pObj = {}, isDhuhr = false, isIsha = false) => {
+            let farz = 'none';
+            if (pObj.Qaza) farz = 'qaza';
+            else if (pObj.Farz && pObj.jamaat) farz = 'jamaat';
+            else if (pObj.Farz) farz = 'alone';
+            const sunVal = (pObj.Sunnah || pObj['Sunnah (2)']) ? 2 : (pObj['Sunnah (4)'] ? 4 : 0);
+            if (isDhuhr) return { sunnahPre: pObj.sunnahChoice ? Number(pObj.sunnahChoice) : sunVal, farz, sunnahPost: pObj['Sunnah (2)'] ? 2 : 0, nafl: !!pObj.Nafl };
+            if (isIsha) return { sunnah: sunVal, farz, witr: !!(pObj.Witr || pObj['Witr (1)']), nafl: !!pObj.Nafl };
+            return { sunnah: sunVal, farz, nafl: !!pObj.Nafl };
+          };
+
+          const deedsDone = [];
+          if (rec.amols && typeof rec.amols === 'object') {
+            Object.keys(rec.amols).forEach(aid => {
+              if (rec.amols[aid]) deedsDone.push(amolIdToTitle[aid] || aid);
+            });
+          }
+
+          const ftRaw = String((rec.fasting && rec.fasting.type) || 'none').toLowerCase();
+          const fType = ftRaw === 'farz' ? 'Farz (Ramadan)' : ftRaw === 'nafl' ? 'Nafl Fast' : ftRaw === 'qaza' ? 'Qaza Fast' : 'No Fast';
+
+          state.amol.logs[mid][dateStr] = {
+            salat: {
+              Fajr: convertPrayer(sal.fajr),
+              Dhuhr: convertPrayer(sal.dhuhr || sal.jumuah, true, false),
+              Asr: convertPrayer(sal.asr),
+              Maghrib: convertPrayer(sal.maghrib),
+              Isha: convertPrayer(sal.isha, false, true)
+            },
+            extraDone: [],
+            deedsDone,
+            tasbih: { subhanallah: Number(rec.zikirCount || 0), alhamdulillah: 0, allahuakbar: 0, astaghfirullah: 0, durood: 0 },
+            fasting: { type: fType, note: (rec.fasting && rec.fasting.note) || '' },
+            quran: {
+              surah: (rec.study && rec.study.quranSurahName) || SURAHS[0],
+              pages: Number((rec.study && rec.study.quranPages) || 0),
+              ayahs: Number((rec.study && rec.study.quranAyahs) || 0),
+              note: (rec.study && rec.study.quranSurah) || ''
+            },
+            hadith: {
+              book: (rec.study && rec.study.hadithBookName) || HADITH_BOOKS[0],
+              count: Number((rec.study && rec.study.hadithCount) || 0),
+              ref: (rec.study && rec.study.hadithBook) || '',
+              note: (rec.study && rec.study.hadithNote) || ''
+            }
+          };
+          count++;
+        });
+      });
+    }
+
+    return { ok: count > 0, label: 'আমল ট্র্যাকার', count };
+  }
+
+  return { ok: false, label: null, count: 0 };
 }
 
 function restoreSingleAppBackup(e, appType) {
@@ -3157,11 +3616,11 @@ function restoreSingleAppBackup(e, appType) {
     try {
       const parsed = JSON.parse(reader.result);
       const res = mergeParsedBackup(parsed, appType);
-      if (res) {
+      if (res && res.ok) {
         saveState(); closeModal(); renderApp();
-        showToast(`${res} ব্যাকআপ সফলভাবে রিস্টোর হয়েছে`);
+        showToast(`${res.label} রিস্টোর সম্পন্ন (${res.count}টি আইটেম)`);
       } else {
-        showToast('ফাইলটি চেনা যায়নি', 'error');
+        showBackupKeysModal(file.name, parsed);
       }
     } catch (err) {
       showToast('JSON ফাইল পড়তে সমস্যা হয়েছে', 'error');
@@ -3174,21 +3633,26 @@ function restoreSmartJSONFiles(e) {
   const files = Array.from(e.target.files || []);
   if (!files.length) return;
   const results = [];
+  let unmatched = null;
   let pending = files.length;
   files.forEach(file => {
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        const label = mergeParsedBackup(parsed, null);
-        if (label) results.push(label);
+        const res = mergeParsedBackup(parsed, null);
+        if (res && res.ok) results.push(`${res.label} (${res.count})`);
+        else unmatched = { name: file.name, parsed };
       } catch (err) {}
       pending--;
       if (pending === 0) {
         if (results.length > 0) {
           saveState(); closeModal(); renderApp();
-          showToast('রিস্টোর সম্পন্ন: ' + [...new Set(results)].join(', '));
-        } else {
+          showToast('রিস্টোর সম্পন্ন: ' + results.join(', '));
+        }
+        if (unmatched) {
+          showBackupKeysModal(unmatched.name, unmatched.parsed);
+        } else if (results.length === 0) {
           showToast('কোনো সঠিক ব্যাকআপ ফাইল শনাক্ত করা যায়নি', 'error');
         }
       }
@@ -3217,25 +3681,15 @@ function generateLogoPngDataUrl(size, cb) {
 
 function setupDynamicPWA() {
   try {
-    generateLogoPngDataUrl(512, (png512) => {
+    // Only set custom apple-touch-icon if user uploaded a custom logo
+    if (state.branding && state.branding.customLogoDataUrl) {
       const appleLink = document.getElementById('pwa-apple-icon');
-      if (appleLink) appleLink.href = png512;
-      const manifest = {
-        name: state.branding.title || 'বারাকাহ লাইফ হাব',
-        short_name: 'বারাকাহ হাব',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0e5a4d',
-        theme_color: '#0e5a4d',
-        icons: [
-          { src: png512, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' });
-      const mLink = document.getElementById('pwa-manifest-link');
-      if (mLink) mLink.href = URL.createObjectURL(blob);
-    });
+      if (appleLink) appleLink.href = state.branding.customLogoDataUrl;
+    }
+    // Register Service Worker on GitHub Pages / HTTPS so Android Chrome installs a real WebAPK with app logo in Recent Apps
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   } catch (e) {}
 }
 
