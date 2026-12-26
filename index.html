@@ -1,0 +1,3278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বারাকাহ লাইফ হাব — আমল, সাদাকাহ ও সংসারখাতা</title>
+  <meta name="theme-color" content="#0e5a4d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="বারাকাহ লাইফ হাব" />
+  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23fff'/%3E%3Ccircle cx='60' cy='60' r='53' fill='%230e5a4d' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M60 16A26 26 0 1 0 84 52A21 21 0 1 1 60 16Z' fill='%23fbbf24'/%3E%3Cpath d='M42 79L60 64L78 79V94H42Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              deep: '#0a3640',
+              teal: '#114b54',
+              emerald: '#0e5a4d',
+              mint: '#f4f7f5',
+              gold: '#fbbf24',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --header-grad: linear-gradient(135deg, #0e5a4d 0%, #114b54 55%, #0a3640 100%);
+    }
+    html.dark {
+      --bg-page: #0b1619;
+      --bg-card: #132227;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: #1e353d;
+      --header-grad: linear-gradient(135deg, #08332c 0%, #0b2f36 55%, #061d23 100%);
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", Inter, system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    .header-gradient {
+      background: var(--header-grad);
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(10, 54, 64, 0.04);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .logo-connector {
+      height: 2px;
+      background: linear-gradient(90deg, rgba(251,191,36,0.35), rgba(251,191,36,0.95), rgba(251,191,36,0.35));
+    }
+    .tab-btn-active {
+      background-color: #0e5a4d;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(14, 90, 77, 0.28);
+    }
+    html.dark .tab-btn-active {
+      background-color: #147a68;
+    }
+    .tasbih-ring {
+      transition: stroke-dashoffset 0.2s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 no-print">
+    <div id="modal-box" class="card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative fade-in">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+        <button id="modal-close-btn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Unified Header -->
+  <header class="header-gradient text-white shadow-lg no-print sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
+      <!-- Top Row: Unified Logo + Brand + Connected 3-Logo Switcher + Utilities -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Unified 3-in-1 Crest -->
+        <button onclick="switchModule('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div id="header-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full p-0.5 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 shadow-md group-hover:scale-105 transition-transform">
+            <!-- Unified SVG Crest injected by JS -->
+          </div>
+          <div class="min-w-0">
+            <h1 id="brand-title-el" class="text-lg sm:text-xl font-bold leading-tight tracking-tight truncate">বারাকাহ লাইফ হাব</h1>
+            <p id="brand-subtitle-el" class="text-[11px] sm:text-xs text-amber-300 font-medium leading-tight truncate">আমল, সাদাকাহ ও সংসারখাতা — একীভূত সিস্টেম</p>
+            <p id="header-date-el" class="text-[10px] sm:text-[11px] text-emerald-100/90 mt-0.5 truncate"></p>
+          </div>
+        </button>
+
+        <!-- Connected 3-Logo Mini Emblem Strip (Desktop/Tablet) -->
+        <div class="hidden lg:flex items-center bg-white/10 border border-white/15 rounded-full px-2.5 py-1.5 backdrop-blur-sm">
+          <button onclick="switchModule('amol')" id="emblem-btn-amol" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all hover:bg-white/15" title="আমল ট্র্যাকার">
+            <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center border border-amber-300 shrink-0" id="mini-logo-amol"></span>
+            <span class="text-xs font-semibold">আমল</span>
+          </button>
+          <span class="w-5 logo-connector mx-0.5 rounded-full"></span>
+          <button onclick="switchModule('sadaqah')" id="emblem-btn-sadaqah" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all hover:bg-white/15" title="সাদাকাহ ট্র্যাকার">
+            <span class="w-6 h-6 rounded-full bg-emerald-800 flex items-center justify-center border border-amber-300 shrink-0" id="mini-logo-sadaqah"></span>
+            <span class="text-xs font-semibold">সাদাকাহ</span>
+          </button>
+          <span class="w-5 logo-connector mx-0.5 rounded-full"></span>
+          <button onclick="switchModule('shonshar')" id="emblem-btn-shonshar" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all hover:bg-white/15" title="সংসারখাতা">
+            <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center border border-teal-300 shrink-0" id="mini-logo-shonshar"></span>
+            <span class="text-xs font-semibold">সংসারখাতা</span>
+          </button>
+        </div>
+
+        <!-- Global Utilities -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="toggleDarkMode()" id="dark-mode-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="ডার্ক মোড">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">ডার্ক</span>
+          </button>
+          <button onclick="openBrandingModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="লোগো ও হেডার কাস্টমাইজ">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">লোগো</span>
+          </button>
+          <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1 transition" title="ব্যাকআপ ও রিস্টোর">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">ব্যাকআপ</span>
+          </button>
+          <button onclick="openGuideModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold flex items-center gap-1 transition shadow-sm" title="ব্যবহার ও ইনস্টল গাইড">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">গাইড</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Module Switcher Bar (Always single-line scrollable) -->
+      <nav class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="switchModule('home')" id="nav-mod-home" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> হোম হাব
+        </button>
+        <button onclick="switchModule('amol')" id="nav-mod-amol" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="moon-star" class="w-4 h-4"></i> আমল ট্র্যাকার
+        </button>
+        <button onclick="switchModule('sadaqah')" id="nav-mod-sadaqah" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="heart-handshake" class="w-4 h-4"></i> সাদাকাহ ট্র্যাকার
+        </button>
+        <button onclick="switchModule('shonshar')" id="nav-mod-shonshar" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="home" class="w-4 h-4"></i> সংসারখাতা
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 pb-6 pt-2 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <span id="brand-tagline-el">Daily Islamic Deeds, Charity &amp; Household Ledger — 100% Unified System</span>
+      <span>•</span>
+      <button onclick="openBackupModal()" class="underline hover:text-emerald-700 dark:hover:text-emerald-400">সব ডেটা আপনার ব্রাউজারে সংরক্ষিত (JSON ব্যাকআপ নিন)</button>
+    </div>
+  </footer>
+
+<script>
+// =========================================================================
+// 1. CONSTANTS, LOGO SVGs, 114 SURAHS, HADITH BOOKS, DEFAULTS
+// =========================================================================
+const STORAGE_KEY = 'barakah_life_hub_v1';
+
+const UNIFIED_CREST_SVG = `
+<svg viewBox="0 0 120 120" class="w-full h-full rounded-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified Barakah Logo">
+  <defs>
+    <linearGradient id="crestBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e5a4d"/>
+      <stop offset="55%" stop-color="#114b54"/>
+      <stop offset="100%" stop-color="#0a3640"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
+  <circle cx="60" cy="60" r="53" fill="url(#crestBg)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <!-- Sadaqah Rub-el-Hizb 8-pointed Star -->
+  <g transform="translate(60, 42)" fill="none" stroke="url(#goldGrad)" stroke-width="2">
+    <rect x="-13" y="-13" width="26" height="26" rx="2"/>
+    <rect x="-13" y="-13" width="26" height="26" rx="2" transform="rotate(45)"/>
+  </g>
+  <!-- Amol Crescent Moon -->
+  <path d="M 60 16 A 26 26 0 1 0 84 52 A 21 21 0 1 1 60 16 Z" fill="url(#goldGrad)"/>
+  <!-- Small inner star sparkle -->
+  <circle cx="60" cy="42" r="4" fill="#fde68a"/>
+  <!-- Amol Curved Green Leaves / Arch -->
+  <path d="M 22 76 Q 40 99 60 100 Q 43 86 29 68 Z" fill="#10b981" opacity="0.92"/>
+  <path d="M 98 76 Q 80 99 60 100 Q 77 86 91 68 Z" fill="#10b981" opacity="0.92"/>
+  <!-- Shonshar Khata House + Wallet Emblem -->
+  <g transform="translate(60, 77)">
+    <path d="M -18 2 L 0 -13 L 18 2 L 15 2 L 15 17 L -15 17 L -15 2 Z" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="-8" y="2" width="16" height="10" rx="2" fill="#0e5a4d"/>
+    <circle cx="4" cy="7" r="1.7" fill="#fbbf24"/>
+  </g>
+</svg>`;
+
+const MINI_SVG_AMOL = `
+<svg viewBox="0 0 40 40" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 21 7 A 12 12 0 1 0 32 23 A 9.5 9.5 0 1 1 21 7 Z" fill="#0e5a4d"/>
+  <polygon points="26,11 27.6,14.5 31.5,14.8 28.5,17.2 29.4,21 26,19 22.6,21 23.5,17.2 20.5,14.8 24.4,14.5" fill="#f59e0b"/>
+  <path d="M 8 28 Q 14 35 20 35 Q 15 30 11 25 Z" fill="#10b981"/>
+  <path d="M 32 28 Q 26 35 20 35 Q 25 30 29 25 Z" fill="#10b981"/>
+</svg>`;
+
+const MINI_SVG_SADAQAH = `
+<svg viewBox="0 0 40 40" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(20,20)" fill="none" stroke="#fbbf24" stroke-width="2">
+    <rect x="-9" y="-9" width="18" height="18" rx="1.5"/>
+    <rect x="-9" y="-9" width="18" height="18" rx="1.5" transform="rotate(45)"/>
+  </g>
+  <path d="M 20 12 A 7 7 0 1 0 26 22 A 5.5 5.5 0 1 1 20 12 Z" fill="#fde68a"/>
+</svg>`;
+
+const MINI_SVG_SHONSHAR = `
+<svg viewBox="0 0 40 40" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 6 20 L 20 8 L 34 20 L 30 20 L 30 33 L 10 33 L 10 20 Z" fill="#0f766e"/>
+  <rect x="14" y="19" width="12" height="8" rx="1.5" fill="#ffffff"/>
+  <circle cx="22.5" cy="23" r="1.4" fill="#f59e0b"/>
+</svg>`;
+
+const SURAHS = [
+  "1. Al-Fatihah","2. Al-Baqarah","3. Ali 'Imran","4. An-Nisa","5. Al-Ma'idah","6. Al-An'am","7. Al-A'raf","8. Al-Anfal","9. At-Tawbah","10. Yunus",
+  "11. Hud","12. Yusuf","13. Ar-Ra'd","14. Ibrahim","15. Al-Hijr","16. An-Nahl","17. Al-Isra","18. Al-Kahf","19. Maryam","20. Ta-Ha",
+  "21. Al-Anbya","22. Al-Hajj","23. Al-Mu'minun","24. An-Nur","25. Al-Furqan","26. Ash-Shu'ara","27. An-Naml","28. Al-Qasas","29. Al-'Ankabut","30. Ar-Rum",
+  "31. Luqman","32. As-Sajdah","33. Al-Ahzab","34. Saba","35. Fatir","36. Ya-Sin","37. As-Saffat","38. Sad","39. Az-Zumar","40. Ghafir",
+  "41. Fussilat","42. Ash-Shuraa","43. Az-Zukhruf","44. Ad-Dukhan","45. Al-Jathiyah","46. Al-Ahqaf","47. Muhammad","48. Al-Fath","49. Al-Hujurat","50. Qaf",
+  "51. Adh-Dhariyat","52. At-Tur","53. An-Najm","54. Al-Qamar","55. Ar-Rahman","56. Al-Waqi'ah","57. Al-Hadid","58. Al-Mujadila","59. Al-Hashr","60. Al-Mumtahanah",
+  "61. As-Saf","62. Al-Jumu'ah","63. Al-Munafiqun","64. At-Taghabun","65. At-Talaq","66. At-Tahrim","67. Al-Mulk","68. Al-Qalam","69. Al-Haqqah","70. Al-Ma'arij",
+  "71. Nuh","72. Al-Jinn","73. Al-Muzzammil","74. Al-Muddaththir","75. Al-Qiyamah","76. Al-Insan","77. Al-Mursalat","78. An-Naba","79. An-Nazi'at","80. 'Abasa",
+  "81. At-Takwir","82. Al-Infitar","83. Al-Mutaffifin","84. Al-Inshiqaq","85. Al-Buruj","86. At-Tariq","87. Al-A'la","88. Al-Ghashiyah","89. Al-Fajr","90. Al-Balad",
+  "91. Ash-Shams","92. Al-Layl","93. Ad-Duhaa","94. Ash-Sharh","95. At-Tin","96. Al-'Alaq","97. Al-Qadr","98. Al-Bayyinah","99. Az-Zalzalah","100. Al-'Adiyat",
+  "101. Al-Qari'ah","102. At-Takathur","103. Al-'Asr","104. Al-Humazah","105. Al-Fil","106. Quraysh","107. Al-Ma'un","108. Al-Kawthar","109. Al-Kafirun","110. An-Nasr",
+  "111. Al-Masad","112. Al-Ikhlas","113. Al-Falaq","114. An-Nas"
+];
+
+const HADITH_BOOKS = [
+  "Sahih al-Bukhari","Sahih Muslim","Sunan Abi Dawud","Jami at-Tirmidhi","Sunan an-Nasai","Sunan Ibn Majah",
+  "Muwatta Imam Malik","Musnad Ahmad","Riyad as-Salihin","Hisn al-Muslim","Al-Adab Al-Mufrad","Mishkat al-Masabih",
+  "Bulugh al-Maram","Shamail at-Tirmidhi","Arbaeen an-Nawawi","Sunan ad-Darimi","Sahih Ibn Hibban","Sunan al-Kubra",
+  "Other / Custom"
+];
+
+const DHIKR_LIST = [
+  { id: 'subhanallah', label: 'SubhanAllah', ar: 'سُبْحَانَ ٱللَّٰهِ', target: 33 },
+  { id: 'alhamdulillah', label: 'Alhamdulillah', ar: 'ٱلْحَمْدُ لِلَّٰهِ', target: 33 },
+  { id: 'allahuakbar', label: 'Allahu Akbar', ar: 'ٱللَّٰهُ أَكْبَرُ', target: 34 },
+  { id: 'astaghfirullah', label: 'Astaghfirullah', ar: 'أَسْتَغْفِرُ ٱللَّٰهَ', target: 100 },
+  { id: 'durood', label: 'Durood', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', target: 100 }
+];
+
+const DUA_CATEGORIES = [
+  "Morning & Evening","Daily Routine","Forgiveness & Istighfar","Protection","Rabbana Duas","Salat & Masnoon","Other"
+];
+
+const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function currentMonthKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+function formatBDT(n) {
+  const val = Math.round(Number(n) || 0);
+  return '৳ ' + val.toLocaleString('en-IN');
+}
+function getHijriDate(dateStr) {
+  const HIJRI_MONTHS = [
+    "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+    "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Sha'ban",
+    "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+  ];
+  try {
+    const parts = (dateStr || todayISO()).split('-').map(Number);
+    let y = parts[0], m = parts[1], d = parts[2];
+    const offset = (typeof state !== 'undefined' && state.amol && typeof state.amol.hijriOffset === 'number') ? state.amol.hijriOffset : 0;
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    let jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524;
+    jd += offset;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) + Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+    const hm = Math.floor((24 * l) / 709);
+    const hd = l - Math.floor((709 * hm) / 24);
+    const hy = 30 * n + j - 30;
+    return `${hd} ${HIJRI_MONTHS[hm - 1] || 'Rajab'} ${hy} AH`;
+  } catch (e) {
+    return '16 Rajab 1448 AH';
+  }
+}
+function getFridaysOfYear(year) {
+  const fridays = [];
+  const d = new Date(year, 0, 1);
+  while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
+  while (d.getFullYear() === year) {
+    fridays.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+    d.setDate(d.getDate() + 7);
+  }
+  return fridays;
+}
+function uid(prefix='id') {
+  return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+}
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+// =========================================================================
+// 2. INITIAL STATE FACTORY
+// =========================================================================
+function createDefaultState() {
+  return {
+    ui: {
+      module: 'home', // 'home' | 'amol' | 'sadaqah' | 'shonshar'
+      darkMode: false,
+      amolTab: 'dashboard',
+      amolProgressView: 'weekly',
+      amolDuaFilter: 'All',
+      sadaqahTab: 'dashboard',
+      sadaqahYear: new Date().getFullYear(),
+      sadaqahFridayFilter: 'all',
+      sadaqahTxSearch: '',
+      sadaqahTxType: 'all',
+      sadaqahTxCat: 'all',
+      shonsharTab: 'dashboard',
+      shonsharMonth: currentMonthKey(),
+      shonsharEntryType: 'expense',
+      shonsharTxFilter: 'all',
+      shonsharTxCat: 'all',
+      shonsharDebtType: 'all',
+      shonsharDebtStatus: 'all',
+    },
+    branding: {
+      title: 'বারাকাহ লাইফ হাব',
+      subtitle: 'আমল, সাদাকাহ ও সংসারখাতা — একীভূত সিস্টেম',
+      tagline: 'Daily Islamic Deeds, Charity & Household Ledger — 100% Unified System',
+      customLogoDataUrl: null
+    },
+    amol: {
+      selectedDate: todayISO(),
+      hijriOffset: 0,
+      activeMemberId: 'me',
+      soundOn: true,
+      selectedDhikr: 'subhanallah',
+      members: [
+        { id: 'me', name: 'Me', relation: 'Personal' }
+      ],
+      deeds: [
+        'Morning & Evening Adhkar',
+        '100x Istighfar',
+        'Daily Durood',
+        'Sadaqah / Charity',
+        'Serve & Check on Parents'
+      ],
+      fastingTypes: ['No Fast', 'Farz (Ramadan)', 'Nafl Fast', 'Qaza Fast'],
+      qazaRemaining: 0,
+      extraPrayers: [], // {id, name, duration, startDate}
+      surahTargets: [], // {id, surah, type: 'Reading'|'Hifz', targetAyahs, period, memorized, status}
+      hadithTargets: [], // {id, book, targetCount, readCount}
+      bookTarget: { targetBooks: 2, targetPages: 300 },
+      books: [], // {id, title, totalPages, readPages, completed}
+      duas: [
+        {
+          id: 'dua_rabbana',
+          category: 'Rabbana Duas',
+          title: 'Rabbana Atina Fid-Dunya',
+          arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+          meaning: 'হে আমাদের রব, আমাদেরকে দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদেরকে আগুনের আজাব থেকে রক্ষা করুন।'
+        },
+        {
+          id: 'dua_knowledge',
+          category: 'Daily Routine',
+          title: 'Dua for Beneficial Knowledge',
+          arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+          meaning: 'হে আল্লাহ, আমি আপনার কাছে উপকারী ইলম, পবিত্র রিজিক ও কবুলযোগ্য আমল প্রার্থনা করছি।'
+        }
+      ],
+      // logs[memberId][dateStr] = { salat: {...}, deedsDone: [], tasbih: {...}, fasting: {...}, quran: {...}, hadith: {...}, extraDone: [] }
+      logs: {}
+    },
+    sadaqah: {
+      salary: 50000,
+      rate: 2.5,
+      calcMonth: currentMonthKey(),
+      netMonth: currentMonthKey(),
+      autoDeductInst: true,
+      autoDeductFriday: true,
+      fridayAmount: 100,
+      fridayCategory: 'শুক্রবারের সাদাকা',
+      categories: [
+        { id: 'c1', name: 'গরীব ও অসহায়', color: '#10b981' },
+        { id: 'c2', name: 'এতিমখানা', color: '#0ea5e9' },
+        { id: 'c3', name: 'মসজিদ ও মাদরাসা', color: '#0e5a4d' },
+        { id: 'c4', name: 'চিকিৎসা সহায়তা', color: '#ef4444' },
+        { id: 'c5', name: 'খাদ্য বিতরণ', color: '#f59e0b' },
+        { id: 'c6', name: 'শিক্ষা সহায়তা', color: '#8b5cf6' },
+        { id: 'c7', name: 'শুক্রবারের সাদাকা', color: '#14b8a6' },
+        { id: 'c8', name: 'অন্যান্য', color: '#64748b' }
+      ],
+      institutions: [
+        { id: 'inst1', name: 'স্থানীয় জামে মসজিদ', category: 'মসজিদ ও মাদরাসা', monthlyAmount: 500, paid: {} },
+        { id: 'inst2', name: 'নুরানি মাদরাসা ও এতিমখানা', category: 'এতিমখানা', monthlyAmount: 1000, paid: {} }
+      ],
+      fridaysPaid: {}, // { '2026-01-02': true }
+      transactions: [] // { id, date, month, type: 'income'|'expense', category, amount, note, sourceRef }
+    },
+    shonshar: {
+      incomeCategories: ['বেতন', 'ব্যবসা', 'ভাড়া / অন্যান্য আয়', 'বোনাস / উপহার'],
+      expenseCategories: ['বাজার ও খাবার', 'বাড়ি ভাড়া', 'বিদ্যুৎ, গ্যাস ও ইন্টারনেট', 'যাতায়াত', 'চিকিৎসা ও ওষুধ', 'পড়াশোনা', 'কাপড় ও কেনাকাটা', 'অন্যান্য খরচ'],
+      savingsCategories: ['ডিপিএস (DPS)', 'জরুরি তহবিল', 'সঞ্চয়পত্র / স্বর্ণ', 'ভবিষ্যৎ ও সন্তান তহবিল', 'অন্যান্য সঞ্চয়'],
+      wallets: ['হাতে নগদ (Cash)', 'ব্যাংক অ্যাকাউন্ট', 'বিকাশ (bKash)', 'নগদ (Nagad)', 'অন্যান্য ওয়ালেট'],
+      walletAdjustments: {}, // { walletName: number }
+      transactions: [], // { id, type: 'income'|'expense', amount, category, wallet, date, note }
+      savingsTx: [], // { id, type: 'deposit'|'withdraw', amount, category, date, note }
+      debts: [] // { id, type: 'receivable'|'payable', person, amount, date, note, settled: false }
+    }
+  };
+}
+
+let state = loadState();
+let chartInstances = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    return {
+      ui: { ...def.ui, ...(parsed.ui || {}) },
+      branding: { ...def.branding, ...(parsed.branding || {}) },
+      amol: { ...def.amol, ...(parsed.amol || {}) },
+      sadaqah: { ...def.sadaqah, ...(parsed.sadaqah || {}) },
+      shonshar: { ...def.shonshar, ...(parsed.shonshar || {}) }
+    };
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage quota errors safely in sandbox
+  }
+}
+
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-700';
+  el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto fade-in`;
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  c.appendChild(el);
+  setTimeout(() => { el.remove(); }, 2800);
+}
+
+function destroyCharts() {
+  Object.values(chartInstances).forEach(ch => {
+    try { ch.destroy(); } catch (e) {}
+  });
+  chartInstances = {};
+}
+
+function openModal(title, htmlContent) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = htmlContent;
+  const ov = document.getElementById('modal-overlay');
+  ov.classList.remove('hidden');
+  ov.classList.add('flex');
+  if (window.lucide) lucide.createIcons();
+}
+
+function closeModal() {
+  const ov = document.getElementById('modal-overlay');
+  ov.classList.add('hidden');
+  ov.classList.remove('flex');
+}
+
+document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-overlay') closeModal();
+});
+
+// =========================================================================
+// 3. SOUND UTILITY (Web Audio Beep for Digital Tasbih)
+// =========================================================================
+function playTasbihBeep(done = false) {
+  if (!state.amol.soundOn) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = done ? 880 : 520;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (done ? 0.25 : 0.08));
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + (done ? 0.25 : 0.08));
+  } catch (e) {}
+}
+
+// =========================================================================
+// 4. HELPER CALCULATIONS FOR ALL 3 MODULES
+// =========================================================================
+function getAmolDayLog(memberId = state.amol.activeMemberId, dateStr = state.amol.selectedDate) {
+  if (!state.amol.logs[memberId]) state.amol.logs[memberId] = {};
+  if (!state.amol.logs[memberId][dateStr]) {
+    state.amol.logs[memberId][dateStr] = {
+      salat: {
+        Fajr: { sunnah: 0, farz: 'none', nafl: false },
+        Dhuhr: { sunnahPre: 0, farz: 'none', sunnahPost: 0, nafl: false },
+        Asr: { sunnah: 0, farz: 'none', nafl: false },
+        Maghrib: { farz: 'none', sunnah: 0, nafl: false },
+        Isha: { sunnah: 0, farz: 'none', witr: false, nafl: false }
+      },
+      extraDone: [],
+      deedsDone: [],
+      tasbih: { subhanallah: 0, alhamdulillah: 0, allahuakbar: 0, astaghfirullah: 0, durood: 0 },
+      fasting: { type: 'No Fast', note: '' },
+      quran: { surah: SURAHS[0], pages: 0, ayahs: 0, note: '' },
+      hadith: { book: HADITH_BOOKS[0], count: 0, ref: '', note: '' }
+    };
+  }
+  return state.amol.logs[memberId][dateStr];
+}
+
+function calcSalatSummary(log) {
+  const s = log.salat;
+  const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  let farz = 0, jamaat = 0, alone = 0, qaza = 0;
+  prayers.forEach(p => {
+    const f = s[p].farz;
+    if (f === 'jamaat') { farz++; jamaat++; }
+    else if (f === 'alone') { farz++; alone++; }
+    else if (f === 'qaza') { qaza++; }
+  });
+  const sunnah = (s.Fajr.sunnah || 0) + (s.Dhuhr.sunnahPre || 0) + (s.Dhuhr.sunnahPost || 0) + (s.Asr.sunnah || 0) + (s.Maghrib.sunnah || 0) + (s.Isha.sunnah || 0);
+  const witr = s.Isha.witr ? 1 : 0;
+  return { farz, jamaat, alone, qaza, sunnah, witr };
+}
+
+function calcAmolDayCompletion(log) {
+  const sal = calcSalatSummary(log);
+  const salatPct = (sal.farz / 5) * 100;
+  const deedsTotal = Math.max(1, state.amol.deeds.length);
+  const deedsDone = log.deedsDone.filter(d => state.amol.deeds.includes(d)).length;
+  const deedsPct = (deedsDone / deedsTotal) * 100;
+  const zikirTotal = Object.values(log.tasbih || {}).reduce((a, b) => a + b, 0);
+  const zikirPct = Math.min(100, (zikirTotal / 100) * 100);
+  const studyPct = Math.min(100, ((log.quran.pages || 0) * 25) + ((log.hadith.count || 0) * 25));
+  return Math.round((salatPct * 0.45) + (deedsPct * 0.25) + (zikirPct * 0.15) + (studyPct * 0.15));
+}
+
+function calcAmolTotals(memberId = state.amol.activeMemberId) {
+  const mLogs = state.amol.logs[memberId] || {};
+  const dates = Object.keys(mLogs);
+  let totalFasts = 0, totalQuranPages = 0, totalZikir = 0, streak = 0;
+  dates.forEach(d => {
+    const l = mLogs[d];
+    if (l.fasting && l.fasting.type && l.fasting.type !== 'No Fast') totalFasts++;
+    totalQuranPages += Number(l.quran?.pages || 0);
+    totalZikir += Object.values(l.tasbih || {}).reduce((a, b) => a + b, 0);
+  });
+  // Simple streak ending at selectedDate
+  const cur = new Date(state.amol.selectedDate + 'T12:00:00');
+  for (let i = 0; i < 365; i++) {
+    const key = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+    const l = mLogs[key];
+    if (l && calcAmolDayCompletion(l) > 0) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    } else break;
+  }
+  return { totalFasts, totalQuranPages, totalZikir, streak };
+}
+
+function calcSadaqahStats() {
+  const txs = state.sadaqah.transactions || [];
+  let totalIn = 0, totalOut = 0;
+  txs.forEach(t => {
+    if (t.type === 'income') totalIn += Number(t.amount || 0);
+    else totalOut += Number(t.amount || 0);
+  });
+  const balance = totalIn - totalOut;
+  const year = state.sadaqah.sadaqahYear || state.ui.sadaqahYear;
+  const monthlyCommitment = state.sadaqah.institutions.reduce((s, i) => s + Number(i.monthlyAmount || 0), 0);
+  let instPaidAmt = 0, instPaidCount = 0, instDueAmt = 0, instDueCount = 0;
+  state.sadaqah.institutions.forEach(inst => {
+    for (let m = 1; m <= 12; m++) {
+      const k = `${year}-${String(m).padStart(2, '0')}`;
+      if (inst.paid && inst.paid[k]) { instPaidAmt += Number(inst.monthlyAmount || 0); instPaidCount++; }
+      else { instDueAmt += Number(inst.monthlyAmount || 0); instDueCount++; }
+    }
+  });
+  const fridays = getFridaysOfYear(year);
+  let friPaidCount = 0;
+  fridays.forEach(f => { if (state.sadaqah.fridaysPaid[f]) friPaidCount++; });
+  const friTarget = fridays.length * Number(state.sadaqah.fridayAmount || 0);
+  const friPaidAmt = friPaidCount * Number(state.sadaqah.fridayAmount || 0);
+  const monthlyAllocated = Math.round((Number(state.sadaqah.salary || 0) * Number(state.sadaqah.rate || 0)) / 100);
+  return {
+    totalIn, totalOut, balance, monthlyCommitment, monthlyAllocated,
+    instCount: state.sadaqah.institutions.length,
+    instPaidAmt, instPaidCount, instDueAmt, instDueCount,
+    friTotal: fridays.length, friPaidCount, friTarget, friPaidAmt, friDueAmt: friTarget - friPaidAmt
+  };
+}
+
+function calcSadaqahMonthlyCarry(year) {
+  const rows = [];
+  let prevCarry = 0;
+  for (let m = 1; m <= 12; m++) {
+    const mk = `${year}-${String(m).padStart(2, '0')}`;
+    const due = state.sadaqah.transactions
+      .filter(t => t.type === 'income' && (t.month || t.date.slice(0, 7)) === mk)
+      .reduce((s, t) => s + Number(t.amount || 0), 0);
+    const paid = state.sadaqah.transactions
+      .filter(t => t.type === 'expense' && (t.month || t.date.slice(0, 7)) === mk)
+      .reduce((s, t) => s + Number(t.amount || 0), 0);
+    const net = due - paid;
+    const closing = prevCarry + net;
+    rows.push({ monthIndex: m, mk, name: BN_MONTHS[m - 1], prevCarry, due, paid, net, closing });
+    prevCarry = closing;
+  }
+  return rows;
+}
+
+function calcShonsharMonthStats(monthKey) {
+  const txs = state.shonshar.transactions.filter(t => t.date.slice(0, 7) === monthKey);
+  const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const balance = income - expense;
+  const pct = income > 0 ? Math.min(999, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
+  return { income, expense, balance, pct, txs };
+}
+
+function calcShonsharWallets() {
+  const map = {};
+  state.shonshar.wallets.forEach(w => { map[w] = Number(state.shonshar.walletAdjustments[w] || 0); });
+  state.shonshar.transactions.forEach(t => {
+    const w = t.wallet || state.shonshar.wallets[0];
+    if (!(w in map)) map[w] = 0;
+    if (t.type === 'income') map[w] += Number(t.amount || 0);
+    else map[w] -= Number(t.amount || 0);
+  });
+  return map;
+}
+
+function calcShonsharSavings(monthKey) {
+  let total = 0, monthNet = 0;
+  const byCat = {};
+  state.shonshar.savingsCategories.forEach(c => { byCat[c] = 0; });
+  state.shonshar.savingsTx.forEach(t => {
+    const amt = t.type === 'deposit' ? Number(t.amount || 0) : -Number(t.amount || 0);
+    total += amt;
+    if (!(t.category in byCat)) byCat[t.category] = 0;
+    byCat[t.category] += amt;
+    if (t.date.slice(0, 7) === monthKey) monthNet += amt;
+  });
+  return { total, monthNet, byCat };
+}
+
+function calcShonsharDebts() {
+  let receivable = 0, payable = 0;
+  state.shonshar.debts.filter(d => !d.settled).forEach(d => {
+    if (d.type === 'receivable') receivable += Number(d.amount || 0);
+    else payable += Number(d.amount || 0);
+  });
+  return { receivable, payable, net: receivable - payable };
+}
+
+// =========================================================================
+// 5. CORE HEADER & MODULE SWITCHING
+// =========================================================================
+function applyThemeAndBrand() {
+  if (state.ui.darkMode) document.documentElement.classList.add('dark');
+  else document.documentElement.classList.remove('dark');
+
+  const logoWrap = document.getElementById('header-logo-container');
+  if (state.branding.customLogoDataUrl) {
+    logoWrap.innerHTML = `<img src="${state.branding.customLogoDataUrl}" alt="Logo" class="w-full h-full object-cover rounded-full bg-white" />`;
+  } else {
+    logoWrap.innerHTML = UNIFIED_CREST_SVG;
+  }
+  const miniAmol = document.getElementById('mini-logo-amol');
+  const miniSad = document.getElementById('mini-logo-sadaqah');
+  const miniShon = document.getElementById('mini-logo-shonshar');
+  if (miniAmol) miniAmol.innerHTML = MINI_SVG_AMOL;
+  if (miniSad) miniSad.innerHTML = MINI_SVG_SADAQAH;
+  if (miniShon) miniShon.innerHTML = MINI_SVG_SHONSHAR;
+
+  document.getElementById('brand-title-el').textContent = state.branding.title;
+  document.getElementById('brand-subtitle-el').textContent = state.branding.subtitle;
+  document.getElementById('brand-tagline-el').textContent = state.branding.tagline;
+
+  const dStr = todayISO();
+  const prettyEn = new Date(dStr + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  document.getElementById('header-date-el').textContent = `${prettyEn} • ${getHijriDate(dStr)}`;
+
+  const dmBtn = document.getElementById('dark-mode-btn');
+  if (dmBtn) {
+    dmBtn.innerHTML = state.ui.darkMode
+      ? `<i data-lucide="sun" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">লাইট</span>`
+      : `<i data-lucide="moon" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">ডার্ক</span>`;
+  }
+
+  ['home', 'amol', 'sadaqah', 'shonshar'].forEach(m => {
+    const btn = document.getElementById('nav-mod-' + m);
+    if (!btn) return;
+    if (state.ui.module === m) {
+      btn.className = 'whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow-sm transition flex items-center gap-1.5';
+    } else {
+      btn.className = 'whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5';
+    }
+    const emb = document.getElementById('emblem-btn-' + m);
+    if (emb) {
+      emb.classList.toggle('ring-2', state.ui.module === m);
+      emb.classList.toggle('ring-amber-300', state.ui.module === m);
+      emb.classList.toggle('bg-white/20', state.ui.module === m);
+    }
+  });
+}
+
+function switchModule(mod, subTab = null) {
+  state.ui.module = mod;
+  if (subTab) {
+    if (mod === 'amol') state.ui.amolTab = subTab;
+    if (mod === 'sadaqah') state.ui.sadaqahTab = subTab;
+    if (mod === 'shonshar') state.ui.shonsharTab = subTab;
+  }
+  saveState();
+  renderApp();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleDarkMode() {
+  state.ui.darkMode = !state.ui.darkMode;
+  saveState();
+  renderApp();
+}
+
+function renderApp() {
+  destroyCharts();
+  applyThemeAndBrand();
+  const main = document.getElementById('app-main');
+  if (state.ui.module === 'home') main.innerHTML = renderHomeHub();
+  else if (state.ui.module === 'amol') main.innerHTML = renderAmolModule();
+  else if (state.ui.module === 'sadaqah') main.innerHTML = renderSadaqahModule();
+  else if (state.ui.module === 'shonshar') main.innerHTML = renderShonsharModule();
+
+  if (window.lucide) lucide.createIcons();
+  initChartsForCurrentView();
+}
+
+// =========================================================================
+// 6. HOME HUB (Unified Dashboard + 3-Logo Connected System Showcase)
+// =========================================================================
+function renderHomeHub() {
+  const amolLog = getAmolDayLog();
+  const sal = calcSalatSummary(amolLog);
+  const amolPct = calcAmolDayCompletion(amolLog);
+  const amolTotals = calcAmolTotals();
+  const sad = calcSadaqahStats();
+  const shon = calcShonsharMonthStats(state.ui.shonsharMonth);
+  const sav = calcShonsharSavings(state.ui.shonsharMonth);
+  const debt = calcShonsharDebts();
+
+  return `
+  <div class="space-y-6 fade-in">
+    <!-- Hero Unified 3-Logo Showcase -->
+    <div class="card p-5 sm:p-6 header-gradient text-white border-0 overflow-hidden relative">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="w-24 h-24 shrink-0 rounded-full p-1 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 shadow-xl">
+            ${state.branding.customLogoDataUrl ? `<img src="${state.branding.customLogoDataUrl}" class="w-full h-full object-cover rounded-full bg-white" />` : UNIFIED_CREST_SVG}
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-1.5">একীভূত ৩-ইন-১ লোগো ও অ্যাপ সিস্টেম</span>
+            <h2 class="text-2xl sm:text-3xl font-bold">${esc(state.branding.title)}</h2>
+            <p class="text-sm text-emerald-100 mt-1 max-w-xl">দৈনিক ইবাদত ও আমল, সাদাকাহ ও প্রতিষ্ঠান ট্র্যাকিং, এবং সংসারের আয়-ব্যয়, সেভিংস ও দেনা-পাওনার সকল ফিচার এক জায়গায়।</p>
+          </div>
+        </div>
+
+        <!-- Connected 3-Emblem System Diagram -->
+        <div class="flex items-center bg-white/10 border border-white/20 rounded-2xl p-3 gap-2 backdrop-blur-sm">
+          <button onclick="switchModule('amol')" class="flex flex-col items-center gap-1 px-2 py-1 rounded-xl hover:bg-white/15 transition">
+            <div class="w-11 h-11 rounded-full bg-white border-2 border-amber-300 flex items-center justify-center shadow">${MINI_SVG_AMOL}</div>
+            <span class="text-[11px] font-semibold">আমল</span>
+          </button>
+          <div class="w-6 logo-connector rounded-full"></div>
+          <button onclick="switchModule('sadaqah')" class="flex flex-col items-center gap-1 px-2 py-1 rounded-xl hover:bg-white/15 transition">
+            <div class="w-11 h-11 rounded-full bg-emerald-900 border-2 border-amber-300 flex items-center justify-center shadow">${MINI_SVG_SADAQAH}</div>
+            <span class="text-[11px] font-semibold">সাদাকাহ</span>
+          </button>
+          <div class="w-6 logo-connector rounded-full"></div>
+          <button onclick="switchModule('shonshar')" class="flex flex-col items-center gap-1 px-2 py-1 rounded-xl hover:bg-white/15 transition">
+            <div class="w-11 h-11 rounded-full bg-white border-2 border-teal-300 flex items-center justify-center shadow">${MINI_SVG_SHONSHAR}</div>
+            <span class="text-[11px] font-semibold">সংসারখাতা</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/15">
+        <button onclick="loadAllSampleData()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> নমুনা ডেটা লোড করুন (টেস্ট করতে)
+        </button>
+        <button onclick="openBrandingModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i> লোগো পরিবর্তন / কাস্টমাইজ
+        </button>
+        <button onclick="openBackupModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> একীভূত JSON ব্যাকআপ
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Module Overview Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Amol Tracker Card -->
+      <div class="card p-5 flex flex-col justify-between border-t-4 border-t-emerald-600">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-emerald-50 border border-amber-400 flex items-center justify-center">${MINI_SVG_AMOL}</div>
+              <div>
+                <h3 class="font-bold text-base">আমল ট্র্যাকার</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">৭টি ট্যাব • দৈনিক ইবাদত</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">${amolPct}%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">ফরজ নামাজ</p>
+              <p class="font-bold text-lg text-emerald-700 dark:text-emerald-400">${sal.farz}/5</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">স্ট্রিক (Streak)</p>
+              <p class="font-bold text-lg text-amber-600 dark:text-amber-400">${amolTotals.streak} দিন</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">কুরআন পৃষ্ঠা</p>
+              <p class="font-bold text-lg">${amolTotals.totalQuranPages}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট জিকির</p>
+              <p class="font-bold text-lg">${amolTotals.totalZikir}</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchModule('amol','dashboard')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition">ওপেন করুন</button>
+          <button onclick="switchModule('amol','salat')" class="py-2 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:opacity-80">নামাজ</button>
+          <button onclick="switchModule('amol','study')" class="py-2 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:opacity-80">স্টাডি</button>
+        </div>
+      </div>
+
+      <!-- Sadaqah Tracker Card -->
+      <div class="card p-5 flex flex-col justify-between border-t-4 border-t-amber-500">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-emerald-900 border border-amber-400 flex items-center justify-center">${MINI_SVG_SADAQAH}</div>
+              <div>
+                <h3 class="font-bold text-base">সাদাকাহ ট্র্যাকার</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">৫টি ট্যাব • দান ও প্রতিষ্ঠান</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${sad.instCount} প্রতিষ্ঠান</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">বর্তমান ব্যালেন্স</p>
+              <p class="font-bold text-lg text-emerald-700 dark:text-emerald-400">${formatBDT(sad.balance)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">মাসিক বরাদ্দ</p>
+              <p class="font-bold text-lg text-amber-600 dark:text-amber-400">${formatBDT(sad.monthlyAllocated)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">প্রতিষ্ঠানে বাকি</p>
+              <p class="font-bold text-lg text-rose-600 dark:text-rose-400">${formatBDT(sad.instDueAmt)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">শুক্রবার সাদাকা</p>
+              <p class="font-bold text-lg">${sad.friPaidCount}/${sad.friTotal}</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchModule('sadaqah','dashboard')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition">ওপেন করুন</button>
+          <button onclick="switchModule('sadaqah','institutions')" class="py-2 px-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-semibold hover:opacity-80">প্রতিষ্ঠান</button>
+          <button onclick="switchModule('sadaqah','friday')" class="py-2 px-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-semibold hover:opacity-80">শুক্রবার</button>
+        </div>
+      </div>
+
+      <!-- Shonshar Khata Card -->
+      <div class="card p-5 flex flex-col justify-between border-t-4 border-t-teal-600">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-teal-50 border border-teal-500 flex items-center justify-center">${MINI_SVG_SHONSHAR}</div>
+              <div>
+                <h3 class="font-bold text-base">সংসারখাতা</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">৭টি ট্যাব • আয়-ব্যয় ও সেভিংস</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">${shon.pct}% ব্যয়</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট আয় (মাসিক)</p>
+              <p class="font-bold text-lg text-emerald-700 dark:text-emerald-400">${formatBDT(shon.income)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট ব্যয় (মাসিক)</p>
+              <p class="font-bold text-lg text-rose-600 dark:text-rose-400">${formatBDT(shon.expense)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট সেভিংস</p>
+              <p class="font-bold text-lg text-teal-700 dark:text-teal-400">${formatBDT(sav.total)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">নিট দেনা-পাওনা</p>
+              <p class="font-bold text-lg ${debt.net >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}">${formatBDT(debt.net)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchModule('shonshar','dashboard')" class="flex-1 py-2 px-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold transition">ওপেন করুন</button>
+          <button onclick="switchModule('shonshar','entry')" class="py-2 px-3 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 text-xs font-semibold hover:opacity-80">এন্ট্রি</button>
+          <button onclick="switchModule('shonshar','savings')" class="py-2 px-3 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 text-xs font-semibold hover:opacity-80">সেভিংস</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Guarantee Strip -->
+    <div class="card p-4 sm:p-5">
+      <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> একীভূত সিস্টেমে সংরক্ষিত সকল ফিচার (১৯টি ট্যাব অক্ষুণ্ণ)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-300">
+        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900">
+          <p class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">আমল ট্র্যাকার (৭টি ট্যাব)</p>
+          <p>Dashboard (Digital Tasbih, 7-Day/Monthly Chart, Checklist), Salat (5 prayers + Extra Plan), Fasting (Qaza Counter), Study (114 Surahs + Hifz + 18+ Hadith Books + Islamic Books), Add Dua (7 Categories), Customise, Add Member।</p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900">
+          <p class="font-bold text-amber-800 dark:text-amber-300 mb-1">সাদাকাহ ট্র্যাকার (৫টি ট্যাব)</p>
+          <p>ড্যাশবোর্ড (হিরো কার্ড, বেতন ক্যালকুলেটর, নিট জের, ২টি চার্ট, দ্রুত দান), প্রতিষ্ঠান ট্র্যাকার (১২ মাসের টগল), শুক্রবার সাদাকা (৫২ সপ্তাহ), খাত কাস্টমাইজ (৮+ খাত), হিসাব ও ইতিহাস (ফিল্টার, CSV ও বার্ষিক জের)।</p>
+        </div>
+        <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900">
+          <p class="font-bold text-teal-800 dark:text-teal-300 mb-1">সংসারখাতা (৭টি ট্যাব)</p>
+          <p>ড্যাশবোর্ড (৪ কার্ড, ৫ ওয়ালেট ও ট্রান্সফার), আয়-ব্যয় এন্ট্রি, সব লেনদেন, খাতভিত্তিক হিসাব, মাসিক তুলনা চার্ট, সেভিংস (৫ খাত), দেনা-পাওনা (ফিল্টার ও স্ট্যাটাস) + ৪-ট্যাব খাত কাস্টমাইজ মডাল।</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// =========================================================================
+// 7. MODULE 1: আমল ট্র্যাকার (AMOL TRACKER — ALL 7 TABS)
+// =========================================================================
+function renderAmolModule() {
+  const log = getAmolDayLog();
+  const sal = calcSalatSummary(log);
+  const pct = calcAmolDayCompletion(log);
+  const totals = calcAmolTotals();
+  const activeMember = state.amol.members.find(m => m.id === state.amol.activeMemberId) || state.amol.members[0];
+  const tabs = [
+    ['dashboard', 'Dashboard', 'layout-dashboard'],
+    ['salat', 'Salat', 'clock'],
+    ['fasting', 'Fasting', 'sunset'],
+    ['study', 'Study', 'book-open'],
+    ['dua', 'Add Dua', 'scroll-text'],
+    ['customise', 'Customise', 'settings-2'],
+    ['member', 'Add Member', 'users']
+  ];
+
+  let tabHtml = '';
+  if (state.ui.amolTab === 'dashboard') tabHtml = renderAmolDashboard(log, sal, pct);
+  else if (state.ui.amolTab === 'salat') tabHtml = renderAmolSalat(log, sal);
+  else if (state.ui.amolTab === 'fasting') tabHtml = renderAmolFasting(log, totals);
+  else if (state.ui.amolTab === 'study') tabHtml = renderAmolStudy(log);
+  else if (state.ui.amolTab === 'dua') tabHtml = renderAmolDua();
+  else if (state.ui.amolTab === 'customise') tabHtml = renderAmolCustomise();
+  else if (state.ui.amolTab === 'member') tabHtml = renderAmolMembers();
+
+  return `
+  <div class="space-y-4 fade-in">
+    <!-- Amol Date & Member Control Bar -->
+    <div class="card p-3 sm:p-4 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/40 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
+            <i data-lucide="user" class="w-4 h-4 text-emerald-700 dark:text-emerald-400"></i>
+            <select onchange="changeAmolMember(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold focus:outline-none">
+              ${state.amol.members.map(m => `<option value="${esc(m.id)}" ${m.id === state.amol.activeMemberId ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+            <button onclick="shiftAmolDate(-1)" class="p-1 rounded hover:bg-white dark:hover:bg-slate-700"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <input type="date" value="${state.amol.selectedDate}" onchange="setAmolDate(this.value)" class="bg-transparent text-xs sm:text-sm font-medium px-1 focus:outline-none" />
+            <button onclick="shiftAmolDate(1)" class="p-1 rounded hover:bg-white dark:hover:bg-slate-700"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+          <button onclick="setAmolDate(todayISO())" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold">Today</button>
+          <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-semibold" title="হিজরী তারিখ ± দিন সংশোধন করুন">
+            <span>${getHijriDate(state.amol.selectedDate)}</span>
+            <button type="button" onclick="adjustHijriOffset(-1)" class="w-4 h-4 rounded-full bg-amber-200/80 dark:bg-amber-800 hover:bg-amber-300 flex items-center justify-center text-[10px] font-bold leading-none" title="১ দিন কমান">−</button>
+            <button type="button" onclick="adjustHijriOffset(1)" class="w-4 h-4 rounded-full bg-amber-200/80 dark:bg-amber-800 hover:bg-amber-300 flex items-center justify-center text-[10px] font-bold leading-none" title="১ দিন বাড়ান">+</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="switchModule('amol','salat')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Track Salat</button>
+          <button onclick="switchModule('amol','fasting')" class="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white text-xs font-semibold">Log Fasting</button>
+          <button onclick="switchModule('amol','study')" class="px-2.5 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold">Log Study</button>
+          <button onclick="saveAndToast('আমলের অগ্রগতি সংরক্ষিত হয়েছে')" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-900 text-xs font-bold">Save Progress</button>
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 text-center">
+        <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-[10px] text-slate-500">Active Member</p><p class="text-xs font-bold truncate">${esc(activeMember.name)}</p></div>
+        <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40"><p class="text-[10px] text-slate-500">Overall</p><p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">${pct}%</p></div>
+        <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-[10px] text-slate-500">Salat (Farz)</p><p class="text-xs font-bold">${sal.farz}/5</p></div>
+        <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-[10px] text-slate-500">Total Fasting</p><p class="text-xs font-bold">${totals.totalFasts} Days</p></div>
+        <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-[10px] text-slate-500">Quran Pages</p><p class="text-xs font-bold">${totals.totalQuranPages}</p></div>
+        <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-[10px] text-slate-500">Total Zikir</p><p class="text-xs font-bold">${totals.totalZikir}</p></div>
+        <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40"><p class="text-[10px] text-slate-500">Streak</p><p class="text-xs font-bold text-amber-700 dark:text-amber-400">${totals.streak} Days</p></div>
+      </div>
+    </div>
+
+    <!-- Amol Sub-Tabs (7 Tabs) -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 no-print">
+      ${tabs.map(([id, label, icon]) => `
+        <button onclick="setAmolTab('${id}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition ${state.ui.amolTab === id ? 'tab-btn-active' : 'card hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <i data-lucide="${icon}" class="w-4 h-4"></i>${label}
+        </button>
+      `).join('')}
+    </div>
+
+    <div>${tabHtml}</div>
+  </div>`;
+}
+
+function renderAmolDashboard(log, sal, pct) {
+  const curD = DHIKR_LIST.find(d => d.id === state.amol.selectedDhikr) || DHIKR_LIST[0];
+  const count = Number(log.tasbih[curD.id] || 0);
+  const ratio = Math.min(1, count / curD.target);
+  const circ = 2 * Math.PI * 52;
+  const offset = circ * (1 - ratio);
+
+  // Weekly sunnah/witr totals
+  let weekSunnah = 0, weekWitr = 0;
+  const base = new Date(state.amol.selectedDate + 'T12:00:00');
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(base); dt.setDate(dt.getDate() - i);
+    const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    const l = (state.amol.logs[state.amol.activeMemberId] || {})[key];
+    if (l) {
+      const s = calcSalatSummary(l);
+      weekSunnah += s.sunnah;
+      weekWitr += s.witr;
+    }
+  }
+  const deedsDoneCount = log.deedsDone.filter(d => state.amol.deeds.includes(d)).length;
+
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <!-- Digital Tasbih -->
+    <div class="card p-5 flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base">Digital Tasbih</h3>
+        <div class="flex gap-1.5">
+          <button onclick="toggleAmolSound()" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${state.amol.soundOn ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-200 text-slate-600'}">${state.amol.soundOn ? 'Sound On' : 'Sound Off'}</button>
+          <button onclick="resetTasbih()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Reset</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-1.5 mb-4">
+        ${DHIKR_LIST.map(d => `
+          <button onclick="selectDhikr('${d.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${d.id === state.amol.selectedDhikr ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200'}">${d.label}</button>
+        `).join('')}
+      </div>
+      <p class="text-2xl font-bold text-emerald-800 dark:text-emerald-300 mb-3" dir="rtl">${curD.ar}</p>
+      <button onclick="tapTasbih()" class="relative w-36 h-36 rounded-full flex items-center justify-center focus:outline-none active:scale-95 transition-transform bg-emerald-50/70 dark:bg-slate-800/70">
+        <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-700"/>
+          <circle cx="60" cy="60" r="52" stroke="#10b981" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" class="tasbih-ring"/>
+        </svg>
+        <div class="text-center z-10">
+          <div class="text-3xl font-extrabold text-emerald-800 dark:text-emerald-300">${count}</div>
+          <div class="text-[11px] text-slate-500">Target: ${curD.target}</div>
+        </div>
+      </button>
+      <p class="text-xs text-slate-500 mt-3">কাউন্ট বাড়াতে বৃত্তে ট্যাপ করুন</p>
+    </div>
+
+    <!-- Progress Chart & Salat Metrics -->
+    <div class="card p-5 lg:col-span-2 flex flex-col justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="font-bold text-base">${state.ui.amolProgressView === 'weekly' ? 'Last 7 Days Progress (%)' : 'Monthly Progress (%)'}</h3>
+        <div class="flex items-center gap-1.5 no-print">
+          <button onclick="setAmolProgressView('weekly')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${state.ui.amolProgressView === 'weekly' ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800'}">Weekly</button>
+          <button onclick="setAmolProgressView('monthly')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${state.ui.amolProgressView === 'monthly' ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800'}">Monthly</button>
+          <button onclick="window.print()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">Print</button>
+        </div>
+      </div>
+      <div class="relative h-56 w-full"><canvas id="amolProgressChart"></canvas></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <p class="text-slate-500">Today's Overall</p>
+          <p class="font-bold text-base text-emerald-700 dark:text-emerald-400">${pct}%</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <p class="text-slate-500">Farz Salat (J/A/Q)</p>
+          <p class="font-bold text-base">${sal.jamaat} / ${sal.alone} / ${sal.qaza}</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <p class="text-slate-500">Sunnah (7 Days)</p>
+          <p class="font-bold text-base">${weekSunnah} / 84 (${Math.round(weekSunnah / 84 * 100)}%)</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <p class="text-slate-500">Witr (7 Days)</p>
+          <p class="font-bold text-base">${weekWitr} / 7 (${Math.round(weekWitr / 7 * 100)}%)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Good Deeds Checklist -->
+    <div class="card p-5 lg:col-span-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-bold text-base">Daily Good Deeds Checklist</h3>
+          <p class="text-xs text-slate-500">${deedsDoneCount} of ${state.amol.deeds.length} deeds completed today</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">${deedsDoneCount}/${state.amol.deeds.length}</span>
+          <button onclick="setAmolTab('customise')" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">+ Customise</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        ${state.amol.deeds.map(deed => {
+          const checked = log.deedsDone.includes(deed);
+          return `
+            <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAmolDeed('${esc(deed).replace(/'/g, "\\'")}')" class="w-4 h-4 accent-emerald-700 rounded" />
+              <span class="text-sm font-medium ${checked ? 'line-through text-emerald-800 dark:text-emerald-300' : ''}">${esc(deed)}</span>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolSalat(log, sal) {
+  const s = log.salat;
+  const rows = [
+    { key: 'Fajr', title: 'Fajr (ফজর)', sunnahMax: 2, hasPrePost: false, hasWitr: false },
+    { key: 'Dhuhr', title: 'Dhuhr (যোহর)', sunnahMax: 6, hasPrePost: true, hasWitr: false },
+    { key: 'Asr', title: 'Asr (আসর)', sunnahMax: 4, hasPrePost: false, hasWitr: false },
+    { key: 'Maghrib', title: 'Maghrib (মাগরিব)', sunnahMax: 2, hasPrePost: false, hasWitr: false },
+    { key: 'Isha', title: 'Isha (এশা)', sunnahMax: 4, hasPrePost: false, hasWitr: true }
+  ];
+
+  return `
+  <div class="space-y-5">
+    <div class="card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-bold text-base">৫ ওয়াক্ত নামাজ ট্র্যাকার</h3>
+          <p class="text-xs text-slate-500">Farz: ${sal.farz}/5 (J:${sal.jamaat} / A:${sal.alone} / Q:${sal.qaza}) • Sunnah: ${sal.sunnah}/12 rakats • Witr: ${sal.witr}/1 rakat</p>
+        </div>
+        <button onclick="saveAndToast('নামাজের হিসাব সংরক্ষিত হয়েছে')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Save Salat</button>
+      </div>
+      <div class="space-y-3">
+        ${rows.map(r => {
+          const p = s[r.key];
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="font-bold text-sm min-w-[130px]">${r.title}</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-slate-500 font-semibold">Farz:</span>
+                ${[['jamaat','+ Jamaat','bg-emerald-700 text-white'],['alone','Alone','bg-blue-600 text-white'],['qaza','Qaza','bg-amber-500 text-white'],['none','None','bg-slate-200 text-slate-700']].map(([val, lbl, cls]) => `
+                  <button onclick="setSalatFarz('${r.key}','${val}')" class="px-2.5 py-1 rounded-lg font-semibold ${p.farz === val ? cls : 'bg-slate-100 dark:bg-slate-800'}">${lbl}</button>
+                `).join('')}
+                ${r.hasPrePost ? `
+                  <span class="text-slate-500 font-semibold ml-2">Sunnah (4/2/4+2):</span>
+                  <select onchange="setSalatSunnah('${r.key}','sunnahPre',this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+                    ${[0,2,4].map(v => `<option value="${v}" ${p.sunnahPre==v?'selected':''}>Pre: ${v}</option>`).join('')}
+                  </select>
+                  <select onchange="setSalatSunnah('${r.key}','sunnahPost',this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+                    ${[0,2].map(v => `<option value="${v}" ${p.sunnahPost==v?'selected':''}>Post: ${v}</option>`).join('')}
+                  </select>
+                ` : `
+                  <span class="text-slate-500 font-semibold ml-2">Sunnah:</span>
+                  <select onchange="setSalatSunnah('${r.key}','sunnah',this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+                    ${[0,2,4].filter(v=>v<=r.sunnahMax).map(v => `<option value="${v}" ${p.sunnah==v?'selected':''}>${v} rakats</option>`).join('')}
+                  </select>
+                `}
+                ${r.hasWitr ? `
+                  <label class="flex items-center gap-1 ml-2 px-2 py-1 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 font-semibold cursor-pointer">
+                    <input type="checkbox" ${p.witr ? 'checked' : ''} onchange="toggleSalatBool('${r.key}','witr')" class="accent-purple-700" /> Witr
+                  </label>
+                ` : ''}
+                <label class="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold cursor-pointer">
+                  <input type="checkbox" ${p.nafl ? 'checked' : ''} onchange="toggleSalatBool('${r.key}','nafl')" class="accent-emerald-700" /> Nafl
+                </label>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Extra Prayer & Multi-Day Salat Plan -->
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">Extra Prayer &amp; Multi-Day Salat Plan</h3>
+      <form onsubmit="addExtraPrayer(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+        <input name="name" required placeholder="যেমন: Tahajjud, Duha, Qaza Umri" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <select name="duration" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+          <option>Ongoing (Daily)</option>
+          <option>7 Days Plan</option>
+          <option>15 Days Plan</option>
+          <option>30 Days Plan</option>
+          <option>40 Days Plan</option>
+          <option>90 Days Plan</option>
+          <option>180 Days Plan</option>
+          <option>365 Days Plan</option>
+        </select>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold">+ Add Prayer</button>
+      </form>
+      <div class="space-y-2">
+        ${state.amol.extraPrayers.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো অতিরিক্ত নামাজ প্ল্যান যোগ করা হয়নি।</p>` :
+          state.amol.extraPrayers.map(ep => {
+            const done = (log.extraDone || []).includes(ep.id);
+            return `
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleExtraPrayer('${ep.id}')" class="w-4 h-4 accent-emerald-700" />
+                  <div>
+                    <p class="text-sm font-bold ${done ? 'line-through text-emerald-700' : ''}">${esc(ep.name)}</p>
+                    <p class="text-[11px] text-slate-500">${esc(ep.duration)} • শুরু: ${ep.startDate}</p>
+                  </div>
+                </label>
+                <button onclick="removeExtraPrayer('${ep.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            `;
+          }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolFasting(log, totals) {
+  const mLogs = state.amol.logs[state.amol.activeMemberId] || {};
+  const recent = Object.keys(mLogs).sort().reverse().filter(d => mLogs[d].fasting && mLogs[d].fasting.type !== 'No Fast').slice(0, 10);
+
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">রোজা / Fasting Log (${state.amol.selectedDate})</h3>
+        <button onclick="saveAndToast('রোজার তথ্য সংরক্ষিত হয়েছে')" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white text-xs font-bold">Save Fasting</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-center">
+          <p class="text-xs text-slate-500">Total Fasts</p>
+          <p class="text-2xl font-bold text-purple-700 dark:text-purple-300">${totals.totalFasts}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-center">
+          <p class="text-xs text-slate-500">Qaza Remaining</p>
+          <div class="flex items-center justify-center gap-3 mt-1">
+            <button onclick="adjustQaza(-1)" class="w-7 h-7 rounded-full bg-white dark:bg-slate-800 shadow font-bold">-</button>
+            <span class="text-2xl font-bold text-amber-700 dark:text-amber-300">${state.amol.qazaRemaining}</span>
+            <button onclick="adjustQaza(1)" class="w-7 h-7 rounded-full bg-white dark:bg-slate-800 shadow font-bold">+</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs font-semibold mb-2">Fasting Type</p>
+        <div class="flex flex-wrap gap-2">
+          ${state.amol.fastingTypes.map(ft => `
+            <button onclick="setFastingType('${esc(ft).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${log.fasting.type === ft ? 'bg-purple-700 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200'}">${esc(ft)}</button>
+          `).join('')}
+        </div>
+      </div>
+      <form onsubmit="addFastingType(event)" class="flex gap-2">
+        <input name="type" required placeholder="নতুন রোজার ধরন যোগ করুন" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold">+ Add Type</button>
+      </form>
+      <div>
+        <label class="text-xs font-semibold">Fasting Note</label>
+        <input value="${esc(log.fasting.note || '')}" oninput="setFastingNote(this.value)" placeholder="উদা: সোমবার সুন্নাহ রোজা / ইফতার দোয়া..." class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">Recent Fasting Log</h3>
+      <div class="space-y-2">
+        ${recent.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো রোজার রেকর্ড নেই।</p>` :
+          recent.map(d => `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-bold">${d}</p>
+                <p class="text-xs text-slate-500">${esc(mLogs[d].fasting.note || '—')}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">${esc(mLogs[d].fasting.type)}</span>
+            </div>
+          `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolStudy(log) {
+  const bTarget = state.amol.bookTarget;
+  const booksDone = state.amol.books.filter(b => b.completed).length;
+  const totalBookPagesRead = state.amol.books.reduce((s, b) => s + Number(b.readPages || 0), 0);
+  const booksPct = bTarget.targetBooks > 0 ? Math.min(100, Math.round(booksDone / bTarget.targetBooks * 100)) : 0;
+  const pagesPct = bTarget.targetPages > 0 ? Math.min(100, Math.round(totalBookPagesRead / bTarget.targetPages * 100)) : 0;
+
+  return `
+  <div class="space-y-5">
+    <div class="flex justify-end">
+      <button onclick="saveAndToast('স্টাডি অগ্রগতি সংরক্ষিত হয়েছে')" class="px-4 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-bold">Save Study</button>
+    </div>
+
+    <!-- Quran Section -->
+    <div class="card p-5 space-y-4">
+      <h3 class="font-bold text-base text-emerald-700 dark:text-emerald-400">Quran &amp; Hifz Tracker (১১৪ সূরা)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label class="text-xs font-semibold">Surah</label>
+          <select onchange="updateQuranLog('surah', this.value)" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            ${SURAHS.map(s => `<option ${log.quran.surah === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Today's Pages (+/-)</label>
+          <div class="flex items-center gap-2 mt-1">
+            <button onclick="stepQuranLog('pages', -1)" class="w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 font-bold">-</button>
+            <input type="number" min="0" value="${log.quran.pages || 0}" onchange="updateQuranLog('pages', Number(this.value))" class="w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+            <button onclick="stepQuranLog('pages', 1)" class="w-9 h-9 rounded-lg bg-emerald-700 text-white font-bold">+</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Ayahs Read</label>
+          <input type="number" min="0" value="${log.quran.ayahs || 0}" onchange="updateQuranLog('ayahs', Number(this.value))" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+      </div>
+      <input value="${esc(log.quran.note || '')}" oninput="updateQuranLog('note', this.value)" placeholder="Custom Surah / Juz Note" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+
+      <!-- Monthly Quran / Hifz Target -->
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+        <p class="text-xs font-bold mb-2">Monthly Quran / Hifz Target (Ayahs)</p>
+        <form onsubmit="addSurahTarget(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-3">
+          <select name="surah" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            ${SURAHS.map(s => `<option>${esc(s)}</option>`).join('')}
+          </select>
+          <select name="type" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="Reading">Reading/Recitation</option>
+            <option value="Hifz">Memorization/Hifz</option>
+          </select>
+          <input name="target" type="number" min="1" value="20" placeholder="Target Ayahs" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">+ Add Target</button>
+        </form>
+        <div class="space-y-2">
+          ${state.amol.surahTargets.map(t => {
+            const p = t.targetAyahs > 0 ? Math.min(100, Math.round(t.memorized / t.targetAyahs * 100)) : 0;
+            return `
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold">${esc(t.surah)} <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 ml-1">${t.type}</span></span>
+                  <div class="flex items-center gap-2">
+                    <select onchange="updateSurahTargetStatus('${t.id}', this.value)" class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                      <option ${t.status==='In Progress'?'selected':''}>In Progress</option>
+                      <option ${t.status==='Achieved (Succeeded)'?'selected':''}>Achieved (Succeeded)</option>
+                      <option ${t.status==='Pending'?'selected':''}>Pending</option>
+                    </select>
+                    <button onclick="stepSurahTarget('${t.id}', -1)" class="w-6 h-6 rounded bg-slate-200 dark:bg-slate-700 font-bold">-</button>
+                    <span class="font-bold">${t.memorized}/${t.targetAyahs}</span>
+                    <button onclick="stepSurahTarget('${t.id}', 1)" class="w-6 h-6 rounded bg-emerald-700 text-white font-bold">+</button>
+                    <button onclick="removeSurahTarget('${t.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${p}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Hadith Section -->
+    <div class="card p-5 space-y-4">
+      <h3 class="font-bold text-base text-blue-700 dark:text-blue-400">Hadith Study (১৮+ হাদিস গ্রন্থ)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label class="text-xs font-semibold">Book</label>
+          <select onchange="updateHadithLog('book', this.value)" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            ${HADITH_BOOKS.map(b => `<option ${log.hadith.book === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Hadith Count (+/-)</label>
+          <div class="flex items-center gap-2 mt-1">
+            <button onclick="stepHadithLog(-1)" class="w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 font-bold">-</button>
+            <input type="number" min="0" value="${log.hadith.count || 0}" onchange="updateHadithLog('count', Number(this.value))" class="w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+            <button onclick="stepHadithLog(1)" class="w-9 h-9 rounded-lg bg-blue-700 text-white font-bold">+</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Chapter / Hadith No.</label>
+          <input value="${esc(log.hadith.ref || '')}" oninput="updateHadithLog('ref', this.value)" placeholder="উদা: Book 1, Hadith 1" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+      </div>
+      <input value="${esc(log.hadith.note || '')}" oninput="updateHadithLog('note', this.value)" placeholder="Key Takeaway / Note" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+    </div>
+
+    <!-- Islamic Books Section -->
+    <div class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-base text-amber-700 dark:text-amber-400">Islamic Books &amp; Monthly Target</h3>
+        <div class="flex items-center gap-3 text-xs">
+          <span>Books: <b>${booksPct}%</b></span>
+          <span>Pages: <b>${pagesPct}%</b></span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label>Target Books <input type="number" min="1" value="${bTarget.targetBooks}" onchange="setBookTarget('targetBooks', this.value)" class="w-full mt-1 px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-transparent" /></label>
+        <label>Target Pages <input type="number" min="1" value="${bTarget.targetPages}" onchange="setBookTarget('targetPages', this.value)" class="w-full mt-1 px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-transparent" /></label>
+      </div>
+      <form onsubmit="addIslamicBook(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <input name="title" required placeholder="বইয়ের নাম" class="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+        <input name="totalPages" type="number" min="1" value="100" placeholder="মোট পৃষ্ঠা" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+        <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 text-xs font-bold">+ Add Book</button>
+      </form>
+      <div class="space-y-2">
+        ${state.amol.books.map(b => {
+          const bp = b.totalPages > 0 ? Math.min(100, Math.round(b.readPages / b.totalPages * 100)) : 0;
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-bold text-sm">${esc(b.title)} ${b.completed ? '✅' : ''}</p>
+                <p class="text-slate-500">${b.readPages}/${b.totalPages} pages (${bp}%)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="stepBookPages('${b.id}', 10)" class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 font-bold">+10 pg</button>
+                <button onclick="toggleBookComplete('${b.id}')" class="px-2 py-1 rounded bg-blue-100 text-blue-800 font-semibold">${b.completed ? 'Done' : 'Mark Done'}</button>
+                <button onclick="removeBook('${b.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolDua() {
+  const filter = state.ui.amolDuaFilter || 'All';
+  const filtered = filter === 'All' ? state.amol.duas : state.amol.duas.filter(d => d.category === filter);
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <form onsubmit="addAmolDua(event)" class="card p-5 space-y-3 h-fit">
+      <h3 class="font-bold text-base">নতুন দোয়া যোগ করুন (Add Dua)</h3>
+      <input name="title" required placeholder="দোয়ার নাম" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+        ${DUA_CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('')}
+      </select>
+      <textarea name="arabic" id="dua-ar-input" rows="3" dir="rtl" required placeholder="Arabic Text..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-base"></textarea>
+      <textarea name="meaning" id="dua-mn-input" rows="2" placeholder="Meaning / Translation / Note..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+      <button type="submit" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold">+ Add Dua</button>
+    </form>
+
+    <div class="lg:col-span-2 space-y-4">
+      <div class="flex flex-wrap gap-1.5">
+        ${['All', ...DUA_CATEGORIES].map(c => `
+          <button onclick="setAmolDuaFilter('${esc(c).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs font-semibold ${filter === c ? 'bg-emerald-700 text-white' : 'card hover:bg-slate-100 dark:hover:bg-slate-800'}">${esc(c)}</button>
+        `).join('')}
+      </div>
+      <div class="space-y-3">
+        ${filtered.map(d => `
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-sm">${esc(d.title)}</h4>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(d.category)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyText('${esc(d.arabic + '\n' + d.meaning).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Copy Dua</button>
+                <button onclick="removeDua('${d.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <p class="text-xl leading-loose text-right font-semibold text-emerald-900 dark:text-emerald-200 py-2" dir="rtl">${esc(d.arabic)}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${esc(d.meaning)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolCustomise() {
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-5 space-y-4">
+      <h3 class="font-bold text-base">দৈনিক আমলের তালিকা পরিবর্তন</h3>
+      <form onsubmit="addAmolDeed(event)" class="flex gap-2">
+        <input name="deed" required placeholder="নতুন দৈনিক আমল লিখুন..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-bold">+ Add</button>
+      </form>
+      <div class="space-y-2">
+        ${state.amol.deeds.map((d, i) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <span class="text-sm font-medium">${esc(d)}</span>
+            <button onclick="removeAmolDeed(${i})" class="text-xs px-2 py-1 rounded bg-rose-100 text-rose-700 font-semibold">Remove</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="card p-5 space-y-4 h-fit">
+      <h3 class="font-bold text-base text-rose-600">Reset Data</h3>
+      <p class="text-xs text-slate-500">সতর্কতা: ডেটা রিসেট করার আগে ব্যাকআপ নেওয়ার পরামর্শ দেওয়া হয়।</p>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openBackupModal()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">JSON ব্যাকআপ নিন</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Reset All Data</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAmolMembers() {
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <form onsubmit="addAmolMember(event)" class="card p-5 space-y-3 h-fit">
+      <h3 class="font-bold text-base">পরিবারের সদস্য বা বন্ধু যোগ করুন</h3>
+      <input name="name" required placeholder="Member Name" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      <input name="relation" placeholder="Relation (উদা: Spouse, Brother, Friend)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      <button type="submit" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">+ Add Member</button>
+    </form>
+    <div class="card p-5 space-y-3">
+      <h3 class="font-bold text-base">Members List</h3>
+      ${state.amol.members.map(m => {
+        const l = getAmolDayLog(m.id, state.amol.selectedDate);
+        const mp = calcAmolDayCompletion(l);
+        const active = m.id === state.amol.activeMemberId;
+        return `
+          <div class="p-3.5 rounded-xl border flex items-center justify-between ${active ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-700'}">
+            <div>
+              <p class="font-bold text-sm">${esc(m.name)} ${active ? '<span class="text-xs text-emerald-700">(Active)</span>' : ''}</p>
+              <p class="text-xs text-slate-500">${esc(m.relation || 'Personal')} • Progress: ${mp}%</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${!active ? `<button onclick="changeAmolMember('${m.id}')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Switch</button>` : ''}
+              ${m.id !== 'me' ? `<button onclick="removeAmolMember('${m.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// =========================================================================
+// 8. MODULE 2: সাদাকাহ ট্র্যাকার (SADAQAH TRACKER — ALL 5 TABS)
+// =========================================================================
+function renderSadaqahModule() {
+  const tabs = [
+    ['dashboard', 'ড্যাশবোর্ড', 'layout-dashboard'],
+    ['institutions', 'প্রতিষ্ঠান ট্র্যাকার', 'building-2'],
+    ['friday', 'শুক্রবার সাদাকা', 'calendar-heart'],
+    ['categories', 'খাত কাস্টমাইজ', 'tags'],
+    ['history', 'হিসাব ও ইতিহাস', 'history']
+  ];
+  let content = '';
+  if (state.ui.sadaqahTab === 'dashboard') content = renderSadaqahDashboard();
+  else if (state.ui.sadaqahTab === 'institutions') content = renderSadaqahInstitutions();
+  else if (state.ui.sadaqahTab === 'friday') content = renderSadaqahFriday();
+  else if (state.ui.sadaqahTab === 'categories') content = renderSadaqahCategories();
+  else if (state.ui.sadaqahTab === 'history') content = renderSadaqahHistory();
+
+  return `
+  <div class="space-y-4 fade-in">
+    <!-- Quick Action Bar -->
+    <div class="card p-3 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        ${tabs.map(([id, label, icon]) => `
+          <button onclick="setSadaqahTab('${id}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition ${state.ui.sadaqahTab === id ? 'tab-btn-active' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200'}">
+            <i data-lucide="${icon}" class="w-4 h-4"></i>${label}
+          </button>
+        `).join('')}
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="openSadaqahTxModal('income')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">+ জমা যোগ</button>
+        <button onclick="openSadaqahTxModal('expense')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 text-xs font-bold">− দান প্রদান</button>
+        <button onclick="exportSadaqahCSV()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">CSV</button>
+      </div>
+    </div>
+    <div>${content}</div>
+  </div>`;
+}
+
+function renderSadaqahDashboard() {
+  const s = calcSadaqahStats();
+  const calcAmt = Math.round((Number(state.sadaqah.salary || 0) * Number(state.sadaqah.rate || 0)) / 100);
+  const carryRows = calcSadaqahMonthlyCarry(state.ui.sadaqahYear);
+  const nm = Number((state.sadaqah.netMonth || currentMonthKey()).slice(5, 7)) || 1;
+  const netRow = carryRows[nm - 1] || carryRows[0];
+  const recentTx = [...state.sadaqah.transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+  return `
+  <div class="space-y-5">
+    <!-- Hero Balance Card -->
+    <div class="card p-5 sm:p-6 header-gradient text-white border-0">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-emerald-100 uppercase tracking-wide">বর্তমান সাদাকা ব্যালেন্স</p>
+          <p class="text-3xl sm:text-4xl font-extrabold text-amber-300 mt-1">${formatBDT(s.balance)}</p>
+          <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15">
+            স্ট্যাটাস: ${s.balance === 0 ? 'সমান (০)' : s.balance > 0 ? 'উদ্বৃত্ত আছে' : 'অতিরিক্ত প্রদান (বাকি)'}
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-emerald-100">মোট জমা</p><p class="font-bold text-base">${formatBDT(s.totalIn)}</p></div>
+          <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-emerald-100">মোট প্রদান</p><p class="font-bold text-base">${formatBDT(s.totalOut)}</p></div>
+          <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-emerald-100">মাসিক বরাদ্দ</p><p class="font-bold text-base text-amber-300">${formatBDT(s.monthlyAllocated)}</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Salary & Sadaqah Calculator -->
+      <div class="card p-5 space-y-4">
+        <h3 class="font-bold text-base">বেতন ও সাদাকা ক্যালকুলেটর (অটো হিসাব)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-semibold">মাসিক বেতন (৳)
+            <input type="number" min="0" value="${state.sadaqah.salary}" oninput="updateSadaqahCalc('salary', this.value)" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-bold" />
+          </label>
+          <label class="text-xs font-semibold">সাদাকা হার (%)
+            <input type="number" step="0.1" min="0" value="${state.sadaqah.rate}" oninput="updateSadaqahCalc('rate', this.value)" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-bold" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${[1, 2.5, 5, 10].map(r => `
+            <button onclick="updateSadaqahCalc('rate', ${r}, true)" class="px-3 py-1 rounded-full text-xs font-bold ${Number(state.sadaqah.rate) === r ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${r}%</button>
+          `).join('')}
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">এই মাসের হিসাবকৃত সাদাকা</p>
+            <p class="text-2xl font-extrabold text-amber-700 dark:text-amber-300">${formatBDT(calcAmt)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="month" value="${state.sadaqah.calcMonth}" onchange="updateSadaqahCalc('calcMonth', this.value)" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+            <button onclick="depositCalculatedSadaqah()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold">+ ব্যালেন্সে জমা করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institution Summary + Net Balance -->
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="card p-3.5">
+            <p class="text-[11px] text-slate-500">মোট প্রতিষ্ঠান</p>
+            <p class="text-lg font-bold">${s.instCount} টি</p>
+            <p class="text-[11px] text-slate-500">মাসিক: ${formatBDT(s.monthlyCommitment)}</p>
+            <button onclick="setSadaqahTab('institutions')" class="text-[11px] font-bold text-emerald-700 mt-1">দেখুন →</button>
+          </div>
+          <div class="card p-3.5">
+            <p class="text-[11px] text-slate-500">প্রতিষ্ঠানে বাকি (${state.ui.sadaqahYear})</p>
+            <p class="text-lg font-bold text-rose-600">${formatBDT(s.instDueAmt)}</p>
+            <p class="text-[11px] text-slate-500">${s.instDueCount} টি কিস্তি</p>
+            <button onclick="setSadaqahTab('institutions')" class="text-[11px] font-bold text-rose-600 mt-1">পরিশোধ →</button>
+          </div>
+          <div class="card p-3.5">
+            <p class="text-[11px] text-slate-500">প্রতিষ্ঠানে পেইড</p>
+            <p class="text-lg font-bold text-emerald-700">${formatBDT(s.instPaidAmt)}</p>
+            <p class="text-[11px] text-slate-500">${s.instPaidCount} টি কিস্তি</p>
+            <button onclick="setSadaqahTab('history')" class="text-[11px] font-bold text-teal-700 mt-1">হিসাব →</button>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-sm font-bold">মাস শেষে নিট হিসাব</h4>
+            <input type="month" value="${state.sadaqah.netMonth}" onchange="setSadaqahNetMonth(this.value)" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+            <div class="p-2 rounded bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500">আগের জের</p><p class="font-bold">${formatBDT(netRow.prevCarry)}</p></div>
+            <div class="p-2 rounded bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500">প্রদেয়</p><p class="font-bold">${formatBDT(netRow.due)}</p></div>
+            <div class="p-2 rounded bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500">প্রদান</p><p class="font-bold">${formatBDT(netRow.paid)}</p></div>
+            <div class="p-2 rounded bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500">মাসিক ±</p><p class="font-bold">${formatBDT(netRow.net)}</p></div>
+            <div class="p-2 rounded bg-emerald-50 dark:bg-emerald-950/40"><p class="text-slate-500">সমাপনী জের</p><p class="font-bold text-emerald-700 dark:text-emerald-400">${formatBDT(netRow.closing)}</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="card p-5">
+        <h3 class="font-bold text-sm mb-3">খাতভিত্তিক দানের চিত্র</h3>
+        <div class="relative h-64 w-full"><canvas id="sadaqahCatChart"></canvas></div>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-sm mb-3">মাসিক জমা বনাম প্রদান (${state.ui.sadaqahYear})</h3>
+        <div class="relative h-64 w-full"><canvas id="sadaqahMonthlyChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Quick Disbursement & Recent -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <form onsubmit="quickSadaqahGive(event)" class="card p-5 space-y-3">
+        <h3 class="font-bold text-base">দ্রুত সাদাকা প্রদান রেকর্ড করুন</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select name="category" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            ${state.sadaqah.categories.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')}
+          </select>
+          <input name="amount" type="number" min="1" required placeholder="পরিমাণ (৳)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input name="date" type="date" value="${todayISO()}" required class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+          <input name="note" placeholder="বিবরণ / প্রাপক (ঐচ্ছিক)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input name="syncShonshar" type="checkbox" class="accent-emerald-700" /> সংসারখাতায় ব্যয় হিসেবেও যোগ করুন (ক্রস-অ্যাপ সিঙ্ক)
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold">ব্যালেন্স থেকে কেটে রেকর্ড করুন</button>
+      </form>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-base">সাম্প্রতিক লেনদেন</h3>
+          <button onclick="setSadaqahTab('history')" class="text-xs font-bold text-emerald-700">সব দেখুন →</button>
+        </div>
+        <div class="space-y-2">
+          ${recentTx.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো লেনদেন রেকর্ড করা হয়নি।</p>` :
+            recentTx.map(t => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+                <div>
+                  <p class="font-bold">${esc(t.category)} <span class="text-slate-400 font-normal">• ${t.date}</span></p>
+                  <p class="text-slate-500">${esc(t.note || '—')}</p>
+                </div>
+                <span class="font-bold ${t.type === 'income' ? 'text-emerald-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '−'} ${formatBDT(t.amount)}</span>
+              </div>
+            `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSadaqahInstitutions() {
+  const yr = state.ui.sadaqahYear;
+  const s = calcSadaqahStats();
+  return `
+  <div class="space-y-4">
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <select onchange="setSadaqahYear(this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold">
+          ${[2025, 2026, 2027].map(y => `<option value="${y}" ${yr === y ? 'selected' : ''}>${y}</option>`).join('')}
+        </select>
+        <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+          <input type="checkbox" ${state.sadaqah.autoDeductInst ? 'checked' : ''} onchange="toggleSadaqahAuto('autoDeductInst')" class="accent-emerald-700" />
+          সাদাকা ব্যালেন্স থেকে অটো-কাটুন
+        </label>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <span>লক্ষ্য: ${formatBDT(s.instPaidAmt + s.instDueAmt)}</span>
+        <span class="text-emerald-700">পেইড: ${formatBDT(s.instPaidAmt)}</span>
+        <span class="text-rose-600">বাকি: ${formatBDT(s.instDueAmt)}</span>
+        <button onclick="openAddInstitutionModal()" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white">+ নতুন প্রতিষ্ঠান</button>
+      </div>
+    </div>
+
+    ${state.sadaqah.institutions.map(inst => `
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="font-bold text-base">${esc(inst.name)}</h4>
+            <p class="text-xs text-slate-500">${esc(inst.category)} • মাসিক প্রতিশ্রুতি: ${formatBDT(inst.monthlyAmount)}</p>
+          </div>
+          <button onclick="removeInstitution('${inst.id}')" class="text-xs px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-semibold">মুছে ফেলুন</button>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+          ${BN_MONTHS.map((mName, idx) => {
+            const mk = `${yr}-${String(idx + 1).padStart(2, '0')}`;
+            const isPaid = !!(inst.paid && inst.paid[mk]);
+            return `
+              <button onclick="toggleInstitutionMonth('${inst.id}','${mk}')" class="p-2 rounded-xl border text-center transition ${isPaid ? 'bg-emerald-600 text-white border-emerald-600' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+                <p class="text-xs font-bold">${mName}</p>
+                <p class="text-[10px] mt-0.5">${isPaid ? 'পেইড ✓' : 'বাকি'}</p>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function renderSadaqahFriday() {
+  const yr = state.ui.sadaqahYear;
+  const fridays = getFridaysOfYear(yr);
+  const s = calcSadaqahStats();
+  const pct = s.friTotal > 0 ? Math.round((s.friPaidCount / s.friTotal) * 100) : 0;
+  const f = state.ui.sadaqahFridayFilter;
+  const list = fridays.filter(dt => f === 'all' ? true : f === 'paid' ? !!state.sadaqah.fridaysPaid[dt] : !state.sadaqah.fridaysPaid[dt]);
+
+  return `
+  <div class="space-y-4">
+    <div class="card p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select onchange="setSadaqahYear(this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+            ${[2025, 2026, 2027].map(y => `<option value="${y}" ${yr === y ? 'selected' : ''}>${y}</option>`).join('')}
+          </select>
+          <label class="flex items-center gap-1">প্রতি শুক্রবার (৳):
+            <input type="number" min="1" value="${state.sadaqah.fridayAmount}" onchange="setFridayAmount(this.value)" class="w-20 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer">
+            <input type="checkbox" ${state.sadaqah.autoDeductFriday ? 'checked' : ''} onchange="toggleSadaqahAuto('autoDeductFriday')" class="accent-emerald-700" /> অটো-কাটুন
+          </label>
+        </div>
+        <div class="text-xs font-bold">
+          <span>লক্ষ্য (${s.friTotal} সপ্তাহ): ${formatBDT(s.friTarget)}</span> • <span class="text-emerald-700">পেইড: ${formatBDT(s.friPaidAmt)}</span> • <span class="text-rose-600">বাকি: ${formatBDT(s.friDueAmt)}</span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold">${pct}% — ${s.friPaidCount}/${s.friTotal} শুক্রবার সম্পন্ন</span>
+        <div class="flex gap-1.5">
+          ${[['all','সব শুক্রবার'],['due','শুধু বাকি'],['paid','শুধু পেইড']].map(([k,l]) => `
+            <button onclick="setFridayFilter('${k}')" class="px-3 py-1 rounded-full font-semibold ${f === k ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${l}</button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+      ${list.map(dt => {
+        const paid = !!state.sadaqah.fridaysPaid[dt];
+        return `
+          <button onclick="toggleFridayPaid('${dt}')" class="p-3 rounded-xl border text-center transition ${paid ? 'bg-emerald-600 text-white border-emerald-600' : 'card hover:border-amber-400'}">
+            <p class="text-xs font-bold">${dt.slice(5)}</p>
+            <p class="text-[10px] mt-1">${paid ? 'পেইড ✓' : formatBDT(state.sadaqah.fridayAmount)}</p>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderSadaqahCategories() {
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <form onsubmit="addSadaqahCategory(event)" class="card p-5 space-y-3 h-fit">
+      <h3 class="font-bold text-base">+ নতুন খাত যোগ করুন</h3>
+      <input name="name" required placeholder="খাতের নাম" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      <label class="flex items-center justify-between text-xs font-semibold">রঙ নির্বাচন করুন <input name="color" type="color" value="#10b981" class="w-10 h-8 rounded border-0 cursor-pointer" /></label>
+      <button type="submit" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">যোগ করুন</button>
+    </form>
+    <div class="card p-5 lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      ${state.sadaqah.categories.map(c => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full" style="background:${esc(c.color)}"></span>
+            <span class="text-sm font-semibold">${esc(c.name)}</span>
+          </div>
+          <button onclick="removeSadaqahCategory('${c.id}')" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderSadaqahHistory() {
+  const q = (state.ui.sadaqahTxSearch || '').toLowerCase();
+  const tf = state.ui.sadaqahTxType;
+  const cf = state.ui.sadaqahTxCat;
+  const filtered = state.sadaqah.transactions
+    .filter(t => tf === 'all' ? true : t.type === tf)
+    .filter(t => cf === 'all' ? true : t.category === cf)
+    .filter(t => !q || (t.note || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const fIn = filtered.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+  const fOut = filtered.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+  const carryRows = calcSadaqahMonthlyCarry(state.ui.sadaqahYear);
+
+  return `
+  <div class="space-y-5">
+    <div class="card p-4 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <input value="${esc(state.ui.sadaqahTxSearch)}" oninput="setSadaqahFilter('sadaqahTxSearch', this.value)" placeholder="সার্চ করুন..." class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs" />
+        <select onchange="setSadaqahFilter('sadaqahTxType', this.value)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+          <option value="all" ${tf==='all'?'selected':''}>সকল ধরন</option>
+          <option value="income" ${tf==='income'?'selected':''}>শুধু জমা</option>
+          <option value="expense" ${tf==='expense'?'selected':''}>শুধু প্রদান</option>
+        </select>
+        <select onchange="setSadaqahFilter('sadaqahTxCat', this.value)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+          <option value="all">সকল খাত</option>
+          ${state.sadaqah.categories.map(c => `<option value="${esc(c.name)}" ${cf===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}
+        </select>
+        <button onclick="resetSadaqahFilters()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">ফিল্টার রিসেট</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+            <tr><th class="py-2 pr-3">তারিখ</th><th class="py-2 pr-3">ধরন</th><th class="py-2 pr-3">খাত / উৎস</th><th class="py-2 pr-3">বিবরণ</th><th class="py-2 pr-3 text-right">পরিমাণ (৳)</th><th class="py-2 text-right">অ্যাকশন</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${filtered.length === 0 ? `<tr><td colspan="6" class="py-4 text-center text-slate-500">কোনো লেনদেন পাওয়া যায়নি।</td></tr>` :
+              filtered.map(t => `
+                <tr>
+                  <td class="py-2 pr-3 whitespace-nowrap">${t.date}</td>
+                  <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.type==='income'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'}">${t.type==='income'?'জমা':'প্রদান'}</span></td>
+                  <td class="py-2 pr-3 font-medium">${esc(t.category)}</td>
+                  <td class="py-2 pr-3 text-slate-500">${esc(t.note || '—')}</td>
+                  <td class="py-2 pr-3 text-right font-bold">${formatBDT(t.amount)}</td>
+                  <td class="py-2 text-right"><button onclick="deleteSadaqahTx('${t.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i></button></td>
+                </tr>
+              `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-wrap gap-4 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs font-bold">
+        <span>মোট লেনদেন: ${filtered.length}</span>
+        <span class="text-emerald-700">জমা: ${formatBDT(fIn)}</span>
+        <span class="text-rose-600">প্রদান: ${formatBDT(fOut)}</span>
+        <span>নিট: ${formatBDT(fIn - fOut)}</span>
+      </div>
+    </div>
+
+    <div class="card p-4 overflow-x-auto">
+      <h3 class="font-bold text-sm mb-3">বার্ষিক মাসভিত্তিক নিট হিসাব ও জের (${state.ui.sadaqahYear})</h3>
+      <table class="w-full text-xs text-left">
+        <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+          <tr><th class="py-2 pr-3">মাস</th><th class="py-2 pr-3 text-right">আগের মাসের জের</th><th class="py-2 pr-3 text-right">মোট প্রদেয়</th><th class="py-2 pr-3 text-right">মোট প্রদান</th><th class="py-2 pr-3 text-right">মাসিক ব্যালেন্স</th><th class="py-2 text-right">মাস শেষে নিট জের</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${carryRows.map(r => `
+            <tr>
+              <td class="py-2 pr-3 font-semibold">${r.name}</td>
+              <td class="py-2 pr-3 text-right">${formatBDT(r.prevCarry)}</td>
+              <td class="py-2 pr-3 text-right">${formatBDT(r.due)}</td>
+              <td class="py-2 pr-3 text-right">${formatBDT(r.paid)}</td>
+              <td class="py-2 pr-3 text-right font-bold ${r.net >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${formatBDT(r.net)}</td>
+              <td class="py-2 text-right font-bold">${formatBDT(r.closing)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// =========================================================================
+// 9. MODULE 3: সংসারখাতা (SHONSHAR KHATA — ALL 7 TABS)
+// =========================================================================
+function renderShonsharModule() {
+  const tabs = [
+    ['dashboard', 'ড্যাশবোর্ড', 'layout-dashboard'],
+    ['entry', 'আয়-ব্যয় এন্ট্রি', 'plus-circle'],
+    ['all', 'সব লেনদেন', 'list'],
+    ['categories', 'খাতভিত্তিক হিসাব', 'pie-chart'],
+    ['compare', 'মাসিক তুলনা', 'bar-chart-3'],
+    ['savings', 'সেভিংস', 'piggy-bank'],
+    ['debts', 'দেনা-পাওনা', 'scale']
+  ];
+  let content = '';
+  if (state.ui.shonsharTab === 'dashboard') content = renderShonsharDashboard();
+  else if (state.ui.shonsharTab === 'entry') content = renderShonsharEntry();
+  else if (state.ui.shonsharTab === 'all') content = renderShonsharAllTx();
+  else if (state.ui.shonsharTab === 'categories') content = renderShonsharCategories();
+  else if (state.ui.shonsharTab === 'compare') content = renderShonsharCompare();
+  else if (state.ui.shonsharTab === 'savings') content = renderShonsharSavings();
+  else if (state.ui.shonsharTab === 'debts') content = renderShonsharDebts();
+
+  return `
+  <div class="space-y-4 fade-in">
+    <div class="card p-3 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        ${tabs.map(([id, label, icon]) => `
+          <button onclick="setShonsharTab('${id}')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition ${state.ui.shonsharTab === id ? 'tab-btn-active' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200'}">
+            <i data-lucide="${icon}" class="w-4 h-4"></i>${label}
+          </button>
+        `).join('')}
+      </div>
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+          <button onclick="shiftShonsharMonth(-1)" class="p-1"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <input type="month" value="${state.ui.shonsharMonth}" onchange="setShonsharMonth(this.value)" class="bg-transparent text-xs font-bold px-1 focus:outline-none" />
+          <button onclick="shiftShonsharMonth(1)" class="p-1"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+        <button onclick="openShonsharCatModal('expense')" class="px-2.5 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold">খাত কাস্টমাইজ</button>
+      </div>
+    </div>
+    <div>${content}</div>
+  </div>`;
+}
+
+function renderShonsharDashboard() {
+  const m = calcShonsharMonthStats(state.ui.shonsharMonth);
+  const wallets = calcShonsharWallets();
+  const catSums = {};
+  m.txs.filter(t => t.type === 'expense').forEach(t => { catSums[t.category] = (catSums[t.category] || 0) + Number(t.amount); });
+  const recent = [...m.txs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+  return `
+  <div class="space-y-5">
+    <div class="flex flex-wrap gap-2">
+      <button onclick="quickJumpShonsharEntry('expense')" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold">+ নতুন ব্যয় যোগ করুন</button>
+      <button onclick="quickJumpShonsharEntry('income')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold">+ নতুন আয় যোগ করুন</button>
+      <button onclick="loadAllSampleData()" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold">নমুনা ডেটা</button>
+    </div>
+
+    <!-- 4 Summary Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="card p-4 border-l-4 border-l-emerald-600">
+        <p class="text-xs text-slate-500">মোট আয় (জমা)</p>
+        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">${formatBDT(m.income)}</p>
+      </div>
+      <div class="card p-4 border-l-4 border-l-rose-500">
+        <p class="text-xs text-slate-500">মোট ব্যয় (খরচ)</p>
+        <p class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">${formatBDT(m.expense)}</p>
+      </div>
+      <div class="card p-4 border-l-4 border-l-teal-600">
+        <p class="text-xs text-slate-500">অবশিষ্ট ব্যালেন্স</p>
+        <p class="text-2xl font-extrabold mt-1">${formatBDT(m.balance)}</p>
+      </div>
+      <div class="card p-4 border-l-4 border-l-amber-500">
+        <p class="text-xs text-slate-500">আয়ের তুলনায় ব্যয়</p>
+        <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${m.pct}%</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Category Expense Progress -->
+      <div class="card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base">খাতভিত্তিক ব্যয়ের অবস্থা</h3>
+          <button onclick="openShonsharCatModal('expense')" class="text-xs font-bold text-teal-700">খাত কাস্টমাইজ করুন</button>
+        </div>
+        ${Object.keys(catSums).length === 0 ? `<p class="text-xs text-slate-500">এই মাসে এখনো কোনো ব্যয় রেকর্ড হয়নি।</p>` :
+          Object.entries(catSums).sort((a, b) => b[1] - a[1]).map(([cat, amt]) => {
+            const p = m.expense > 0 ? Math.round((amt / m.expense) * 100) : 0;
+            return `
+              <div class="space-y-1 text-xs">
+                <div class="flex justify-between font-semibold"><span>${esc(cat)}</span><span>${formatBDT(amt)} (${p}%)</span></div>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-teal-600" style="width:${p}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base">সাম্প্রতিক লেনদেন</h3>
+          <div class="flex gap-2">
+            <button onclick="setShonsharTab('compare')" class="text-xs font-bold text-amber-600">চার্ট দেখুন</button>
+            <button onclick="setShonsharTab('all')" class="text-xs font-bold text-teal-700">সব দেখুন</button>
+          </div>
+        </div>
+        ${recent.length === 0 ? `<p class="text-xs text-slate-500">এই মাসে কোনো লেনদেন নেই।</p>` :
+          recent.map(t => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+              <div>
+                <p class="font-bold">${esc(t.category)} <span class="font-normal text-slate-400">• ${t.date}</span></p>
+                <p class="text-slate-500">${esc(t.wallet)} ${t.note ? '• ' + esc(t.note) : ''}</p>
+              </div>
+              <span class="font-bold ${t.type === 'income' ? 'text-emerald-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '−'} ${formatBDT(t.amount)}</span>
+            </div>
+          `).join('')}
+      </div>
+    </div>
+
+    <!-- Wallet Balances -->
+    <div class="card p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-base">ব্যালেন্স কোথায় কোথায় আছে (খাতভিত্তিক জমা)</h3>
+        <div class="flex gap-2">
+          <button onclick="openWalletTransferModal()" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 text-xs font-bold">⇄ খাত ট্রান্সফার / সমন্বয়</button>
+          <button onclick="openShonsharCatModal('wallet')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">⚙ ব্যালেন্সের খাত কাস্টমাইজ</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        ${state.shonshar.wallets.map(w => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <p class="text-[11px] text-slate-500 truncate">${esc(w)}</p>
+            <p class="text-lg font-extrabold mt-1 ${(wallets[w] || 0) >= 0 ? 'text-teal-700 dark:text-teal-300' : 'text-rose-600'}">${formatBDT(wallets[w] || 0)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderShonsharEntry() {
+  const isInc = state.ui.shonsharEntryType === 'income';
+  const cats = isInc ? state.shonshar.incomeCategories : state.shonshar.expenseCategories;
+  const recent = [...state.shonshar.transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <form onsubmit="addShonsharTx(event)" class="card p-5 space-y-3.5">
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+        <button type="button" onclick="setShonsharEntryType('expense')" class="py-2 rounded-lg text-xs sm:text-sm font-bold ${!isInc ? 'bg-rose-600 text-white shadow' : ''}">ব্যয় (খরচ)</button>
+        <button type="button" onclick="setShonsharEntryType('income')" class="py-2 rounded-lg text-xs sm:text-sm font-bold ${isInc ? 'bg-emerald-700 text-white shadow' : ''}">আয় (জমা)</button>
+      </div>
+      <label class="block text-xs font-semibold">পরিমাণ (টাকা) *
+        <input name="amount" id="shon-entry-amt" type="number" min="1" required placeholder="0" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-base font-bold" />
+      </label>
+      <div class="flex items-end gap-2">
+        <label class="flex-1 text-xs font-semibold">খাত নির্বাচন করুন *
+          <select name="category" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            ${cats.map(c => `<option>${esc(c)}</option>`).join('')}
+          </select>
+        </label>
+        <button type="button" onclick="openShonsharCatModal('${isInc ? 'income' : 'expense'}')" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">+ নতুন</button>
+      </div>
+      <label class="block text-xs font-semibold">ব্যালেন্সের খাত (কোথায় জমা/খরচ)
+        <select name="wallet" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+          ${state.shonshar.wallets.map(w => `<option>${esc(w)}</option>`).join('')}
+        </select>
+      </label>
+      <label class="block text-xs font-semibold">তারিখ *
+        <input name="date" type="date" value="${todayISO()}" required class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      </label>
+      <label class="block text-xs font-semibold">বিবরণ (ঐচ্ছিক)
+        <input name="note" placeholder="বিস্তারিত লিখুন..." class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+      </label>
+      <button type="submit" class="w-full py-2.5 rounded-xl text-white text-sm font-bold ${isInc ? 'bg-emerald-700 hover:bg-emerald-600' : 'bg-rose-600 hover:bg-rose-500'}">
+        ${isInc ? 'আয় হিসেবে সেভ করুন' : 'ব্যয় হিসেবে সেভ করুন'}
+      </button>
+      ${isInc ? `<button type="button" onclick="sendSalaryToSadaqah()" class="w-full py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">এই বেতন দিয়ে সাদাকাহ ক্যালকুলেটরে যান →</button>` : ''}
+    </form>
+
+    <div class="card p-5 space-y-3">
+      <h3 class="font-bold text-base">আজকের ও সাম্প্রতিক এন্ট্রি</h3>
+      ${recent.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো এন্ট্রি নেই।</p>` :
+        recent.map(t => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+            <div>
+              <p class="font-bold">${esc(t.category)} • ${t.date}</p>
+              <p class="text-slate-500">${esc(t.wallet)} ${t.note ? '• ' + esc(t.note) : ''}</p>
+            </div>
+            <span class="font-bold ${t.type === 'income' ? 'text-emerald-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '−'} ${formatBDT(t.amount)}</span>
+          </div>
+        `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderShonsharAllTx() {
+  const tf = state.ui.shonsharTxFilter;
+  const cf = state.ui.shonsharTxCat;
+  const allCats = [...new Set([...state.shonshar.incomeCategories, ...state.shonshar.expenseCategories])];
+  const rows = state.shonshar.transactions
+    .filter(t => tf === 'all' ? true : t.type === tf)
+    .filter(t => cf === 'all' ? true : t.category === cf)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  return `
+  <div class="card p-5 space-y-4">
+    <div class="flex flex-wrap gap-2">
+      <select onchange="setShonsharFilter('shonsharTxFilter', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
+        <option value="all" ${tf==='all'?'selected':''}>সব (আয় ও ব্যয়)</option>
+        <option value="income" ${tf==='income'?'selected':''}>শুধু আয়</option>
+        <option value="expense" ${tf==='expense'?'selected':''}>শুধু ব্যয়</option>
+      </select>
+      <select onchange="setShonsharFilter('shonsharTxCat', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
+        <option value="all">সব খাত</option>
+        ${allCats.map(c => `<option value="${esc(c)}" ${cf===c?'selected':''}>${esc(c)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left">
+        <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+          <tr><th class="py-2 pr-3">তারিখ</th><th class="py-2 pr-3">ধরন</th><th class="py-2 pr-3">খাত</th><th class="py-2 pr-3">ওয়ালেট</th><th class="py-2 pr-3">বিবরণ</th><th class="py-2 pr-3 text-right">টাকা</th><th class="py-2 text-right">অ্যাকশন</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${rows.length === 0 ? `<tr><td colspan="7" class="py-4 text-center text-slate-500">কোনো লেনদেন নেই।</td></tr>` :
+            rows.map(t => `
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">${t.date}</td>
+                <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.type==='income'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'}">${t.type==='income'?'আয়':'ব্যয়'}</span></td>
+                <td class="py-2 pr-3 font-medium">${esc(t.category)}</td>
+                <td class="py-2 pr-3 text-slate-500">${esc(t.wallet)}</td>
+                <td class="py-2 pr-3 text-slate-500">${esc(t.note || '—')}</td>
+                <td class="py-2 pr-3 text-right font-bold">${formatBDT(t.amount)}</td>
+                <td class="py-2 text-right"><button onclick="deleteShonsharTx('${t.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i></button></td>
+              </tr>
+            `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderShonsharCategories() {
+  const m = calcShonsharMonthStats(state.ui.shonsharMonth);
+  const incMap = {}, expMap = {};
+  m.txs.forEach(t => {
+    if (t.type === 'income') incMap[t.category] = (incMap[t.category] || 0) + Number(t.amount);
+    else expMap[t.category] = (expMap[t.category] || 0) + Number(t.amount);
+  });
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-5 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-base text-emerald-700">আয়ের খাতভিত্তিক হিসাব</h3><button onclick="openShonsharCatModal('income')" class="text-xs font-bold text-teal-700">কাস্টমাইজ</button></div>
+      ${state.shonshar.incomeCategories.map(c => {
+        const v = incMap[c] || 0; const p = m.income > 0 ? Math.round(v / m.income * 100) : 0;
+        return `<div class="space-y-1 text-xs"><div class="flex justify-between font-semibold"><span>${esc(c)}</span><span>${formatBDT(v)} (${p}%)</span></div><div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700"><div class="h-full bg-emerald-600 rounded-full" style="width:${p}%"></div></div></div>`;
+      }).join('')}
+    </div>
+    <div class="card p-5 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-base text-rose-600">ব্যয়ের খাতভিত্তিক হিসাব</h3><button onclick="openShonsharCatModal('expense')" class="text-xs font-bold text-teal-700">কাস্টমাইজ</button></div>
+      ${state.shonshar.expenseCategories.map(c => {
+        const v = expMap[c] || 0; const p = m.expense > 0 ? Math.round(v / m.expense * 100) : 0;
+        return `<div class="space-y-1 text-xs"><div class="flex justify-between font-semibold"><span>${esc(c)}</span><span>${formatBDT(v)} (${p}%)</span></div><div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700"><div class="h-full bg-rose-500 rounded-full" style="width:${p}%"></div></div></div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderShonsharCompare() {
+  const months = [...new Set(state.shonshar.transactions.map(t => t.date.slice(0, 7)))].sort();
+  if (!months.includes(state.ui.shonsharMonth)) months.push(state.ui.shonsharMonth);
+  months.sort();
+
+  return `
+  <div class="space-y-5">
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">মাসিক আয় বনাম ব্যয় তুলনা</h3>
+      <div class="relative h-72 w-full"><canvas id="shonsharCompareChart"></canvas></div>
+    </div>
+    <div class="card p-5 overflow-x-auto">
+      <table class="w-full text-xs text-left">
+        <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+          <tr><th class="py-2 pr-3">মাস</th><th class="py-2 pr-3 text-right">মোট আয়</th><th class="py-2 pr-3 text-right">মোট ব্যয়</th><th class="py-2 pr-3 text-right">অবশিষ্ট</th><th class="py-2 text-right">ব্যয়ের হার</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${months.map(mk => {
+            const s = calcShonsharMonthStats(mk);
+            return `<tr><td class="py-2 pr-3 font-bold">${mk}</td><td class="py-2 pr-3 text-right text-emerald-700 font-bold">${formatBDT(s.income)}</td><td class="py-2 pr-3 text-right text-rose-600 font-bold">${formatBDT(s.expense)}</td><td class="py-2 pr-3 text-right font-bold">${formatBDT(s.balance)}</td><td class="py-2 text-right">${s.pct}%</td></tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderShonsharSavings() {
+  const sav = calcShonsharSavings(state.ui.shonsharMonth);
+  const recent = [...state.shonshar.savingsTx].sort((a, b) => b.date.localeCompare(a.date));
+  return `
+  <div class="space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="card p-4 border-l-4 border-l-teal-600"><p class="text-xs text-slate-500">মোট জমাকৃত সেভিংস (সর্বমোট)</p><p class="text-2xl font-extrabold text-teal-700 dark:text-teal-300 mt-1">${formatBDT(sav.total)}</p></div>
+      <div class="card p-4 border-l-4 border-l-emerald-600"><p class="text-xs text-slate-500">এই মাসের সেভিংস (${state.ui.shonsharMonth})</p><p class="text-2xl font-extrabold mt-1">${formatBDT(sav.monthNet)}</p></div>
+      <div class="card p-4 border-l-4 border-l-amber-500"><p class="text-xs text-slate-500">সক্রিয় সেভিংস খাত</p><p class="text-2xl font-extrabold mt-1">${state.shonshar.savingsCategories.length} টি</p></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <form onsubmit="addSavingsTx(event)" class="card p-5 space-y-3 h-fit">
+        <div class="flex justify-between items-center"><h3 class="font-bold text-base">সেভিংস জমা বা উত্তোলন</h3><button type="button" onclick="openShonsharCatModal('savings')" class="text-xs font-bold text-teal-700">+ নতুন খাত যোগ</button></div>
+        <select name="type" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold">
+          <option value="deposit">জমা রাখুন</option>
+          <option value="withdraw">উত্তোলন করুন</option>
+        </select>
+        <input name="amount" type="number" min="1" required placeholder="পরিমাণ (টাকা) *" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-bold" />
+        <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+          ${state.shonshar.savingsCategories.map(c => `<option>${esc(c)}</option>`).join('')}
+        </select>
+        <input name="date" type="date" value="${todayISO()}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <input name="note" placeholder="বিবরণ (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold">সেভিংস রেকর্ড করুন</button>
+      </form>
+      <div class="card p-5 space-y-3">
+        <h3 class="font-bold text-base">খাতভিত্তিক জমা ও ইতিহাস</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs mb-2">
+          ${state.shonshar.savingsCategories.map(c => `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500 truncate">${esc(c)}</p><p class="font-bold text-sm">${formatBDT(sav.byCat[c] || 0)}</p></div>`).join('')}
+        </div>
+        <div class="space-y-2 max-h-60 overflow-y-auto">
+          ${recent.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো সেভিংস লেনদেন নেই।</p>` :
+            recent.map(t => `<div class="flex justify-between items-center p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-xs"><div><p class="font-bold">${esc(t.category)} • ${t.date}</p><p class="text-slate-500">${esc(t.note||'—')}</p></div><span class="font-bold ${t.type==='deposit'?'text-emerald-700':'text-rose-600'}">${t.type==='deposit'?'+':'−'} ${formatBDT(t.amount)}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderShonsharDebts() {
+  const d = calcShonsharDebts();
+  const tf = state.ui.shonsharDebtType;
+  const sf = state.ui.shonsharDebtStatus;
+  const list = state.shonshar.debts
+    .filter(x => tf === 'all' ? true : x.type === tf)
+    .filter(x => sf === 'all' ? true : sf === 'settled' ? x.settled : !x.settled);
+
+  return `
+  <div class="space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="card p-4 border-l-4 border-l-emerald-600"><p class="text-xs text-slate-500">মোট পাওনা (আমি পাব)</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">${formatBDT(d.receivable)}</p></div>
+      <div class="card p-4 border-l-4 border-l-rose-500"><p class="text-xs text-slate-500">মোট দেনা (আমার কাছে পাবে)</p><p class="text-2xl font-extrabold text-rose-600 mt-1">${formatBDT(d.payable)}</p></div>
+      <div class="card p-4 border-l-4 border-l-teal-600"><p class="text-xs text-slate-500">নিট দেনা-পাওনা</p><p class="text-2xl font-extrabold mt-1">${formatBDT(d.net)}</p></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <form onsubmit="addShonsharDebt(event)" class="card p-5 space-y-3 h-fit">
+        <h3 class="font-bold text-base">নতুন দেনা-পাওনা এন্ট্রি</h3>
+        <select name="type" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold">
+          <option value="receivable">পাওনা (আমি পাব)</option>
+          <option value="payable">দেনা (কাছে পাবে)</option>
+        </select>
+        <input name="person" required placeholder="ব্যক্তি বা প্রতিষ্ঠানের নাম *" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <input name="amount" type="number" min="1" required placeholder="টাকার পরিমাণ *" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-bold" />
+        <input name="date" type="date" value="${todayISO()}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <input name="note" placeholder="বিবরণ / ফোন (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold">সেভ করুন</button>
+      </form>
+      <div class="card p-5 lg:col-span-2 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <select onchange="setShonsharFilter('shonsharDebtType', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="all" ${tf==='all'?'selected':''}>সব (দেনা ও পাওনা)</option>
+            <option value="receivable" ${tf==='receivable'?'selected':''}>শুধু পাওনা</option>
+            <option value="payable" ${tf==='payable'?'selected':''}>শুধু দেনা</option>
+          </select>
+          <select onchange="setShonsharFilter('shonsharDebtStatus', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="all" ${sf==='all'?'selected':''}>সব অবস্থা</option>
+            <option value="pending" ${sf==='pending'?'selected':''}>বাকি আছে</option>
+            <option value="settled" ${sf==='settled'?'selected':''}>পরিশোধিত</option>
+          </select>
+        </div>
+        <div class="space-y-2">
+          ${list.length === 0 ? `<p class="text-xs text-slate-500">কোনো দেনা-পাওনার রেকর্ড নেই।</p>` :
+            list.map(x => `
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <p class="font-bold text-sm ${x.settled ? 'line-through text-slate-400' : ''}">${esc(x.person)} <span class="px-2 py-0.5 rounded-full text-[10px] ml-1 ${x.type==='receivable'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'}">${x.type==='receivable'?'পাওনা':'দেনা'}</span></p>
+                  <p class="text-slate-500">${x.date} • ${esc(x.note || '—')}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-extrabold text-sm">${formatBDT(x.amount)}</span>
+                  <button onclick="toggleDebtSettled('${x.id}')" class="px-2.5 py-1 rounded-lg font-semibold ${x.settled ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white'}">${x.settled ? 'পরিশোধিত ✓' : 'পরিশোধ করুন'}</button>
+                  <button onclick="deleteDebt('${x.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// =========================================================================
+// 10. CHARTS INITIALIZATION (Chart.js)
+// =========================================================================
+function initChartsForCurrentView() {
+  if (typeof Chart === 'undefined') return;
+  const isDark = state.ui.darkMode;
+  const textCol = isDark ? '#cbd5e1' : '#334155';
+  const gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+
+  if (state.ui.module === 'amol' && state.ui.amolTab === 'dashboard') {
+    const el = document.getElementById('amolProgressChart');
+    if (el) {
+      const days = state.ui.amolProgressView === 'weekly' ? 7 : 30;
+      const labels = [], data = [];
+      const base = new Date(state.amol.selectedDate + 'T12:00:00');
+      for (let i = days - 1; i >= 0; i--) {
+        const dt = new Date(base); dt.setDate(dt.getDate() - i);
+        const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        labels.push(key.slice(5));
+        const l = (state.amol.logs[state.amol.activeMemberId] || {})[key];
+        data.push(l ? calcAmolDayCompletion(l) : 0);
+      }
+      chartInstances.amol = new Chart(el, {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Progress %', data, backgroundColor: '#10b981', borderRadius: 6 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: textCol }, grid: { color: gridCol } },
+            x: { ticks: { color: textCol, maxRotation: 0 }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+  }
+
+  if (state.ui.module === 'sadaqah' && state.ui.sadaqahTab === 'dashboard') {
+    const catEl = document.getElementById('sadaqahCatChart');
+    if (catEl) {
+      const sums = {};
+      state.sadaqah.transactions.filter(t => t.type === 'expense').forEach(t => { sums[t.category] = (sums[t.category] || 0) + Number(t.amount); });
+      const labels = Object.keys(sums);
+      const vals = Object.values(sums);
+      const colors = labels.map(l => (state.sadaqah.categories.find(c => c.name === l) || { color: '#10b981' }).color);
+      chartInstances.sadCat = new Chart(catEl, {
+        type: 'doughnut',
+        data: { labels: labels.length ? labels : ['কোনো দান নেই'], datasets: [{ data: vals.length ? vals : [1], backgroundColor: labels.length ? colors : ['#cbd5e1'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textCol, boxWidth: 12 } } } }
+      });
+    }
+    const monEl = document.getElementById('sadaqahMonthlyChart');
+    if (monEl) {
+      const carry = calcSadaqahMonthlyCarry(state.ui.sadaqahYear);
+      chartInstances.sadMon = new Chart(monEl, {
+        type: 'bar',
+        data: {
+          labels: carry.map(r => r.name.slice(0, 4)),
+          datasets: [
+            { label: 'জমা', data: carry.map(r => r.due), backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'প্রদান', data: carry.map(r => r.paid), backgroundColor: '#f59e0b', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { color: textCol }, grid: { color: gridCol } }, x: { ticks: { color: textCol }, grid: { display: false } } },
+          plugins: { legend: { labels: { color: textCol } } }
+        }
+      });
+    }
+  }
+
+  if (state.ui.module === 'shonshar' && state.ui.shonsharTab === 'compare') {
+    const el = document.getElementById('shonsharCompareChart');
+    if (el) {
+      const months = [...new Set(state.shonshar.transactions.map(t => t.date.slice(0, 7)))];
+      if (!months.includes(state.ui.shonsharMonth)) months.push(state.ui.shonsharMonth);
+      months.sort();
+      chartInstances.shon = new Chart(el, {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            { label: 'মোট আয়', data: months.map(m => calcShonsharMonthStats(m).income), backgroundColor: '#10b981', borderRadius: 5 },
+            { label: 'মোট ব্যয়', data: months.map(m => calcShonsharMonthStats(m).expense), backgroundColor: '#ef4444', borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { color: textCol }, grid: { color: gridCol } }, x: { ticks: { color: textCol }, grid: { display: false } } },
+          plugins: { legend: { labels: { color: textCol } } }
+        }
+      });
+    }
+  }
+}
+
+// =========================================================================
+// 11. EVENT HANDLERS & MUTATIONS
+// =========================================================================
+function saveAndToast(msg) { saveState(); showToast(msg); }
+
+// --- Amol Handlers ---
+function setAmolTab(tab) { state.ui.amolTab = tab; saveState(); renderApp(); }
+function setAmolProgressView(v) { state.ui.amolProgressView = v; saveState(); renderApp(); }
+function changeAmolMember(id) { state.amol.activeMemberId = id; saveState(); renderApp(); }
+function setAmolDate(d) { if (d) { state.amol.selectedDate = d; saveState(); renderApp(); } }
+function shiftAmolDate(delta) {
+  const dt = new Date(state.amol.selectedDate + 'T12:00:00');
+  dt.setDate(dt.getDate() + delta);
+  state.amol.selectedDate = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  saveState(); renderApp();
+}
+function toggleAmolSound() { state.amol.soundOn = !state.amol.soundOn; saveState(); renderApp(); }
+function selectDhikr(id) { state.amol.selectedDhikr = id; saveState(); renderApp(); }
+function tapTasbih() {
+  const log = getAmolDayLog();
+  const curD = DHIKR_LIST.find(d => d.id === state.amol.selectedDhikr) || DHIKR_LIST[0];
+  log.tasbih[curD.id] = Number(log.tasbih[curD.id] || 0) + 1;
+  playTasbihBeep(log.tasbih[curD.id] === curD.target);
+  saveState(); renderApp();
+}
+function resetTasbih() {
+  const log = getAmolDayLog();
+  log.tasbih[state.amol.selectedDhikr] = 0;
+  saveState(); renderApp(); showToast('তাসবিহ রিসেট হয়েছে', 'info');
+}
+function toggleAmolDeed(deed) {
+  const log = getAmolDayLog();
+  const idx = log.deedsDone.indexOf(deed);
+  if (idx >= 0) log.deedsDone.splice(idx, 1);
+  else log.deedsDone.push(deed);
+  saveState(); renderApp();
+}
+function setSalatFarz(prayer, val) { getAmolDayLog().salat[prayer].farz = val; saveState(); renderApp(); }
+function setSalatSunnah(prayer, field, val) { getAmolDayLog().salat[prayer][field] = Number(val); saveState(); renderApp(); }
+function toggleSalatBool(prayer, field) { const p = getAmolDayLog().salat[prayer]; p[field] = !p[field]; saveState(); renderApp(); }
+function addExtraPrayer(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.amol.extraPrayers.push({ id: uid('ep'), name: fd.get('name'), duration: fd.get('duration'), startDate: state.amol.selectedDate });
+  saveState(); renderApp(); showToast('অতিরিক্ত নামাজ প্ল্যান যোগ হয়েছে');
+}
+function toggleExtraPrayer(id) {
+  const log = getAmolDayLog();
+  if (!log.extraDone) log.extraDone = [];
+  const i = log.extraDone.indexOf(id);
+  if (i >= 0) log.extraDone.splice(i, 1); else log.extraDone.push(id);
+  saveState(); renderApp();
+}
+function removeExtraPrayer(id) { state.amol.extraPrayers = state.amol.extraPrayers.filter(x => x.id !== id); saveState(); renderApp(); }
+function setFastingType(type) { getAmolDayLog().fasting.type = type; saveState(); renderApp(); }
+function setFastingNote(note) { getAmolDayLog().fasting.note = note; saveState(); }
+function adjustQaza(delta) { state.amol.qazaRemaining = Math.max(0, Number(state.amol.qazaRemaining || 0) + delta); saveState(); renderApp(); }
+function addFastingType(e) {
+  e.preventDefault();
+  const t = new FormData(e.target).get('type').trim();
+  if (t && !state.amol.fastingTypes.includes(t)) state.amol.fastingTypes.push(t);
+  saveState(); renderApp();
+}
+function updateQuranLog(field, val) { getAmolDayLog().quran[field] = val; saveState(); renderApp(); }
+function stepQuranLog(field, delta) { const q = getAmolDayLog().quran; q[field] = Math.max(0, Number(q[field] || 0) + delta); saveState(); renderApp(); }
+function addSurahTarget(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.amol.surahTargets.push({ id: uid('st'), surah: fd.get('surah'), type: fd.get('type'), targetAyahs: Number(fd.get('target') || 20), memorized: 0, status: 'In Progress' });
+  saveState(); renderApp(); showToast('সূরা টার্গেট যোগ হয়েছে');
+}
+function stepSurahTarget(id, delta) {
+  const t = state.amol.surahTargets.find(x => x.id === id);
+  if (t) { t.memorized = Math.max(0, t.memorized + delta); if (t.memorized >= t.targetAyahs) t.status = 'Achieved (Succeeded)'; }
+  saveState(); renderApp();
+}
+function updateSurahTargetStatus(id, st) { const t = state.amol.surahTargets.find(x => x.id === id); if (t) t.status = st; saveState(); renderApp(); }
+function removeSurahTarget(id) { state.amol.surahTargets = state.amol.surahTargets.filter(x => x.id !== id); saveState(); renderApp(); }
+function updateHadithLog(field, val) { getAmolDayLog().hadith[field] = val; saveState(); if (field === 'count' || field === 'book') renderApp(); }
+function stepHadithLog(delta) { const h = getAmolDayLog().hadith; h.count = Math.max(0, Number(h.count || 0) + delta); saveState(); renderApp(); }
+function setBookTarget(field, val) { state.amol.bookTarget[field] = Math.max(1, Number(val || 1)); saveState(); renderApp(); }
+function addIslamicBook(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.amol.books.push({ id: uid('bk'), title: fd.get('title'), totalPages: Number(fd.get('totalPages') || 100), readPages: 0, completed: false });
+  saveState(); renderApp(); showToast('বই যোগ করা হয়েছে');
+}
+function stepBookPages(id, delta) { const b = state.amol.books.find(x => x.id === id); if (b) { b.readPages = Math.min(b.totalPages, b.readPages + delta); if (b.readPages >= b.totalPages) b.completed = true; } saveState(); renderApp(); }
+function toggleBookComplete(id) { const b = state.amol.books.find(x => x.id === id); if (b) b.completed = !b.completed; saveState(); renderApp(); }
+function removeBook(id) { state.amol.books = state.amol.books.filter(x => x.id !== id); saveState(); renderApp(); }
+function setAmolDuaFilter(f) { state.ui.amolDuaFilter = f; saveState(); renderApp(); }
+function addAmolDua(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.amol.duas.unshift({ id: uid('dua'), title: fd.get('title'), category: fd.get('category'), arabic: fd.get('arabic'), meaning: fd.get('meaning') });
+  saveState(); renderApp(); showToast('দোয়া যোগ করা হয়েছে');
+}
+function removeDua(id) { state.amol.duas = state.amol.duas.filter(d => d.id !== id); saveState(); renderApp(); }
+function addAmolDeed(e) {
+  e.preventDefault();
+  const deed = new FormData(e.target).get('deed').trim();
+  if (deed) state.amol.deeds.push(deed);
+  saveState(); renderApp(); showToast('নতুন আমল যোগ হয়েছে');
+}
+function removeAmolDeed(idx) { state.amol.deeds.splice(idx, 1); saveState(); renderApp(); }
+function addAmolMember(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const id = uid('mem');
+  state.amol.members.push({ id, name: fd.get('name').trim(), relation: fd.get('relation').trim() || 'Family' });
+  saveState(); renderApp(); showToast('নতুন সদস্য যোগ হয়েছে');
+}
+function removeAmolMember(id) {
+  state.amol.members = state.amol.members.filter(m => m.id !== id);
+  if (state.amol.activeMemberId === id) state.amol.activeMemberId = 'me';
+  saveState(); renderApp();
+}
+
+// --- Sadaqah Handlers ---
+function setSadaqahTab(t) { state.ui.sadaqahTab = t; saveState(); renderApp(); }
+function setSadaqahYear(y) { state.ui.sadaqahYear = Number(y); saveState(); renderApp(); }
+function setSadaqahNetMonth(m) { state.sadaqah.netMonth = m; saveState(); renderApp(); }
+function toggleSadaqahAuto(field) { state.sadaqah[field] = !state.sadaqah[field]; saveState(); renderApp(); }
+function updateSadaqahCalc(field, val, rerender = false) {
+  state.sadaqah[field] = field === 'calcMonth' ? val : Number(val || 0);
+  saveState();
+  if (rerender || field === 'calcMonth') renderApp();
+}
+function depositCalculatedSadaqah() {
+  const amt = Math.round((Number(state.sadaqah.salary || 0) * Number(state.sadaqah.rate || 0)) / 100);
+  if (amt <= 0) return showToast('সঠিক বেতন ও হার দিন', 'error');
+  state.sadaqah.transactions.push({
+    id: uid('stx'), type: 'income', amount: amt, category: 'বেতন থেকে বরাদ্দ',
+    date: state.sadaqah.calcMonth + '-01', month: state.sadaqah.calcMonth, note: `${state.sadaqah.rate}% হারে সাদাকা জমা`
+  });
+  saveState(); renderApp(); showToast(`${formatBDT(amt)} সাদাকা ব্যালেন্সে জমা হয়েছে`);
+}
+function quickSadaqahGive(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const amt = Number(fd.get('amount') || 0);
+  const date = fd.get('date');
+  const cat = fd.get('category');
+  const note = fd.get('note') || '';
+  state.sadaqah.transactions.push({ id: uid('stx'), type: 'expense', amount: amt, category: cat, date, month: date.slice(0, 7), note });
+  if (fd.get('syncShonshar')) {
+    state.shonshar.transactions.push({
+      id: uid('shtx'), type: 'expense', amount: amt, category: 'অন্যান্য খরচ',
+      wallet: state.shonshar.wallets[0], date, note: `[সাদাকাহ] ${cat}${note ? ' - ' + note : ''}`
+    });
+    const log = getAmolDayLog(state.amol.activeMemberId, date);
+    if (!log.deedsDone.includes('Sadaqah / Charity')) log.deedsDone.push('Sadaqah / Charity');
+  }
+  saveState(); renderApp(); showToast(`${formatBDT(amt)} সাদাকা প্রদান রেকর্ড হয়েছে`);
+}
+function toggleInstitutionMonth(instId, mk) {
+  const inst = state.sadaqah.institutions.find(i => i.id === instId);
+  if (!inst) return;
+  if (!inst.paid) inst.paid = {};
+  const nowPaid = !inst.paid[mk];
+  inst.paid[mk] = nowPaid;
+  if (nowPaid && state.sadaqah.autoDeductInst) {
+    state.sadaqah.transactions.push({
+      id: uid('stx'), type: 'expense', amount: Number(inst.monthlyAmount), category: inst.category,
+      date: mk + '-01', month: mk, note: `প্রতিষ্ঠান: ${inst.name} (${mk})`, sourceRef: `${instId}_${mk}`
+    });
+  } else if (!nowPaid) {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== `${instId}_${mk}`);
+  }
+  saveState(); renderApp(); showToast(nowPaid ? 'পেইড হিসেবে চিহ্নিত' : 'বাকি হিসেবে চিহ্নিত');
+}
+function removeInstitution(id) { state.sadaqah.institutions = state.sadaqah.institutions.filter(i => i.id !== id); saveState(); renderApp(); }
+function setFridayAmount(v) { state.sadaqah.fridayAmount = Math.max(1, Number(v || 100)); saveState(); renderApp(); }
+function setFridayFilter(f) { state.ui.sadaqahFridayFilter = f; saveState(); renderApp(); }
+function toggleFridayPaid(dt) {
+  const nowPaid = !state.sadaqah.fridaysPaid[dt];
+  state.sadaqah.fridaysPaid[dt] = nowPaid;
+  if (nowPaid && state.sadaqah.autoDeductFriday) {
+    state.sadaqah.transactions.push({
+      id: uid('stx'), type: 'expense', amount: Number(state.sadaqah.fridayAmount), category: state.sadaqah.fridayCategory,
+      date: dt, month: dt.slice(0, 7), note: `শুক্রবারের সাদাকা (${dt})`, sourceRef: `fri_${dt}`
+    });
+  } else if (!nowPaid) {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== `fri_${dt}`);
+  }
+  saveState(); renderApp();
+}
+function addSadaqahCategory(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.sadaqah.categories.push({ id: uid('cat'), name: fd.get('name').trim(), color: fd.get('color') });
+  saveState(); renderApp(); showToast('নতুন খাত যোগ হয়েছে');
+}
+function removeSadaqahCategory(id) { state.sadaqah.categories = state.sadaqah.categories.filter(c => c.id !== id); saveState(); renderApp(); }
+function setSadaqahFilter(k, v) { state.ui[k] = v; saveState(); renderApp(); }
+function resetSadaqahFilters() { state.ui.sadaqahTxSearch = ''; state.ui.sadaqahTxType = 'all'; state.ui.sadaqahTxCat = 'all'; saveState(); renderApp(); }
+function deleteSadaqahTx(id) { state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.id !== id); saveState(); renderApp(); }
+
+// --- Shonshar Handlers ---
+function setShonsharTab(t) { state.ui.shonsharTab = t; saveState(); renderApp(); }
+function setShonsharMonth(m) { if (m) { state.ui.shonsharMonth = m; saveState(); renderApp(); } }
+function shiftShonsharMonth(delta) {
+  const [y, m] = state.ui.shonsharMonth.split('-').map(Number);
+  const dt = new Date(y, m - 1 + delta, 1);
+  state.ui.shonsharMonth = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+  saveState(); renderApp();
+}
+function setShonsharEntryType(t) { state.ui.shonsharEntryType = t; saveState(); renderApp(); }
+function quickJumpShonsharEntry(t) { state.ui.shonsharEntryType = t; state.ui.shonsharTab = 'entry'; saveState(); renderApp(); }
+function addShonsharTx(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const date = fd.get('date');
+  state.shonshar.transactions.push({
+    id: uid('shtx'), type: state.ui.shonsharEntryType, amount: Number(fd.get('amount') || 0),
+    category: fd.get('category'), wallet: fd.get('wallet'), date, note: fd.get('note') || ''
+  });
+  state.ui.shonsharMonth = date.slice(0, 7);
+  saveState(); renderApp(); showToast('লেনদেন সফলভাবে সেভ হয়েছে');
+}
+function sendSalaryToSadaqah() {
+  const amtEl = document.getElementById('shon-entry-amt');
+  const amt = amtEl ? Number(amtEl.value || 0) : 0;
+  if (amt > 0) state.sadaqah.salary = amt;
+  switchModule('sadaqah', 'dashboard');
+  showToast('বেতন সাদাকাহ ক্যালকুলেটরে পাঠানো হয়েছে');
+}
+function deleteShonsharTx(id) { state.shonshar.transactions = state.shonshar.transactions.filter(t => t.id !== id); saveState(); renderApp(); }
+function setShonsharFilter(k, v) { state.ui[k] = v; saveState(); renderApp(); }
+function addSavingsTx(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.shonshar.savingsTx.push({
+    id: uid('sav'), type: fd.get('type'), amount: Number(fd.get('amount') || 0),
+    category: fd.get('category'), date: fd.get('date'), note: fd.get('note') || ''
+  });
+  saveState(); renderApp(); showToast('সেভিংস এন্ট্রি সংরক্ষিত হয়েছে');
+}
+function addShonsharDebt(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.shonshar.debts.push({
+    id: uid('dbt'), type: fd.get('type'), person: fd.get('person'),
+    amount: Number(fd.get('amount') || 0), date: fd.get('date'), note: fd.get('note') || '', settled: false
+  });
+  saveState(); renderApp(); showToast('দেনা-পাওনা সেভ হয়েছে');
+}
+function toggleDebtSettled(id) { const d = state.shonshar.debts.find(x => x.id === id); if (d) d.settled = !d.settled; saveState(); renderApp(); }
+function deleteDebt(id) { state.shonshar.debts = state.shonshar.debts.filter(x => x.id !== id); saveState(); renderApp(); }
+
+// =========================================================================
+// 12. MODALS (Branding/Logo, Backup/Restore, Guide, Sadaqah Tx, Shonshar Cats)
+// =========================================================================
+function openBrandingModal() {
+  openModal('হেডার ও একীভূত লোগো কাস্টমাইজ', `
+    <div class="space-y-4 text-sm">
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+        <div class="w-16 h-16 rounded-full p-0.5 bg-amber-400 shrink-0">
+          ${state.branding.customLogoDataUrl ? `<img src="${state.branding.customLogoDataUrl}" class="w-full h-full object-cover rounded-full bg-white" />` : UNIFIED_CREST_SVG}
+        </div>
+        <div class="text-xs space-y-1">
+          <p class="font-bold">৩-ইন-১ একীভূত ক্রেস্ট (ডিফল্ট)</p>
+          <p class="text-slate-500">আমলের অর্ধচন্দ্র ও পাতা + সাদাকাহর ৮-কোণা জ্যামিতিক তারা + সংসারখাতার ঘর ও ওয়ালেট প্রতীক একসাথে যুক্ত।</p>
+        </div>
+      </div>
+      <form onsubmit="saveBranding(event)" class="space-y-3">
+        <label class="block text-xs font-semibold">অ্যাপের শিরোনাম <input name="title" value="${esc(state.branding.title)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" /></label>
+        <label class="block text-xs font-semibold">উপ-শিরোনাম <input name="subtitle" value="${esc(state.branding.subtitle)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" /></label>
+        <label class="block text-xs font-semibold">সংক্ষিপ্ত বিবরণ (ট্যাগলাইন) <input name="tagline" value="${esc(state.branding.tagline)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" /></label>
+        <label class="block text-xs font-semibold">নিজস্ব লোগো আপলোড (ঐচ্ছিক)
+          <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="w-full mt-1 text-xs" />
+        </label>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">সংরক্ষণ করুন</button>
+          <button type="button" onclick="resetDefaultLogo()" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">ডিফল্ট একীভূত লোগো ফিরিয়ে আনুন</button>
+        </div>
+      </form>
+    </div>
+  `);
+}
+function saveBranding(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.branding.title = fd.get('title').trim() || 'বারাকাহ লাইফ হাব';
+  state.branding.subtitle = fd.get('subtitle').trim();
+  state.branding.tagline = fd.get('tagline').trim();
+  saveState(); closeModal(); renderApp(); showToast('ব্র্যান্ডিং আপডেট হয়েছে');
+}
+function handleCustomLogoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { state.branding.customLogoDataUrl = reader.result; saveState(); renderApp(); openBrandingModal(); setupDynamicPWA(); showToast('কাস্টম লোগো সেট হয়েছে'); };
+  reader.readAsDataURL(file);
+}
+function resetDefaultLogo() { state.branding.customLogoDataUrl = null; saveState(); renderApp(); openBrandingModal(); setupDynamicPWA(); showToast('ডিফল্ট ৩-ইন-১ লোগো ফেরত আনা হয়েছে'); }
+
+function openSadaqahTxModal(type) {
+  openModal(type === 'income' ? '+ সাদাকা জমা যোগ' : '− সাদাকা দান প্রদান', `
+    <form onsubmit="submitSadaqahModalTx(event, '${type}')" class="space-y-3 text-sm">
+      <input name="amount" type="number" min="1" required placeholder="পরিমাণ (৳)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+      <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+        ${type === 'income' ? `<option>বেতন থেকে বরাদ্দ</option><option>ব্যক্তিগত জমা</option><option>অন্যান্য জমা</option>` : state.sadaqah.categories.map(c => `<option>${esc(c.name)}</option>`).join('')}
+      </select>
+      <input name="date" type="date" value="${todayISO()}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      <input name="note" placeholder="বিবরণ / প্রাপক (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold">সংরক্ষণ করুন</button>
+    </form>
+  `);
+}
+function submitSadaqahModalTx(e, type) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const date = fd.get('date');
+  state.sadaqah.transactions.push({ id: uid('stx'), type, amount: Number(fd.get('amount')), category: fd.get('category'), date, month: date.slice(0, 7), note: fd.get('note') || '' });
+  saveState(); closeModal(); renderApp(); showToast('সাদাকা লেনদেন সংরক্ষিত হয়েছে');
+}
+
+function openAddInstitutionModal() {
+  openModal('নতুন প্রতিষ্ঠান যোগ করুন', `
+    <form onsubmit="submitAddInstitution(event)" class="space-y-3 text-sm">
+      <input name="name" required placeholder="প্রতিষ্ঠানের নাম *" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+        ${state.sadaqah.categories.map(c => `<option>${esc(c.name)}</option>`).join('')}
+      </select>
+      <input name="monthlyAmount" type="number" min="1" required placeholder="মাসিক প্রতিশ্রুতি (৳) *" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold">যোগ করুন</button>
+    </form>
+  `);
+}
+function submitAddInstitution(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  state.sadaqah.institutions.push({ id: uid('inst'), name: fd.get('name'), category: fd.get('category'), monthlyAmount: Number(fd.get('monthlyAmount')), paid: {} });
+  saveState(); closeModal(); renderApp(); showToast('প্রতিষ্ঠান যোগ করা হয়েছে');
+}
+
+function openShonsharCatModal(activeType = 'expense') {
+  const keyMap = { expense: 'expenseCategories', income: 'incomeCategories', savings: 'savingsCategories', wallet: 'wallets' };
+  const labelMap = { expense: 'ব্যয়ের খাত', income: 'আয়ের খাত', savings: 'সেভিংস খাত', wallet: 'ব্যালেন্স খাত' };
+  const list = state.shonshar[keyMap[activeType]];
+  openModal('সংসারখাতা — খাত কাস্টমাইজ', `
+    <div class="space-y-4">
+      <div class="flex flex-wrap gap-1.5">
+        ${Object.keys(keyMap).map(k => `
+          <button onclick="openShonsharCatModal('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${k===activeType ? 'bg-teal-700 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${labelMap[k]}</button>
+        `).join('')}
+      </div>
+      <form onsubmit="addShonsharCatItem(event, '${keyMap[activeType]}', '${activeType}')" class="flex gap-2">
+        <input name="name" required placeholder="নতুন ${labelMap[activeType]}..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 text-white text-xs font-bold">যোগ</button>
+      </form>
+      <div class="space-y-2 max-h-60 overflow-y-auto">
+        ${list.map((item, i) => `
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-sm">
+            <span>${esc(item)}</span>
+            <button onclick="removeShonsharCatItem('${keyMap[activeType]}', ${i}, '${activeType}')" class="text-rose-500 text-xs font-semibold">মুছুন</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `);
+}
+function addShonsharCatItem(e, key, type) {
+  e.preventDefault();
+  const n = new FormData(e.target).get('name').trim();
+  if (n && !state.shonshar[key].includes(n)) state.shonshar[key].push(n);
+  saveState(); renderApp(); openShonsharCatModal(type);
+}
+function removeShonsharCatItem(key, idx, type) {
+  state.shonshar[key].splice(idx, 1);
+  saveState(); renderApp(); openShonsharCatModal(type);
+}
+
+function openWalletTransferModal() {
+  openModal('ব্যালেন্স খাত ট্রান্সফার / সমন্বয়', `
+    <form onsubmit="submitWalletTransfer(event)" class="space-y-3 text-sm">
+      <label class="block text-xs font-semibold">কোন খাত থেকে <select name="from" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+        <option value="__direct__">সরাসরি জমা (+) যোগ করুন</option>
+        ${state.shonshar.wallets.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('')}
+      </select></label>
+      <label class="block text-xs font-semibold">কোন খাতে <select name="to" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+        ${state.shonshar.wallets.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('')}
+      </select></label>
+      <input name="amount" type="number" min="1" required placeholder="টাকার পরিমাণ" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold">সমন্বয় সম্পন্ন করুন</button>
+    </form>
+  `);
+}
+function submitWalletTransfer(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const from = fd.get('from'), to = fd.get('to'), amt = Number(fd.get('amount') || 0);
+  if (from !== '__direct__') state.shonshar.walletAdjustments[from] = Number(state.shonshar.walletAdjustments[from] || 0) - amt;
+  state.shonshar.walletAdjustments[to] = Number(state.shonshar.walletAdjustments[to] || 0) + amt;
+  saveState(); closeModal(); renderApp(); showToast('ব্যালেন্স ট্রান্সফার সম্পন্ন হয়েছে');
+}
+
+function openBackupModal() {
+  openModal('তথ্য সংরক্ষণ, ব্যাকআপ ও রিস্টোর', `
+    <div class="space-y-4 text-sm">
+      <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 space-y-2.5">
+        <p class="text-xs font-bold text-emerald-900 dark:text-emerald-300">১. একীভূত ব্যাকআপ ও রিস্টোর (সব অ্যাপ একসাথে)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="downloadJSONBackup()" class="p-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> সম্পূর্ণ ব্যাকআপ (JSON)</button>
+          <label class="p-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> রিস্টোর (১টি বা একাধিক JSON)
+            <input type="file" accept=".json" multiple onchange="restoreSmartJSONFiles(event)" class="hidden" />
+          </label>
+        </div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300">এখানে একীভূত ব্যাকআপ ফাইল অথবা আগের ৩টি অ্যাপের ফাইল একসাথে সিলেক্ট করলে অটোমেটিক চিনে রিস্টোর হবে।</p>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 space-y-2.5">
+        <p class="text-xs font-bold text-amber-900 dark:text-amber-300">২. আগের আলাদা আলাদা ব্যাকআপ ফাইল রিস্টোর করুন</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-400 text-emerald-800 dark:text-emerald-300 text-xs font-bold text-center cursor-pointer hover:bg-emerald-50">
+            🌙 আমল ট্র্যাকার JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'amol')" class="hidden" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-400 text-amber-800 dark:text-amber-300 text-xs font-bold text-center cursor-pointer hover:bg-amber-50">
+            ✦ সাদাকাহ ট্র্যাকার JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'sadaqah')" class="hidden" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-teal-400 text-teal-800 dark:text-teal-300 text-xs font-bold text-center cursor-pointer hover:bg-teal-50">
+            🏠 সংসারখাতা JSON
+            <input type="file" accept=".json" onchange="restoreSingleAppBackup(event, 'shonshar')" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="exportSadaqahCSV()" class="p-2.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">সাদাকাহ CSV</button>
+        <button onclick="exportShonsharCSV()" class="p-2.5 rounded-xl bg-teal-100 text-teal-900 text-xs font-bold">সংসারখাতা CSV</button>
+        <button onclick="loadAllSampleData(); closeModal();" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">নমুনা ডেটা</button>
+        <button onclick="confirmResetAll()" class="p-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">সব ডেটা মুছুন</button>
+      </div>
+    </div>
+  `);
+}
+
+function downloadJSONBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `barakah_life_hub_backup_${todayISO()}.json`; a.click();
+  URL.revokeObjectURL(url);
+  showToast('JSON ব্যাকআপ ডাউনলোড শুরু হয়েছে');
+}
+function restoreJSONBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed.amol && parsed.sadaqah && parsed.shonshar) {
+        state = parsed; saveState(); closeModal(); renderApp(); showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে');
+      } else showToast('সঠিক ব্যাকআপ ফাইল নয়', 'error');
+    } catch (err) { showToast('ফাইল পড়তে সমস্যা হয়েছে', 'error'); }
+  };
+  reader.readAsText(file);
+}
+function exportCSV(filename, headers, rows) {
+  const lines = [headers.join(','), ...rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))];
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+  showToast('CSV ডাউনলোড হয়েছে');
+}
+function exportSadaqahCSV() {
+  exportCSV(`sadaqah_${todayISO()}.csv`, ['Date','Type','Category','Amount','Note'], state.sadaqah.transactions.map(t => [t.date, t.type, t.category, t.amount, t.note]));
+}
+function exportShonsharCSV() {
+  exportCSV(`shonshar_khata_${todayISO()}.csv`, ['Date','Type','Category','Wallet','Amount','Note'], state.shonshar.transactions.map(t => [t.date, t.type, t.category, t.wallet, t.amount, t.note]));
+}
+
+function confirmResetAll() {
+  openModal('নিশ্চিত করুন — সব ডেটা মুছবেন?', `
+    <div class="space-y-4 text-sm">
+      <p class="text-slate-600 dark:text-slate-300">এটি আপনার তিনটি অ্যাপের (আমল, সাদাকাহ ও সংসারখাতা) সংরক্ষিত সব তথ্য মুছে ডিফল্ট অবস্থায় নিয়ে যাবে।</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">বাতিল</button>
+        <button onclick="doResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">হ্যাঁ, সব মুছে ফেলুন</button>
+      </div>
+    </div>
+  `);
+}
+function doResetAll() {
+  state = createDefaultState(); saveState(); closeModal(); renderApp(); showToast('সব ডেটা রিসেট হয়েছে', 'info');
+}
+
+function openGuideModal() {
+  openModal('ব্যবহার নির্দেশিকা ও ইনস্টল গাইড', `
+    <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30">
+        <p class="font-bold text-emerald-800 dark:text-emerald-300">১. একীভূত লোগো সিস্টেম</p>
+        <p>উপরে বামপাশের গোলাকার ৩-ইন-১ ক্রেস্টে ক্লিক করে যেকোনো সময় হোম হাবে ফেরা যাবে। ডানপাশের যুক্ত ৩টি মিনি-লোগো (আমল — সাদাকাহ — সংসারখাতা) দিয়ে দ্রুত অ্যাপ সুইচ করা যাবে।</p>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30">
+        <p class="font-bold text-amber-800 dark:text-amber-300">২. মোবাইল ও ট্যাবে ইনস্টল (PWA গাইড)</p>
+        <p><b>Android (Chrome):</b> ব্রাউজারের মেনু (⋮) → <i>Add to Home screen</i> / <i>Install App</i>।<br/><b>iPad / iPhone (Safari):</b> Share বাটন → <i>Add to Home Screen</i>।</p>
+      </div>
+      <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/30">
+        <p class="font-bold text-teal-800 dark:text-teal-300">৩. রিসেন্ট অ্যাপে লোগো দেখানোর জন্য PWA ফাইল</p>
+        <p class="mb-2">GitHub Pages-এ হোস্ট করার সময় <code>index.html</code>-এর পাশে নিচের <code>manifest.json</code> ও <code>icon-512.png</code> ফাইল দুটি রাখলে ইনস্টল করার পর অ্যাপ আইকন ও রিসেন্ট অ্যাপ ভিউতে একীভূত ৩-ইন-১ লোগো দেখাবে।</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="downloadPWAManifest()" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">manifest.json ডাউনলোড</button>
+          <button onclick="downloadPWAIcon(512)" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 text-xs font-bold">icon-512.png ডাউনলোড</button>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60">
+        <p class="font-bold">৪. ক্রস-অ্যাপ সুবিধা ও হিজরী সংশোধন</p>
+        <p>আমল ট্র্যাকারের তারিখ বারের হিজরী ব্যাজে <b>(− / +)</b> চেপে ±১ বা ±২ দিন চাঁদ দেখা অনুযায়ী ঠিক করা যাবে। সাদাকাহ প্রদানের সময় চেকবক্সে টিক দিলে একসাথে ৩টি অ্যাপই আপডেট হবে।</p>
+      </div>
+    </div>
+  `);
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('দোয়া কপি হয়েছে')).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('দোয়া কপি হয়েছে'); } catch (e) {}
+  ta.remove();
+}
+
+function loadAllSampleData() {
+  const d = todayISO();
+  const mk = currentMonthKey();
+  // Amol sample
+  const log = getAmolDayLog('me', d);
+  log.salat.Fajr = { sunnah: 2, farz: 'jamaat', nafl: false };
+  log.salat.Dhuhr = { sunnahPre: 4, farz: 'jamaat', sunnahPost: 2, nafl: false };
+  log.salat.Asr = { sunnah: 4, farz: 'alone', nafl: false };
+  log.deedsDone = ['Morning & Evening Adhkar', '100x Istighfar', 'Sadaqah / Charity'];
+  log.tasbih.subhanallah = 33; log.tasbih.alhamdulillah = 33; log.tasbih.allahuakbar = 34;
+  log.quran = { surah: '2. Al-Baqarah', pages: 4, ayahs: 25, note: 'সকালের তিলাওয়াত' };
+  log.hadith = { book: 'Riyad as-Salihin', count: 3, ref: 'Hadith 12', note: 'সদকা ও ধৈর্য' };
+
+  // Sadaqah sample
+  if (state.sadaqah.transactions.length === 0) {
+    state.sadaqah.transactions.push(
+      { id: uid('stx'), type: 'income', amount: 1250, category: 'বেতন থেকে বরাদ্দ', date: mk + '-01', month: mk, note: '2.5% মাসিক বরাদ্দ' },
+      { id: uid('stx'), type: 'expense', amount: 500, category: 'মসজিদ ও মাদরাসা', date: mk + '-05', month: mk, note: 'স্থানীয় জামে মসজিদ' },
+      { id: uid('stx'), type: 'expense', amount: 100, category: 'শুক্রবারের সাদাকা', date: d, month: mk, note: 'জুমার দান' }
+    );
+  }
+  // Shonshar sample
+  if (state.shonshar.transactions.length === 0) {
+    state.shonshar.transactions.push(
+      { id: uid('shtx'), type: 'income', amount: 50000, category: 'বেতন', wallet: 'ব্যাংক অ্যাকাউন্ট', date: mk + '-01', note: 'মাসিক বেতন' },
+      { id: uid('shtx'), type: 'expense', amount: 15000, category: 'বাড়ি ভাড়া', wallet: 'ব্যাংক অ্যাকাউন্ট', date: mk + '-02', note: 'বাসা ভাড়া' },
+      { id: uid('shtx'), type: 'expense', amount: 4500, category: 'বাজার ও খাবার', wallet: 'হাতে নগদ (Cash)', date: d, note: 'সাপ্তাহিক বাজার' },
+      { id: uid('shtx'), type: 'expense', amount: 1800, category: 'বিদ্যুৎ, গ্যাস ও ইন্টারনেট', wallet: 'বিকাশ (bKash)', date: mk + '-06', note: 'বিল পরিশোধ' }
+    );
+  }
+  if (state.shonshar.savingsTx.length === 0) {
+    state.shonshar.savingsTx.push({ id: uid('sav'), type: 'deposit', amount: 5000, category: 'ডিপিএস (DPS)', date: mk + '-05', note: 'মাসিক কিস্তি' });
+  }
+  saveState(); renderApp(); showToast('তিনটি অ্যাপেই নমুনা ডেটা লোড হয়েছে!');
+}
+
+// --- Hijri Offset Control ---
+function adjustHijriOffset(delta) {
+  const cur = typeof state.amol.hijriOffset === 'number' ? state.amol.hijriOffset : 0;
+  state.amol.hijriOffset = Math.max(-3, Math.min(3, cur + delta));
+  saveState();
+  renderApp();
+  showToast(`হিজরী তারিখ সংশোধিত: ${state.amol.hijriOffset >= 0 ? '+' : ''}${state.amol.hijriOffset} দিন (${getHijriDate(state.amol.selectedDate)})`, 'info');
+}
+
+// --- Smart Individual & Multi-File JSON Import ---
+function mergeParsedBackup(parsed, forcedType = null) {
+  if (!parsed || typeof parsed !== 'object') return null;
+
+  // Case 1: Unified backup
+  if (!forcedType && parsed.amol && parsed.sadaqah && parsed.shonshar) {
+    state = { ...createDefaultState(), ...parsed };
+    return 'একীভূত (সব ৩টি অ্যাপ)';
+  }
+
+  const keys = Object.keys(parsed).map(k => k.toLowerCase());
+  const detected = forcedType || (
+    (parsed.institutions || parsed.fridaysPaid || keys.some(k => k.includes('sadaqah') || k.includes('friday'))) ? 'sadaqah' :
+    (parsed.wallets || parsed.savingsTx || parsed.debts || parsed.incomeCategories || parsed.expenseCategories) ? 'shonshar' :
+    (parsed.logs || parsed.duas || parsed.deeds || parsed.members || parsed.surahTargets) ? 'amol' : null
+  );
+
+  if (detected === 'amol') {
+    const def = createDefaultState().amol;
+    state.amol = {
+      ...state.amol,
+      ...parsed,
+      members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : state.amol.members,
+      deeds: Array.isArray(parsed.deeds) && parsed.deeds.length ? parsed.deeds : state.amol.deeds,
+      duas: Array.isArray(parsed.duas) && parsed.duas.length ? parsed.duas : state.amol.duas,
+      logs: parsed.logs && typeof parsed.logs === 'object' ? { ...state.amol.logs, ...parsed.logs } : state.amol.logs,
+      hijriOffset: typeof parsed.hijriOffset === 'number' ? parsed.hijriOffset : def.hijriOffset
+    };
+    return 'আমল ট্র্যাকার';
+  }
+
+  if (detected === 'sadaqah') {
+    state.sadaqah = {
+      ...state.sadaqah,
+      ...parsed,
+      categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : state.sadaqah.categories,
+      institutions: Array.isArray(parsed.institutions) && parsed.institutions.length ? parsed.institutions : state.sadaqah.institutions,
+      fridaysPaid: parsed.fridaysPaid && typeof parsed.fridaysPaid === 'object' ? { ...state.sadaqah.fridaysPaid, ...parsed.fridaysPaid } : state.sadaqah.fridaysPaid,
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : state.sadaqah.transactions
+    };
+    return 'সাদাকাহ ট্র্যাকার';
+  }
+
+  if (detected === 'shonshar') {
+    state.shonshar = {
+      ...state.shonshar,
+      ...parsed,
+      incomeCategories: Array.isArray(parsed.incomeCategories) && parsed.incomeCategories.length ? parsed.incomeCategories : state.shonshar.incomeCategories,
+      expenseCategories: Array.isArray(parsed.expenseCategories) && parsed.expenseCategories.length ? parsed.expenseCategories : state.shonshar.expenseCategories,
+      savingsCategories: Array.isArray(parsed.savingsCategories) && parsed.savingsCategories.length ? parsed.savingsCategories : state.shonshar.savingsCategories,
+      wallets: Array.isArray(parsed.wallets) && parsed.wallets.length ? parsed.wallets : state.shonshar.wallets,
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : state.shonshar.transactions,
+      savingsTx: Array.isArray(parsed.savingsTx) ? parsed.savingsTx : state.shonshar.savingsTx,
+      debts: Array.isArray(parsed.debts) ? parsed.debts : state.shonshar.debts
+    };
+    return 'সংসারখাতা';
+  }
+
+  return null;
+}
+
+function restoreSingleAppBackup(e, appType) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const res = mergeParsedBackup(parsed, appType);
+      if (res) {
+        saveState(); closeModal(); renderApp();
+        showToast(`${res} ব্যাকআপ সফলভাবে রিস্টোর হয়েছে`);
+      } else {
+        showToast('ফাইলটি চেনা যায়নি', 'error');
+      }
+    } catch (err) {
+      showToast('JSON ফাইল পড়তে সমস্যা হয়েছে', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function restoreSmartJSONFiles(e) {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  const results = [];
+  let pending = files.length;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const label = mergeParsedBackup(parsed, null);
+        if (label) results.push(label);
+      } catch (err) {}
+      pending--;
+      if (pending === 0) {
+        if (results.length > 0) {
+          saveState(); closeModal(); renderApp();
+          showToast('রিস্টোর সম্পন্ন: ' + [...new Set(results)].join(', '));
+        } else {
+          showToast('কোনো সঠিক ব্যাকআপ ফাইল শনাক্ত করা যায়নি', 'error');
+        }
+      }
+    };
+    reader.readAsText(file);
+  });
+}
+
+// --- Dynamic PWA Icon & Manifest Generator (for Recent Apps Logo) ---
+function generateLogoPngDataUrl(size, cb) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  const src = state.branding.customLogoDataUrl
+    ? state.branding.customLogoDataUrl
+    : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(UNIFIED_CREST_SVG);
+  img.onload = () => {
+    ctx.fillStyle = '#0e5a4d';
+    ctx.fillRect(0, 0, size, size);
+    ctx.drawImage(img, size * 0.06, size * 0.06, size * 0.88, size * 0.88);
+    try { cb(canvas.toDataURL('image/png')); } catch (e) {}
+  };
+  img.src = src;
+}
+
+function setupDynamicPWA() {
+  try {
+    generateLogoPngDataUrl(512, (png512) => {
+      const appleLink = document.getElementById('pwa-apple-icon');
+      if (appleLink) appleLink.href = png512;
+      const manifest = {
+        name: state.branding.title || 'বারাকাহ লাইফ হাব',
+        short_name: 'বারাকাহ হাব',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0e5a4d',
+        theme_color: '#0e5a4d',
+        icons: [
+          { src: png512, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' });
+      const mLink = document.getElementById('pwa-manifest-link');
+      if (mLink) mLink.href = URL.createObjectURL(blob);
+    });
+  } catch (e) {}
+}
+
+function downloadPWAManifest() {
+  const manifest = {
+    name: state.branding.title || 'বারাকাহ লাইফ হাব',
+    short_name: 'বারাকাহ হাব',
+    description: state.branding.subtitle || 'আমল, সাদাকাহ ও সংসারখাতা — একীভূত সিস্টেম',
+    start_url: './index.html',
+    display: 'standalone',
+    background_color: '#0e5a4d',
+    theme_color: '#0e5a4d',
+    icons: [
+      { src: './icon-512.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'manifest.json';
+  a.click();
+  showToast('manifest.json ডাউনলোড হয়েছে');
+}
+
+function downloadPWAIcon(size = 512) {
+  generateLogoPngDataUrl(size, (dataUrl) => {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `icon-${size}.png`;
+    a.click();
+    showToast(`icon-${size}.png ডাউনলোড হয়েছে`);
+  });
+}
+
+// Init on load
+window.addEventListener('DOMContentLoaded', () => { renderApp(); setupDynamicPWA(); });
+</script>
+</body>
+</html>
