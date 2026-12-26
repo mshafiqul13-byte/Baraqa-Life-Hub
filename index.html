@@ -210,6 +210,8 @@
     <div class="flex flex-wrap items-center justify-center gap-2">
       <span id="brand-tagline-el">Daily Islamic Deeds, Charity &amp; Household Ledger — 100% Unified System</span>
       <span>•</span>
+      <span class="font-semibold text-emerald-700 dark:text-emerald-400">IndexedDB স্টোরেজ</span>
+      <span>•</span>
       <button onclick="openBackupModal()" class="underline hover:text-emerald-700 dark:hover:text-emerald-400">সব ডেটা আপনার ব্রাউজারে সংরক্ষিত (JSON ব্যাকআপ নিন)</button>
     </div>
   </footer>
@@ -313,6 +315,7 @@ const DUA_CATEGORIES = [
   "Morning & Evening","Daily Routine","Forgiveness & Istighfar","Protection","Rabbana Duas","Salat & Masnoon","Other"
 ];
 
+const ASMAUL_HUSNA_99 = [{"num": 1, "bnNum": "১", "ar": "الله", "bn": "আল্লাহ", "en": "Allah", "meaning": "আল্লাহ", "audio": "", "url": "https://www.hadithbd.com/99namesofallah/allah/"}, {"num": 2, "bnNum": "২", "ar": "ٱلرَّحْمَٰنُ", "bn": "আর রাহমান", "en": "Ar-Rahman", "meaning": "পরম দয়ালু, পরম করুণাময়, সবচেয়ে দয়ালু, কল্যাণময়", "audio": "https://www.hadithbd.com/99namesofallah/audio/01.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-rahman/"}, {"num": 3, "bnNum": "৩", "ar": "ٱلرَّحِيمُ", "bn": "আর-রাহীম", "en": "Ar-Rahim", "meaning": "অতিশয়-মেহেরবান, অতি দয়ালু", "audio": "https://www.hadithbd.com/99namesofallah/audio/02.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-rahim/"}, {"num": 4, "bnNum": "৪", "ar": "ٱلْمَلِكُ", "bn": "আল-মালিক", "en": "Al-Malik", "meaning": "সর্বকর্তৃত্বময়, অধিপতি, মালিক", "audio": "https://www.hadithbd.com/99namesofallah/audio/03.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-malik/"}, {"num": 5, "bnNum": "৫", "ar": "ٱلْقُدُّوسُ", "bn": "আল-কুদ্দুস", "en": "Al-Quddus", "meaning": "নিষ্কলুষ, অতি পবিত্র", "audio": "https://www.hadithbd.com/99namesofallah/audio/04.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-quddus/"}, {"num": 6, "bnNum": "৬", "ar": "ٱلسَّلَامُ", "bn": "আস-সালাম", "en": "As-Salam", "meaning": "নিরাপত্তা-দানকারী, শান্তি-দানকারী, ত্রাণকর্তা, দোষমুক্ত", "audio": "https://www.hadithbd.com/99namesofallah/audio/05.mp3", "url": "https://www.hadithbd.com/99namesofallah/as-salam/"}, {"num": 7, "bnNum": "৭", "ar": "ٱلْمُؤْمِنُ", "bn": "আল-মু'মিন", "en": "Al-Mu'min", "meaning": "নিরাপত্তা ও ঈমান দানকারী, জামিনদার, সত্য ঘোষণাকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/06.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mumin/"}, {"num": 8, "bnNum": "৮", "ar": "ٱلْمُهَيْمِنُ", "bn": "আল-মুহাইমিন", "en": "Al-Muhaymin", "meaning": "পরিপূর্ন রক্ষণাবেক্ষণকারী, রক্ষক, অভিভাবক, প্রতিপালনকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/07.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muhaymin/"}, {"num": 9, "bnNum": "৯", "ar": "ٱلْعَزِيزُ", "bn": "আল-আ'জীজ", "en": "Al-'Aziz", "meaning": "পরাক্রমশালী, অপরাজেয়, সর্বাধিক সম্মানিত, মহাসম্মানিত", "audio": "https://www.hadithbd.com/99namesofallah/audio/08.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-aziz/"}, {"num": 10, "bnNum": "১০", "ar": "ٱلْجَبَّارُ", "bn": "আল-জাব্বার", "en": "Al-Jabbar", "meaning": "দুর্নিবার, মহাপ্রতাপশালী, অতীব মহিমান্বিত", "audio": "https://www.hadithbd.com/99namesofallah/audio/09.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-jabbar/"}, {"num": 11, "bnNum": "১১", "ar": "ٱلْمُتَكَبِّرُ", "bn": "আল-মুতাকাব্বিইর", "en": "Al-Mutakabbir", "meaning": "নিরঙ্কুশ শ্রেষ্ঠত্বের অধিকারী, সর্বশ্রেষ্ঠ, গৌরবান্বিত, অহংকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/10.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mutakabbir/"}, {"num": 12, "bnNum": "১২", "ar": "ٱلْخَٰلِقُ", "bn": "আল-খালিক্ব", "en": "Al-Khaliq", "meaning": "সৃষ্টিকর্তা, সৃষ্টিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/11.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-khaliq/"}, {"num": 13, "bnNum": "১৩", "ar": "ٱلْبَارِئُ", "bn": "আল-বারী", "en": "Al-Bari'", "meaning": "সঠিকভাবে সৃষ্টিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/12.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-bari/"}, {"num": 14, "bnNum": "১৪", "ar": "ٱلْمُصَوِّرُ", "bn": "আল-মুছউইর", "en": "Al-Musawwir", "meaning": "আকৃতি-দানকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/13.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-musawwir/"}, {"num": 15, "bnNum": "১৫", "ar": "ٱلْغَفَّارُ", "bn": "আল-গফ্ফার", "en": "Al-Ghaffar", "meaning": "পরম ক্ষমাশীল, অতি ক্ষমাশীল", "audio": "https://www.hadithbd.com/99namesofallah/audio/14.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-ghaffar/"}, {"num": 16, "bnNum": "১৬", "ar": "ٱلْقَهَّارُ", "bn": "আল-ক্বাহার", "en": "Al-Qahhar", "meaning": "কঠোর, মহাপ্রতাবশালী, দমনকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/15.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-qahhar/"}, {"num": 17, "bnNum": "১৭", "ar": "ٱلْوَهَّابُ", "bn": "আল-ওয়াহ্হাব", "en": "Al-Wahhab", "meaning": "সবকিছু দানকারী, দানশীল, স্থাপনাকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/16.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wahhab/"}, {"num": 18, "bnNum": "১৮", "ar": "ٱلرَّزَّاقُ", "bn": "আর-রজ্জাক্ব", "en": "Ar-Razzaq", "meaning": "রিযিকদাতা", "audio": "https://www.hadithbd.com/99namesofallah/audio/17.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-razzaq/"}, {"num": 19, "bnNum": "১৯", "ar": "ٱلْفَتَّاحُ", "bn": "আল ফাত্তাহ", "en": "Al-Fattah", "meaning": "বিজয়দানকারী, শ্রেষ্ঠ ফয়সালাকারী, প্রারম্ভকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/18.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-fattah/"}, {"num": 20, "bnNum": "২০", "ar": "ٱلْعَلِيمُ", "bn": "আল-আ'লীম", "en": "Al-'Alim", "meaning": "সর্বজ্ঞ, মহাজ্ঞানী", "audio": "https://www.hadithbd.com/99namesofallah/audio/19.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-alim/"}, {"num": 21, "bnNum": "২১", "ar": "ٱلْقَابِضُ", "bn": "আল-ক্ববিদ্ব'", "en": "Al-Qabid", "meaning": "নিয়ন্ত্রণকারী, সরল পথ প্রদর্শনকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/20.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-qabid/"}, {"num": 22, "bnNum": "২২", "ar": "ٱلْبَاسِطُ", "bn": "আল-বাসিত", "en": "Al-Basit", "meaning": "প্রশস্তকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/21.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-basit/"}, {"num": 23, "bnNum": "২৩", "ar": "ٱلْخَافِضُ", "bn": "আল-খফিদ্বু", "en": "Al-Khafid", "meaning": "অবনতকারী  (কাফির ও মুশরিকদের, অবিশ্বাসীদের অপমানকারী)", "audio": "https://www.hadithbd.com/99namesofallah/audio/22.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-khafid/"}, {"num": 24, "bnNum": "২৪", "ar": "ٱلْرَّافِعُ", "bn": "আর-রফীই'", "en": "Ar-Rafi'", "meaning": "উন্নতকারী, উঁচুকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/23.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-rafi/"}, {"num": 25, "bnNum": "২৫", "ar": "ٱلْمُعِزُّ", "bn": "আল-মুই'জ্ব", "en": "Al-Mu'iz", "meaning": "সম্মান-দানকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/24.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muiz/"}, {"num": 26, "bnNum": "২৬", "ar": "ٱلْمُذِلُّ", "bn": "আল-মুদ্বি'ল্লু (আল-মুযিল্ল)", "en": "Al-Muzil / Al-Mudhill", "meaning": "(অবিশ্বাসীদের) বেইজ্জতকারী, সম্মান হরণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/25.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muzil/"}, {"num": 27, "bnNum": "২৭", "ar": "ٱلسَّمِيعُ", "bn": "আস্-সামিই'", "en": "As-Sami'", "meaning": "সর্বশ্রোতা", "audio": "https://www.hadithbd.com/99namesofallah/audio/26.mp3", "url": "https://www.hadithbd.com/99namesofallah/as-sami/"}, {"num": 28, "bnNum": "২৮", "ar": "ٱلْبَصِيرُ", "bn": "আল-বাছীর", "en": "Al-Basir", "meaning": "সর্ববিষয়-দর্শনকারী, সর্বদ্রষ্টা", "audio": "https://www.hadithbd.com/99namesofallah/audio/27.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-basir/"}, {"num": 29, "bnNum": "২৯", "ar": "ٱلْحَكَمُ", "bn": "আল-হা'কাম", "en": "Al-Hakam", "meaning": "অটল বিচারক, মহা বিচারপতি, হুকুমদাতা", "audio": "https://www.hadithbd.com/99namesofallah/audio/28.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hakam/"}, {"num": 30, "bnNum": "৩০", "ar": "ٱلْعَدْلُ", "bn": "আল-আ'দল", "en": "Al-'Adl", "meaning": "পরিপূর্ণ-ন্যায়বিচারক, নিখুঁত, ন্যায় বিচারক", "audio": "https://www.hadithbd.com/99namesofallah/audio/29.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-adl/"}, {"num": 31, "bnNum": "৩১", "ar": "ٱللَّطِيفُ", "bn": "আল-লাতীফ", "en": "Al-Latif", "meaning": "সকল-গোপন-বিষয়ে-অবগত, সূক্ষ্মদর্শী, অমায়িক", "audio": "https://www.hadithbd.com/99namesofallah/audio/30.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-latif/"}, {"num": 32, "bnNum": "৩২", "ar": "ٱلْخَبِيرُ", "bn": "আল-খ'বীর", "en": "Al-Khabir", "meaning": "সকল ব্যাপারে জ্ঞাত, সর্বজ্ঞ", "audio": "https://www.hadithbd.com/99namesofallah/audio/31.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-khabir/"}, {"num": 33, "bnNum": "৩৩", "ar": "ٱلْحَلِيمُ", "bn": "আল-হা'লীম", "en": "Al-Halim", "meaning": "অত্যন্ত ধৈর্যশীল, মহা সহনশীল, প্রশ্রয়দাতা", "audio": "https://www.hadithbd.com/99namesofallah/audio/32.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-halim/"}, {"num": 34, "bnNum": "৩৪", "ar": "ٱلْعَظِيمُ", "bn": "আল-আ'জীম", "en": "Al-'Azim", "meaning": "সর্বোচ্চ-মর্যাদাশীল, মহা মর্যাদাপূর্ণ, অতি বিরাট", "audio": "https://www.hadithbd.com/99namesofallah/audio/33.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-azim/"}, {"num": 35, "bnNum": "৩৫", "ar": "ٱلْغَفُورُ", "bn": "আল-গফুর", "en": "Al-Ghafoor", "meaning": "পরম ক্ষমাশীল, মার্জনাকারী, অতীব ক্ষমাশীল", "audio": "https://www.hadithbd.com/99namesofallah/audio/34.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-ghafoor/"}, {"num": 36, "bnNum": "৩৬", "ar": "ٱلشَّكُورُ", "bn": "আশ্-শাকুর", "en": "Ash-Shakur", "meaning": "গুনগ্রাহী, সুবিবেচক", "audio": "https://www.hadithbd.com/99namesofallah/audio/35.mp3", "url": "https://www.hadithbd.com/99namesofallah/ash-shakur/"}, {"num": 37, "bnNum": "৩৭", "ar": "ٱلْعَلِيُّ", "bn": "আল-আ'লিইউ", "en": "Al-'Ali", "meaning": "উচ্চ-মর্যাদাশীল", "audio": "https://www.hadithbd.com/99namesofallah/audio/36.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-ali/"}, {"num": 38, "bnNum": "৩৮", "ar": "ٱلْكَبِيرُ", "bn": "আল-কাবিইর (আল-কাবীর)", "en": "Al-Kabir", "meaning": "সুমহান, অতি বিরাট", "audio": "https://www.hadithbd.com/99namesofallah/audio/37.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-kabir/"}, {"num": 39, "bnNum": "৩৯", "ar": "ٱلْحَفِيظُ", "bn": "আল-হা'ফীজ", "en": "Al-Hafiz", "meaning": "সংরক্ষণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/38.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hafiz/"}, {"num": 40, "bnNum": "৪০", "ar": "ٱلْمُقِيتُ", "bn": "আল-মুক্বীত", "en": "Al-Muqit", "meaning": "সকলের জীবনোপকরণ-দানকারী, সংরক্ষণকারী, লালনপালনকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/39.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muqit/"}, {"num": 41, "bnNum": "৪১", "ar": "ٱلْحَسِيبُ", "bn": "আল-হাসীব", "en": "Al-Hasib", "meaning": "হিসাব-গ্রহণকারী, মহা মীমাংসাকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/40.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hasib/"}, {"num": 42, "bnNum": "৪২", "ar": "ٱلْجَلِيلُ", "bn": "আল-জালীল", "en": "Aj-Jalil", "meaning": "পরম মর্যাদার অধিকারী, গৌরবান্বিত", "audio": "https://www.hadithbd.com/99namesofallah/audio/41.mp3", "url": "https://www.hadithbd.com/99namesofallah/aj-jalil/"}, {"num": 43, "bnNum": "৪৩", "ar": "ٱلْكَرِيمُ", "bn": "আল-কারীম", "en": "Al-Karim", "meaning": "সুমহান দাতা, মহা সম্মানিত, মহা দয়ালু", "audio": "https://www.hadithbd.com/99namesofallah/audio/42.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-karim/"}, {"num": 44, "bnNum": "৪৪", "ar": "ٱلْرَّقِيبُ", "bn": "আর-রক্বীব", "en": "Ar-Raqib", "meaning": "তত্ত্বাবধায়ক", "audio": "https://www.hadithbd.com/99namesofallah/audio/43.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-raqib/"}, {"num": 45, "bnNum": "৪৫", "ar": "ٱلْمُجِيبُ", "bn": "আল-মুজীব", "en": "Al-Mujib", "meaning": "জবাব-দানকারী, সাড়া দানকারী, উত্তরদাতা, দো‘আ কবুলকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/44.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mujib/"}, {"num": 46, "bnNum": "৪৬", "ar": "ٱلْوَاسِعُ", "bn": "আল-ওয়াসি'", "en": "Al-Wasi'", "meaning": "সর্ব-ব্যাপী, অসীম, ব্যাপক", "audio": "https://www.hadithbd.com/99namesofallah/audio/45.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wasi/"}, {"num": 47, "bnNum": "৪৭", "ar": "ٱلْحَكِيمُ", "bn": "আল-হাকীম", "en": "Al-Hakim", "meaning": "পরম-প্রজ্ঞাময়, সুবিজ্ঞ, সুদক্ষ", "audio": "https://www.hadithbd.com/99namesofallah/audio/46.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hakim/"}, {"num": 48, "bnNum": "৪৮", "ar": "ٱلْوَدُودُ", "bn": "আল-ওয়াদুদ", "en": "Al-Wadud", "meaning": "(বান্দাদের প্রতি) সদয়, প্রেমময়, পরম স্নেহশীল", "audio": "https://www.hadithbd.com/99namesofallah/audio/47.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wadud/"}, {"num": 49, "bnNum": "৪৯", "ar": "ٱلْمَجِيدُ", "bn": "আল-মাজীদ", "en": "Al-Majid", "meaning": "সকল-মর্যাদার-অধিকারী, মহিমান্বিত, সম্মানিত", "audio": "https://www.hadithbd.com/99namesofallah/audio/48.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-majid/"}, {"num": 50, "bnNum": "৫০", "ar": "ٱلْبَاعِثُ", "bn": "আল-বাই'ছ'", "en": "Al-Ba'ith", "meaning": "পুনুরুজ্জীবিতকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/49.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-baith/"}, {"num": 51, "bnNum": "৫১", "ar": "ٱلْشَّهِيدُ", "bn": "আশ্-শাহীদ", "en": "Ash-Shahid", "meaning": "সর্বজ্ঞ-স্বাক্ষী, প্রত্যক্ষদর্শী", "audio": "https://www.hadithbd.com/99namesofallah/audio/50.mp3", "url": "https://www.hadithbd.com/99namesofallah/ash-shahid/"}, {"num": 52, "bnNum": "৫২", "ar": "ٱلْحَقُّ", "bn": "আল-হা'ক্ব", "en": "Al-Haqq", "meaning": "পরম সত্য", "audio": "https://www.hadithbd.com/99namesofallah/audio/51.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-haqq/"}, {"num": 53, "bnNum": "৫৩", "ar": "ٱلْوَكِيلُ", "bn": "আল-ওয়াকিল", "en": "Al-Wakil", "meaning": "পরম নির্ভরযোগ্য কর্ম-সম্পাদনকারী, তত্ত্বাবধায়ক, সহায় প্রদানকারী, আস্থাভাজন উকিল", "audio": "https://www.hadithbd.com/99namesofallah/audio/52.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wakil/"}, {"num": 54, "bnNum": "৫৪", "ar": "ٱلْقَوِيُّ", "bn": "আল-ক্বউইউ", "en": "Al-Qawee", "meaning": "পরম-শক্তির-অধিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/53.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-qawee/"}, {"num": 55, "bnNum": "৫৫", "ar": "ٱلْمَتِينُ", "bn": "আল-মাতীন", "en": "Al-Matin", "meaning": "সুদৃঢ়, সুস্থির", "audio": "https://www.hadithbd.com/99namesofallah/audio/54.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-matin/"}, {"num": 56, "bnNum": "৫৬", "ar": "ٱلْوَلِيُ", "bn": "আল-ওয়ালিইউ", "en": "Al-Walee", "meaning": "অভিভাবক ও সাহায্যকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/55.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-walee/"}, {"num": 57, "bnNum": "৫৭", "ar": "ٱلْحَمِيدُ", "bn": "আল-হা'মীদ", "en": "Al-Hamid", "meaning": "সকল প্রশংসার অধিকারী, সকল প্রশংসার দাবীদার, মহা প্রশংসনীয়", "audio": "https://www.hadithbd.com/99namesofallah/audio/56.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hamid/"}, {"num": 58, "bnNum": "৫৮", "ar": "ٱلْمُحْصِي", "bn": "আল-মুহছী", "en": "Al-Muhsi", "meaning": "সকল সৃষ্টির ব্যপারে অবগত", "audio": "https://www.hadithbd.com/99namesofallah/audio/57.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muhsi/"}, {"num": 59, "bnNum": "৫৯", "ar": "ٱلْمُبْدِئُ", "bn": "আল-মুব্দি'", "en": "Al-Mubdi'", "meaning": "প্রথমবার-সৃষ্টিকর্তা, অগ্রণী, প্রথম প্রবর্তক", "audio": "https://www.hadithbd.com/99namesofallah/audio/58.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mubdi/"}, {"num": 60, "bnNum": "৬০", "ar": "ٱلْمُعِيدُ", "bn": "আল-মুঈ'দ", "en": "Al-Mu'eed / Al-Muʿīd", "meaning": "পুনরায়-সৃষ্টিকর্তা", "audio": "https://www.hadithbd.com/99namesofallah/audio/59.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mueed/"}, {"num": 61, "bnNum": "৬১", "ar": "ٱلْمُحْيِي", "bn": "আল-মুহ'য়ী", "en": "Al-Muhyee", "meaning": "জীবন-দানকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/60.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muhyee/"}, {"num": 62, "bnNum": "৬২", "ar": "ٱلْمُمِيتُ", "bn": "আল-মুমীত", "en": "Al-Mumeet", "meaning": "মৃত্যু-দানকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/61.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mumeet/"}, {"num": 63, "bnNum": "৬৩", "ar": "ٱلْحَيُّ", "bn": "আল-হাইয়্যু", "en": "Al-Hayy", "meaning": "চিরঞ্জীব, যার কোন শেষ নেই", "audio": "https://www.hadithbd.com/99namesofallah/audio/62.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hayy/"}, {"num": 64, "bnNum": "৬৪", "ar": "ٱلْقَيُّومُ", "bn": "আল-ক্বাইয়্যুম", "en": "Al-Qayyum", "meaning": "সমস্তকিছুর ধারক ও সংরক্ষণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/63.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-qayyum/"}, {"num": 65, "bnNum": "৬৫", "ar": "ٱلْوَاجِدُ", "bn": "আল-ওয়াজিদ", "en": "Al-Wajid", "meaning": "অফুরন্ত ভান্ডারের অধিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/64.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wajid/"}, {"num": 66, "bnNum": "৬৬", "ar": "المحيط", "bn": "আল-মুহীত", "en": "Al-Muhit", "meaning": "পরিবেষ্টনকারী, সর্ব বেষ্টনকারী", "audio": "", "url": "https://www.hadithbd.com/99namesofallah/al-muhit/"}, {"num": 67, "bnNum": "৬৭", "ar": "ٱلْأَحَدُ | ٱلْوَاحِدُ", "bn": "আল-ওয়াহি'দ | আল-আহাদ", "en": "Al-Wahid | Al-Aḥad", "meaning": "এক ও অদ্বিতীয়", "audio": "https://www.hadithbd.com/99namesofallah/audio/66.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wahid/"}, {"num": 68, "bnNum": "৬৮", "ar": "ٱلصَّمَدُ", "bn": "আছ্-ছমাদ", "en": "As-Samad", "meaning": "অমুখাপেক্ষী,অবিনশ্বর, চিরন্তন, স্বয়ং সম্পূর্ণ", "audio": "https://www.hadithbd.com/99namesofallah/audio/68.mp3", "url": "https://www.hadithbd.com/99namesofallah/as-samad/"}, {"num": 69, "bnNum": "৬৯", "ar": "ٱلْقَادِرُ", "bn": "আল-ক্বদির", "en": "Al-Qadir", "meaning": "সর্বশক্তিমান, মহা ক্ষমতাধর", "audio": "https://www.hadithbd.com/99namesofallah/audio/69.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-qadir/"}, {"num": 70, "bnNum": "৭০", "ar": "ٱلْمُقْتَدِرُ", "bn": "আল-মুক্ব্তাদির", "en": "Al-Muqtadir", "meaning": "নিরঙ্কুশ-সিদ্বান্তের-অধিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/70.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muqtadir/"}, {"num": 71, "bnNum": "৭১", "ar": "المقدم", "bn": "আল-মুক্বদ্দিম", "en": "Al-Muqaddim", "meaning": "অগ্রসারক, সর্বাগ্রে সহায়তা প্রদানকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/71.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muqaddim/"}, {"num": 72, "bnNum": "৭২", "ar": "ٱلْمُؤَخِّرُ", "bn": "আল-মুয়াক্খির", "en": "Al-Mu'akhkhir", "meaning": "অবকাশ দানকারী, বিলম্বকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/72.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muakhkhir/"}, {"num": 73, "bnNum": "৭৩", "ar": "ٱلْأوَّلُ", "bn": "আল-আউয়াল", "en": "Al-'Awwal", "meaning": "অনাদি, প্রথম", "audio": "https://www.hadithbd.com/99namesofallah/audio/73.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-awwal/"}, {"num": 74, "bnNum": "৭৪", "ar": "ٱلْآخِرُ", "bn": "আল-আখির", "en": "Al-'Akhir", "meaning": "অনন্ত, সর্বশেষ", "audio": "https://www.hadithbd.com/99namesofallah/audio/74.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-akhir/"}, {"num": 75, "bnNum": "৭৫", "ar": "ٱلظَّٰهِرُ", "bn": "আজ-জ'হির", "en": "Az-Zahir", "meaning": "সম্পূর্নরূপে-প্রকাশিত, প্রকাশ্য", "audio": "https://www.hadithbd.com/99namesofallah/audio/75.mp3", "url": "https://www.hadithbd.com/99namesofallah/az-zahir/"}, {"num": 76, "bnNum": "৭৬", "ar": "ٱلْبَاطِنُ", "bn": "আল-বাত্বিন", "en": "Al-Batin", "meaning": "দৃষ্টি হতে অদৃশ্য, গোপন", "audio": "https://www.hadithbd.com/99namesofallah/audio/76.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-batin/"}, {"num": 77, "bnNum": "৭৭", "ar": "ٱلْوَالِي", "bn": "আল-ওয়ালি", "en": "Al-Wali", "meaning": "সমস্ত কিছুর অভিভাবক", "audio": "https://www.hadithbd.com/99namesofallah/audio/77.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-wali/"}, {"num": 78, "bnNum": "৭৮", "ar": "ٱلْمُتَعَالِي", "bn": "আল-মুতাআ'লি", "en": "Al-Muta'ali", "meaning": "সৃষ্টির গুনাবলীর উর্দ্ধে", "audio": "https://www.hadithbd.com/99namesofallah/audio/78.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mutaali/"}, {"num": 79, "bnNum": "৭৯", "ar": "ٱلْبَرُّ", "bn": "আল-বার্", "en": "Al-Barr", "meaning": "পরম-উপকারী, অণুগ্রহশীল, কল্যাণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/79.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-barr/"}, {"num": 80, "bnNum": "৮০", "ar": "ٱلتَّوَابُ", "bn": "আত্-তাওয়াব", "en": "At-Tawwab", "meaning": "তাওবার তাওফিক দানকারী এবং কবুলকারী, ক্ষমাকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/80.mp3", "url": "https://www.hadithbd.com/99namesofallah/at-tawwab/"}, {"num": 81, "bnNum": "৮১", "ar": "ٱلْمُنْتَقِمُ", "bn": "আল-মুনতাক্বিম", "en": "Al-Muntaqim", "meaning": "প্রতিশোধ-গ্রহণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/81.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muntaqim/"}, {"num": 82, "bnNum": "৮২", "ar": "ٱلْعَفُوُّ", "bn": "আল-আ'ফঊ", "en": "Al-'Afuww", "meaning": "পরম-উদার, শাস্তি মউকুফকারী, গুনাহ ক্ষমাকারী, পাপ মোচনকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/82.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-afuww/"}, {"num": 83, "bnNum": "৮৩", "ar": "ٱلْرَّؤُوفُ", "bn": "আর-রউফ", "en": "Ar-Ra'uf", "meaning": "পরম-স্নেহশীল, সদয়, সমবেদনা প্রকাশকারী, দয়াশীল", "audio": "https://www.hadithbd.com/99namesofallah/audio/83.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-rauf/"}, {"num": 84, "bnNum": "৮৪", "ar": "مَالِكُ ٱلْمُلْكِ", "bn": "মালিকুল-মুলক", "en": "Malik Al-Mulk", "meaning": "সমগ্র জগতের বাদশাহ্", "audio": "https://www.hadithbd.com/99namesofallah/audio/84.mp3", "url": "https://www.hadithbd.com/99namesofallah/malik-al-mulk/"}, {"num": 85, "bnNum": "৮৫", "ar": "ذُو ٱلْجَلَالِ وَٱلْإِكْرَامِ", "bn": "যুল-জালালি-ওয়াল-ইকরাম", "en": "Zul-l-Jalal wal-Ikram", "meaning": "মহিমান্বিত ও দয়াবান সত্তা, মহা মর্যাদাবান, মহা মহত্ত্ব ও মহা সম্মানিত", "audio": "https://www.hadithbd.com/99namesofallah/audio/85.mp3", "url": "https://www.hadithbd.com/99namesofallah/zul-l-jalal-wal-ikram/"}, {"num": 86, "bnNum": "৮৬", "ar": "ٱلْمُقْسِطُ", "bn": "আল-মুক্ব্সিত", "en": "Al-Muqsit", "meaning": "হকদারের হক-আদায়কারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/86.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-muqsit/"}, {"num": 87, "bnNum": "৮৭", "ar": "ٱلْجَامِعُ", "bn": "আল-জামিই'", "en": "Aj-Jami'", "meaning": "একত্রকারী, সমবেতকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/87.mp3", "url": "https://www.hadithbd.com/99namesofallah/aj-jami/"}, {"num": 88, "bnNum": "৮৮", "ar": "ٱلْغَنِيُّ", "bn": "আল-গণিই'", "en": "Al-Ghanee", "meaning": "অমুখাপেক্ষী ধনী", "audio": "https://www.hadithbd.com/99namesofallah/audio/88.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-ghanee/"}, {"num": 89, "bnNum": "৮৯", "ar": "ٱلْمُغْنِيُ", "bn": "আল-মুগণিই'", "en": "Al-Mughnee", "meaning": "পরম-অভাবমোচনকারী, সমৃদ্ধকারী, উদ্ধারকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/89.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mughnee/"}, {"num": 90, "bnNum": "৯০", "ar": "ٱلْمَانِعُ", "bn": "আল-মানিই'", "en": "Al-Mani'", "meaning": "অকল্যাণরোধক, প্রতিরোধকারী, রক্ষাকর্তা, নিষেধকারী, বারণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/90.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-mani/"}, {"num": 91, "bnNum": "৯১", "ar": "ٱلضَّارُّ", "bn": "আয্-যর", "en": "Ad-Darr", "meaning": "ক্ষতিসাধনকারী, যন্ত্রনাদানকারী, উৎপীড়নকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/91.mp3", "url": "https://www.hadithbd.com/99namesofallah/ad-darr/"}, {"num": 92, "bnNum": "৯২", "ar": "ٱلنَّافِعُ", "bn": "আন্-নাফিই'", "en": "An-Nafi'", "meaning": "কল্যাণকারী, অনুগ্রাহক, উপকারকারী, হিতকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/92.mp3", "url": "https://www.hadithbd.com/99namesofallah/an-nafi/"}, {"num": 93, "bnNum": "৯৩", "ar": "ٱلْنُورُ", "bn": "আন্-নূর", "en": "An-Nur", "meaning": "পরম-আলো, আলোক", "audio": "https://www.hadithbd.com/99namesofallah/audio/93.mp3", "url": "https://www.hadithbd.com/99namesofallah/an-nur/"}, {"num": 94, "bnNum": "৯৪", "ar": "ٱلْهَادِي", "bn": "আল-হাদী", "en": "Al-Hadi", "meaning": "পথ-প্রদর্শক, হিদায়েতকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/94.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-hadi/"}, {"num": 95, "bnNum": "৯৫", "ar": "ٱلْبَدِيعُ", "bn": "আল-বাদীই'", "en": "Al-Badi'", "meaning": "অতুলনীয়", "audio": "https://www.hadithbd.com/99namesofallah/audio/95.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-badi/"}, {"num": 96, "bnNum": "৯৬", "ar": "ٱلْبَاقِي", "bn": "আল-বাক্বী", "en": "Al-Baqi", "meaning": "চিরস্থায়ী, অবিনশ্বর", "audio": "https://www.hadithbd.com/99namesofallah/audio/96.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-baqi/"}, {"num": 97, "bnNum": "৯৭", "ar": "ٱلْوَارِثُ", "bn": "আল-ওয়ারিস'", "en": "Al-Warith", "meaning": "উত্তরাধিকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/97.mp3", "url": "https://www.hadithbd.com/99namesofallah/al-warith/"}, {"num": 98, "bnNum": "৯৮", "ar": "ٱلرَّشِيدُ", "bn": "আর-রাশীদ", "en": "Ar-Rashid", "meaning": "সঠিক পথ-প্রদর্শক, বিচক্ষণ, সচেতন", "audio": "https://www.hadithbd.com/99namesofallah/audio/98.mp3", "url": "https://www.hadithbd.com/99namesofallah/ar-rashid/"}, {"num": 99, "bnNum": "৯৯", "ar": "ٱلصَّبُورُ", "bn": "আস-সবুর", "en": "As-Sabur", "meaning": "অত্যধিক ধৈর্যধারণকারী", "audio": "https://www.hadithbd.com/99namesofallah/audio/99.mp3", "url": "https://www.hadithbd.com/99namesofallah/as-sabur/"}];
 const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -384,6 +387,8 @@ function createDefaultState() {
       amolTab: 'dashboard',
       amolProgressView: 'weekly',
       amolDuaFilter: 'All',
+      amolNamesSearch: '',
+      amolNamesRange: 'all',
       sadaqahTab: 'dashboard',
       sadaqahYear: new Date().getFullYear(),
       sadaqahFridayFilter: 'all',
@@ -427,6 +432,7 @@ function createDefaultState() {
       hadithTargets: [], // {id, book, targetCount, readCount}
       bookTarget: { targetBooks: 2, targetPages: 300 },
       books: [], // {id, title, totalPages, readPages, completed}
+      names99Done: [],
       duas: [
         {
           id: 'dua_rabbana',
@@ -506,11 +512,107 @@ function loadState() {
   }
 }
 
+// =========================================================================
+// IndexedDB High-Capacity Storage Engine (with automatic localStorage migration)
+// =========================================================================
+const IDB_NAME = 'BarakahLifeHubDB';
+const IDB_VERSION = 1;
+const IDB_STORE = 'appState';
+const IDB_KEY = 'main_state';
+let idbInstance = null;
+let storageMode = 'localStorage';
+
+function openBarakahIDB() {
+  return new Promise((resolve) => {
+    try {
+      if (!('indexedDB' in window)) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = (e) => {
+        idbInstance = e.target.result;
+        storageMode = 'IndexedDB';
+        resolve(idbInstance);
+      };
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+function idbSet(val) {
+  return new Promise((resolve) => {
+    if (!idbInstance) return resolve(false);
+    try {
+      const tx = idbInstance.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, IDB_KEY);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
+function idbGet() {
+  return new Promise((resolve) => {
+    if (!idbInstance) return resolve(null);
+    try {
+      const tx = idbInstance.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+function getStateSizeLabel() {
+  try {
+    const bytes = new Blob([JSON.stringify(state)]).size;
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  } catch (e) {
+    return 'N/A';
+  }
+}
+
 function saveState() {
+  // Primary: IndexedDB (large capacity, safe for custom logos & years of logs)
+  if (idbInstance) {
+    idbSet(state).catch(() => {});
+  }
+  // Safe lightweight mirror in localStorage when within quota
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
-    // Ignore storage quota errors safely in sandbox
+    // Expected if data exceeds ~5MB localStorage limit; IndexedDB safely keeps everything
+  }
+}
+
+async function hydrateStateFromIDB() {
+  const db = await openBarakahIDB();
+  if (!db) return;
+  const saved = await idbGet();
+  const def = createDefaultState();
+  if (saved && typeof saved === 'object') {
+    state = {
+      ui: { ...def.ui, ...(saved.ui || {}) },
+      branding: { ...def.branding, ...(saved.branding || {}) },
+      amol: { ...def.amol, ...(saved.amol || {}) },
+      sadaqah: { ...def.sadaqah, ...(saved.sadaqah || {}) },
+      shonshar: { ...def.shonshar, ...(saved.shonshar || {}) }
+    };
+  } else {
+    // Auto-migrate existing localStorage data into IndexedDB once
+    await idbSet(state);
   }
 }
 
@@ -1024,7 +1126,7 @@ function renderHomeHub() {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-300">
         <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900">
           <p class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">আমল ট্র্যাকার (৭টি ট্যাব)</p>
-          <p>Dashboard (Digital Tasbih, 7-Day/Monthly Chart, Checklist), Salat (5 prayers + Extra Plan), Fasting (Qaza Counter), Study (114 Surahs + Hifz + 18+ Hadith Books + Islamic Books), Add Dua (7 Categories), Customise, Add Member।</p>
+          <p>Dashboard (Digital Tasbih, 7-Day/Monthly Chart, Checklist), Salat (5 prayers + Extra Plan), Fasting (Qaza Counter), Study (114 Surahs + Hifz + 18+ Hadith Books + Islamic Books), Add Dua (7 Categories), 99 Names (আসমাউল হুসনা, অডিও ও ব্যাখ্যা), Customise, Add Member।</p>
         </div>
         <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900">
           <p class="font-bold text-amber-800 dark:text-amber-300 mb-1">সাদাকাহ ট্র্যাকার (৫টি ট্যাব)</p>
@@ -1054,6 +1156,7 @@ function renderAmolModule() {
     ['fasting', 'Fasting', 'sunset'],
     ['study', 'Study', 'book-open'],
     ['dua', 'Add Dua', 'scroll-text'],
+    ['names99', '99 Names', 'sparkles'],
     ['customise', 'Customise', 'settings-2'],
     ['member', 'Add Member', 'users']
   ];
@@ -1064,6 +1167,7 @@ function renderAmolModule() {
   else if (state.ui.amolTab === 'fasting') tabHtml = renderAmolFasting(log, totals);
   else if (state.ui.amolTab === 'study') tabHtml = renderAmolStudy(log);
   else if (state.ui.amolTab === 'dua') tabHtml = renderAmolDua();
+  else if (state.ui.amolTab === 'names99') tabHtml = renderAmolNames99();
   else if (state.ui.amolTab === 'customise') tabHtml = renderAmolCustomise();
   else if (state.ui.amolTab === 'member') tabHtml = renderAmolMembers();
 
@@ -1581,6 +1685,102 @@ function renderAmolDua() {
           </div>
         `).join('')}
       </div>
+    </div>
+  </div>`;
+}
+
+
+function renderAmolNames99() {
+  if (!Array.isArray(state.amol.names99Done)) state.amol.names99Done = [];
+  const doneSet = new Set(state.amol.names99Done);
+  const doneCount = doneSet.size;
+  const pct = Math.round((doneCount / 99) * 100);
+  const q = (state.ui.amolNamesSearch || '').trim().toLowerCase();
+  const range = state.ui.amolNamesRange || 'all';
+
+  const filtered = ASMAUL_HUSNA_99.filter(item => {
+    if (range === 'done' && !doneSet.has(item.num)) return false;
+    if (range === 'left' && doneSet.has(item.num)) return false;
+    if (range.includes('-')) {
+      const [lo, hi] = range.split('-').map(Number);
+      if (item.num < lo || item.num > hi) return false;
+    }
+    if (!q) return true;
+    return (
+      String(item.num).includes(q) ||
+      (item.bnNum || '').includes(q) ||
+      (item.bn || '').toLowerCase().includes(q) ||
+      (item.en || '').toLowerCase().includes(q) ||
+      (item.ar || '').includes(q) ||
+      (item.meaning || '').toLowerCase().includes(q)
+    );
+  });
+
+  const ranges = [
+    ['all', 'সব'], ['1-10', '১–১০'], ['11-20', '১১–২০'], ['21-30', '২১–৩০'],
+    ['31-40', '৩১–৪০'], ['41-50', '৪১–৫০'], ['51-60', '৫১–৬০'], ['61-70', '৬১–৭০'],
+    ['71-80', '৭১–৮০'], ['81-90', '৮১–৯০'], ['91-99', '৯১–৯৯'], ['done', 'মুখস্থ'], ['left', 'বাকি']
+  ];
+
+  return `
+  <div class="space-y-4">
+    <div class="card p-5 header-gradient text-white border-0 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">আসমাউল হুসনা · ৯৯টি নাম</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">মহান আল্লাহর ৯৯টি নাম, অর্থ ও ব্যাখ্যা</h3>
+          <p class="text-xs text-emerald-100 mt-1 max-w-2xl">সহীহ বুখারী (হাদিস ৬৪১০): “আল্লাহ্‌ তা‘আলার নিরানব্বইটি নাম আছে, এক কম একশত। যে ব্যক্তি এ নামগুলোর হিসাব রাখে (মুখস্থ ও আমল করে), সে জান্নাতে প্রবেশ করবে।”</p>
+        </div>
+        <div class="bg-white/10 rounded-xl px-4 py-2.5 text-center min-w-[120px]">
+          <p class="text-[11px] text-emerald-100">মুখস্থ অগ্রগতি</p>
+          <p class="text-2xl font-extrabold text-amber-300">${doneCount}/99</p>
+          <p class="text-[10px] text-emerald-100">${pct}% সম্পন্ন</p>
+        </div>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-white/20 overflow-hidden">
+        <div class="h-full bg-amber-400 transition-all" style="width:${pct}%"></div>
+      </div>
+    </div>
+
+    <div class="card p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <input value="${esc(state.ui.amolNamesSearch || '')}" oninput="setAmolNamesSearch(this.value)" placeholder="নাম, অর্থ, ইংরেজি বা নম্বর দিয়ে খুঁজুন..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        <button onclick="setAmolNamesSearch('')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">ক্লিয়ার</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${ranges.map(([k, lbl]) => `
+          <button onclick="setAmolNamesRange('${k}')" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${range === k ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200'}">${lbl}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      ${filtered.length === 0 ? `<div class="card p-6 sm:col-span-2 lg:col-span-3 text-center text-sm text-slate-500">কোনো নাম পাওয়া যায়নি।</div>` :
+        filtered.map(n => {
+          const isDone = doneSet.has(n.num);
+          const safeCopy = esc(`${n.bnNum}. ${n.ar} — ${n.bn} (${n.en}): ${n.meaning}`).replace(/'/g, "\\'");
+          return `
+            <div class="card p-4 flex flex-col justify-between gap-3 border-t-4 ${isDone ? 'border-t-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-t-amber-400'}">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">${esc(n.bnNum)}</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-emerald-900 dark:text-amber-200 text-right leading-snug" dir="rtl">${esc(n.ar)}</span>
+                </div>
+                <h4 class="font-bold text-base leading-tight">${esc(n.bn)}</h4>
+                <p class="text-xs font-medium text-amber-700 dark:text-amber-400">${esc(n.en)}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${esc(n.meaning)}</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-xs">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleName99Done(${n.num})" class="px-2.5 py-1 rounded-lg font-bold transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100'}">${isDone ? 'মুখস্থ ✓' : 'মুখস্থ'}</button>
+                  ${n.audio ? `<button onclick="playName99Audio('${esc(n.audio)}')" class="px-2 py-1 rounded-lg bg-teal-50 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 font-semibold" title="উচ্চারণ শুনুন">🔊</button>` : ''}
+                  <button onclick="copyText('${safeCopy}')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold" title="কপি">কপি</button>
+                </div>
+                ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold hover:opacity-80">ব্যাখ্যা ↗</a>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
     </div>
   </div>`;
 }
@@ -2624,6 +2824,27 @@ function addIslamicBook(e) {
 function stepBookPages(id, delta) { const b = state.amol.books.find(x => x.id === id); if (b) { b.readPages = Math.min(b.totalPages, b.readPages + delta); if (b.readPages >= b.totalPages) b.completed = true; } saveState(); renderApp(); }
 function toggleBookComplete(id) { const b = state.amol.books.find(x => x.id === id); if (b) b.completed = !b.completed; saveState(); renderApp(); }
 function removeBook(id) { state.amol.books = state.amol.books.filter(x => x.id !== id); saveState(); renderApp(); }
+
+let name99AudioPlayer = null;
+function setAmolNamesSearch(v) { state.ui.amolNamesSearch = v; saveState(); renderApp(); const inp = document.querySelector('input[placeholder*="নাম, অর্থ"]'); if (inp) { inp.focus(); inp.setSelectionRange(v.length, v.length); } }
+function setAmolNamesRange(r) { state.ui.amolNamesRange = r; saveState(); renderApp(); }
+function toggleName99Done(num) {
+  if (!Array.isArray(state.amol.names99Done)) state.amol.names99Done = [];
+  const idx = state.amol.names99Done.indexOf(num);
+  if (idx >= 0) state.amol.names99Done.splice(idx, 1);
+  else state.amol.names99Done.push(num);
+  saveState(); renderApp();
+}
+function playName99Audio(url) {
+  try {
+    if (name99AudioPlayer) { name99AudioPlayer.pause(); }
+    name99AudioPlayer = new Audio(url);
+    name99AudioPlayer.play().catch(() => showToast('অডিও প্লে করতে ইন্টারনেট সংযোগ প্রয়োজন', 'info'));
+  } catch (e) {
+    showToast('অডিও প্লে করা যায়নি', 'error');
+  }
+}
+
 function setAmolDuaFilter(f) { state.ui.amolDuaFilter = f; saveState(); renderApp(); }
 function addAmolDua(e) {
   e.preventDefault();
@@ -2984,6 +3205,10 @@ function submitWalletTransfer(e) {
 function openBackupModal() {
   openModal('তথ্য সংরক্ষণ, ব্যাকআপ ও রিস্টোর', `
     <div class="space-y-4 text-sm">
+      <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 flex items-center justify-between text-xs">
+        <span class="font-bold text-emerald-700 dark:text-emerald-300">⚡ স্টোরেজ ইঞ্জিন: ${storageMode}</span>
+        <span class="font-semibold text-slate-600 dark:text-slate-300">ব্যবহৃত ডেটা: ${getStateSizeLabel()}</span>
+      </div>
       <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 space-y-2.5">
         <p class="text-xs font-bold text-emerald-900 dark:text-emerald-300">১. একীভূত ব্যাকআপ ও রিস্টোর (সব অ্যাপ একসাথে)</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3774,7 +3999,7 @@ function triggerPWAInstall() {
 }
 
 // Init on load
-window.addEventListener('DOMContentLoaded', () => { renderApp(); setupDynamicPWA(); });
+window.addEventListener('DOMContentLoaded', async () => { await hydrateStateFromIDB(); renderApp(); setupDynamicPWA(); });
 </script>
 </body>
 </html>
