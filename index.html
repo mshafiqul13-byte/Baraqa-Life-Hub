@@ -402,6 +402,9 @@ function createDefaultState() {
       shonsharTxCat: 'all',
       shonsharDebtType: 'all',
       shonsharDebtStatus: 'all',
+      shonsharBudgetView: 'plan', // 'plan' | 'assets' | 'annual'
+      shonsharBudgetMode: 'monthly', // 'monthly' | 'annual'
+      shonsharBudgetYear: new Date().getFullYear(),
     },
     branding: {
       title: 'বারাকাহ লাইফ হাব',
@@ -486,7 +489,10 @@ function createDefaultState() {
       walletAdjustments: {}, // { walletName: number }
       transactions: [], // { id, type: 'income'|'expense', amount, category, wallet, date, note }
       savingsTx: [], // { id, type: 'deposit'|'withdraw', amount, category, date, note }
-      debts: [] // { id, type: 'receivable'|'payable', person, amount, date, note, settled: false }
+      debts: [], // { id, type: 'receivable'|'payable', person, amount, date, note, settled: false }
+      budgets: [], // { id, category, period: 'monthly'|'annual', monthKey, year, allocated }
+      budgetExpenses: [], // { id, budgetId, category, amount, date, wallet, note, linkedTxId }
+      assets: [] // { id, name, description, value, purchaseDate }
     }
   };
 }
@@ -505,7 +511,7 @@ function loadState() {
       branding: { ...def.branding, ...(parsed.branding || {}) },
       amol: { ...def.amol, ...(parsed.amol || {}) },
       sadaqah: { ...def.sadaqah, ...(parsed.sadaqah || {}) },
-      shonshar: { ...def.shonshar, ...(parsed.shonshar || {}) }
+      shonshar: { ...def.shonshar, ...(parsed.shonshar || {}), budgets: (parsed.shonshar && Array.isArray(parsed.shonshar.budgets)) ? parsed.shonshar.budgets : [], budgetExpenses: (parsed.shonshar && Array.isArray(parsed.shonshar.budgetExpenses)) ? parsed.shonshar.budgetExpenses : [], assets: (parsed.shonshar && Array.isArray(parsed.shonshar.assets)) ? parsed.shonshar.assets : [] }
     };
   } catch (e) {
     return createDefaultState();
@@ -608,7 +614,7 @@ async function hydrateStateFromIDB() {
       branding: { ...def.branding, ...(saved.branding || {}) },
       amol: { ...def.amol, ...(saved.amol || {}) },
       sadaqah: { ...def.sadaqah, ...(saved.sadaqah || {}) },
-      shonshar: { ...def.shonshar, ...(saved.shonshar || {}) }
+      shonshar: { ...def.shonshar, ...(saved.shonshar || {}), budgets: (saved.shonshar && Array.isArray(saved.shonshar.budgets)) ? saved.shonshar.budgets : [], budgetExpenses: (saved.shonshar && Array.isArray(saved.shonshar.budgetExpenses)) ? saved.shonshar.budgetExpenses : [], assets: (saved.shonshar && Array.isArray(saved.shonshar.assets)) ? saved.shonshar.assets : [] }
     };
   } else {
     // Auto-migrate existing localStorage data into IndexedDB once
@@ -1088,7 +1094,7 @@ function renderHomeHub() {
               <div class="w-11 h-11 rounded-full bg-teal-50 border border-teal-500 flex items-center justify-center">${MINI_SVG_SHONSHAR}</div>
               <div>
                 <h3 class="font-bold text-base">সংসারখাতা</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">৭টি ট্যাব • আয়-ব্যয় ও সেভিংস</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">৮টি ট্যাব • আয়-ব্যয়, সেভিংস ও বাজেট</p>
               </div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">${shon.pct}% ব্যয়</span>
@@ -1133,8 +1139,8 @@ function renderHomeHub() {
           <p>ড্যাশবোর্ড (হিরো কার্ড, বেতন ক্যালকুলেটর, নিট জের, ২টি চার্ট, দ্রুত দান), প্রতিষ্ঠান ট্র্যাকার (১২ মাসের টগল), শুক্রবার সাদাকা (৫২ সপ্তাহ), খাত কাস্টমাইজ (৮+ খাত), হিসাব ও ইতিহাস (ফিল্টার, CSV ও বার্ষিক জের)।</p>
         </div>
         <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900">
-          <p class="font-bold text-teal-800 dark:text-teal-300 mb-1">সংসারখাতা (৭টি ট্যাব)</p>
-          <p>ড্যাশবোর্ড (৪ কার্ড, ৫ ওয়ালেট ও ট্রান্সফার), আয়-ব্যয় এন্ট্রি, সব লেনদেন, খাতভিত্তিক হিসাব, মাসিক তুলনা চার্ট, সেভিংস (৫ খাত), দেনা-পাওনা (ফিল্টার ও স্ট্যাটাস) + ৪-ট্যাব খাত কাস্টমাইজ মডাল।</p>
+          <p class="font-bold text-teal-800 dark:text-teal-300 mb-1">সংসারখাতা (৮টি ট্যাব)</p>
+          <p>ড্যাশবোর্ড (৪ কার্ড, ৫ ওয়ালেট ও ট্রান্সফার), আয়-ব্যয় এন্ট্রি, সব লেনদেন, খাতভিত্তিক হিসাব, মাসিক তুলনা চার্ট, সেভিংস (৫ খাত), দেনা-পাওনা (এডিট ও স্ট্যাটাস), বাজেট (মাসিক/বার্ষিক বরাদ্দ, ব্যয় সমন্বয়, অ্যাসেট ও বার্ষিক রিপোর্ট) + ৪-ট্যাব খাত কাস্টমাইজ মডাল।</p>
         </div>
       </div>
     </div>
@@ -2250,7 +2256,8 @@ function renderShonsharModule() {
     ['categories', 'খাতভিত্তিক হিসাব', 'pie-chart'],
     ['compare', 'মাসিক তুলনা', 'bar-chart-3'],
     ['savings', 'সেভিংস', 'piggy-bank'],
-    ['debts', 'দেনা-পাওনা', 'scale']
+    ['debts', 'দেনা-পাওনা', 'scale'],
+    ['budget', 'বাজেট', 'wallet']
   ];
   let content = '';
   if (state.ui.shonsharTab === 'dashboard') content = renderShonsharDashboard();
@@ -2260,6 +2267,7 @@ function renderShonsharModule() {
   else if (state.ui.shonsharTab === 'compare') content = renderShonsharCompare();
   else if (state.ui.shonsharTab === 'savings') content = renderShonsharSavings();
   else if (state.ui.shonsharTab === 'debts') content = renderShonsharDebts();
+  else if (state.ui.shonsharTab === 'budget') content = renderShonsharBudget();
 
   return `
   <div class="space-y-4 fade-in">
@@ -2638,6 +2646,481 @@ function renderShonsharDebts() {
 }
 
 // =========================================================================
+
+// =========================================================================
+// SHONSHAR BUDGET, ASSETS & ANNUAL CARRY-FORWARD REPORT
+// =========================================================================
+function ensureShonsharBudgetArrays() {
+  if (!Array.isArray(state.shonshar.budgets)) state.shonshar.budgets = [];
+  if (!Array.isArray(state.shonshar.budgetExpenses)) state.shonshar.budgetExpenses = [];
+  if (!Array.isArray(state.shonshar.assets)) state.shonshar.assets = [];
+}
+
+function getBudgetMonthAllocation(cat, monthKey) {
+  ensureShonsharBudgetArrays();
+  const yr = Number(monthKey.slice(0, 4));
+  let total = 0;
+  state.shonshar.budgets.forEach(b => {
+    if (b.category !== cat) return;
+    if (b.period === 'monthly' && b.monthKey === monthKey) total += Number(b.allocated || 0);
+    else if (b.period === 'annual' && Number(b.year) === yr) total += Number(b.allocated || 0) / 12;
+  });
+  return Math.round(total);
+}
+
+function getBudgetMonthTotalAlloc(monthKey) {
+  ensureShonsharBudgetArrays();
+  const yr = Number(monthKey.slice(0, 4));
+  let total = 0;
+  state.shonshar.budgets.forEach(b => {
+    if (b.period === 'monthly' && b.monthKey === monthKey) total += Number(b.allocated || 0);
+    else if (b.period === 'annual' && Number(b.year) === yr) total += Number(b.allocated || 0) / 12;
+  });
+  return Math.round(total);
+}
+
+function getBudgetMonthTotalSpent(monthKey) {
+  ensureShonsharBudgetArrays();
+  return state.shonshar.budgetExpenses
+    .filter(e => String(e.date || '').slice(0, 7) === monthKey)
+    .reduce((s, e) => s + Number(e.amount || 0), 0);
+}
+
+function calcBudgetAnnualCarryRows(year) {
+  const rows = [];
+  let prevCarry = 0;
+  for (let m = 1; m <= 12; m++) {
+    const mk = `${year}-${String(m).padStart(2, '0')}`;
+    const alloc = getBudgetMonthTotalAlloc(mk);
+    const available = alloc + prevCarry;
+    const spent = getBudgetMonthTotalSpent(mk);
+    const closing = available - spent; // Surplus (+) or Deficit (-) carried to next month
+    rows.push({ m, mk, name: BN_MONTHS[m - 1], prevCarry, alloc, available, spent, closing });
+    prevCarry = closing;
+  }
+  return rows;
+}
+
+function renderShonsharBudget() {
+  ensureShonsharBudgetArrays();
+  const view = state.ui.shonsharBudgetView || 'plan';
+  const mode = state.ui.shonsharBudgetMode || 'monthly';
+  const mk = state.ui.shonsharMonth || currentMonthKey();
+  const yr = Number(state.ui.shonsharBudgetYear || mk.slice(0, 4));
+
+  const subNav = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="setShonsharBudgetView('plan')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${view==='plan' ? 'tab-btn-active' : 'card hover:bg-slate-100 dark:hover:bg-slate-800'}">বাজেট প্রণয়ন</button>
+        <button onclick="setShonsharBudgetView('assets')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${view==='assets' ? 'tab-btn-active' : 'card hover:bg-slate-100 dark:hover:bg-slate-800'}">অ্যাসেট (${state.shonshar.assets.length})</button>
+        <button onclick="setShonsharBudgetView('annual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${view==='annual' ? 'tab-btn-active' : 'card hover:bg-slate-100 dark:hover:bg-slate-800'}">বার্ষিক রিপোর্ট</button>
+      </div>
+      ${view === 'plan' ? `
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
+          <button onclick="setShonsharBudgetMode('monthly')" class="px-3 py-1.5 rounded-lg ${mode==='monthly' ? 'bg-teal-700 text-white' : ''}">মাসিক</button>
+          <button onclick="setShonsharBudgetMode('annual')" class="px-3 py-1.5 rounded-lg ${mode==='annual' ? 'bg-teal-700 text-white' : ''}">বার্ষিক</button>
+        </div>
+      ` : `
+        <select onchange="setShonsharBudgetYear(this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+          ${[2025, 2026, 2027, 2028].map(y => `<option value="${y}" ${yr===y?'selected':''}>${y}</option>`).join('')}
+        </select>
+      `}
+    </div>
+  `;
+
+  if (view === 'assets') {
+    const totalAssetsVal = state.shonshar.assets.reduce((s, a) => s + Number(a.value || 0), 0);
+    return `
+      <div class="space-y-5">
+        ${subNav}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="card p-4 border-l-4 border-l-teal-600">
+            <p class="text-xs text-slate-500">মোট অ্যাসেট সংখ্যা</p>
+            <p class="text-2xl font-extrabold text-teal-700 dark:text-teal-300 mt-1">${state.shonshar.assets.length} টি</p>
+          </div>
+          <div class="card p-4 border-l-4 border-l-amber-500">
+            <p class="text-xs text-slate-500">সর্বমোট অ্যাসেট ভ্যালু</p>
+            <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${formatBDT(totalAssetsVal)}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <form onsubmit="addShonsharAsset(event)" class="card p-5 space-y-3 h-fit">
+            <h3 class="font-bold text-base">নতুন অ্যাসেট যোগ করুন</h3>
+            <label class="block text-xs font-semibold">অ্যাসেটের নাম *
+              <input name="name" required placeholder="যেমন: ল্যাপটপ, ফ্রিজ, স্বর্ণ, জমি..." class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+            </label>
+            <label class="block text-xs font-semibold">বিবরণ
+              <textarea name="description" rows="2" placeholder="মডেল, পরিমাণ বা অতিরিক্ত তথ্য..." class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+            </label>
+            <label class="block text-xs font-semibold">মূল্য (৳) *
+              <input name="value" type="number" step="any" min="0" required placeholder="0" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-bold" />
+            </label>
+            <label class="block text-xs font-semibold">ক্রয়ের তারিখ *
+              <input name="purchaseDate" type="date" value="${todayISO()}" required class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+            </label>
+            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input name="deductBalance" type="checkbox" class="accent-teal-700 w-4 h-4" /> সংসারখাতার ব্যালেন্স থেকেও ব্যয় হিসেবে কাটুন
+            </label>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold">অ্যাসেট সেভ করুন</button>
+          </form>
+
+          <div class="card p-5 lg:col-span-2 overflow-x-auto space-y-3">
+            <h3 class="font-bold text-base">অ্যাসেট তালিকা ও সর্বমোট ভ্যালু</h3>
+            <table class="w-full text-xs text-left">
+              <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                <tr>
+                  <th class="py-2 pr-3">অ্যাসেটের নাম</th>
+                  <th class="py-2 pr-3">বিবরণ</th>
+                  <th class="py-2 pr-3">ক্রয়ের তারিখ</th>
+                  <th class="py-2 pr-3 text-right">মূল্য (৳)</th>
+                  <th class="py-2 text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${state.shonshar.assets.length === 0 ? `<tr><td colspan="5" class="py-6 text-center text-slate-500">এখনো কোনো অ্যাসেট যোগ করা হয়নি।</td></tr>` :
+                  state.shonshar.assets.map(a => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-bold">${esc(a.name)}</td>
+                      <td class="py-2.5 pr-3 text-slate-500">${esc(a.description || '—')}</td>
+                      <td class="py-2.5 pr-3 whitespace-nowrap">${esc(a.purchaseDate || '—')}</td>
+                      <td class="py-2.5 pr-3 text-right font-extrabold text-teal-700 dark:text-teal-300">${formatBDT(a.value)}</td>
+                      <td class="py-2.5 text-right whitespace-nowrap">
+                        <button onclick="openEditAssetModal('${a.id}')" class="p-1 text-blue-600 hover:bg-blue-50 rounded" title="এডিট"><i data-lucide="pencil" class="w-3.5 h-3.5 inline"></i></button>
+                        <button onclick="deleteShonsharAsset('${a.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded" title="মুছুন"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i></button>
+                      </td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-slate-300 dark:border-slate-600 font-extrabold text-sm">
+                  <td colspan="3" class="py-2.5 pr-3 text-right">সর্বমোট অ্যাসেট ভ্যালু:</td>
+                  <td class="py-2.5 pr-3 text-right text-amber-600 dark:text-amber-400">${formatBDT(totalAssetsVal)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (view === 'annual') {
+    const rows = calcBudgetAnnualCarryRows(yr);
+    const totalAlloc = rows.reduce((s, r) => s + r.alloc, 0);
+    const totalSpent = rows.reduce((s, r) => s + r.spent, 0);
+    const endBalance = rows[11] ? rows[11].closing : 0;
+    const totalAssetsVal = state.shonshar.assets.reduce((s, a) => s + Number(a.value || 0), 0);
+
+    return `
+      <div class="space-y-5">
+        ${subNav}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="card p-4 border-l-4 border-l-teal-600"><p class="text-xs text-slate-500">বার্ষিক মোট বরাদ্দ (${yr})</p><p class="text-2xl font-extrabold mt-1">${formatBDT(totalAlloc)}</p></div>
+          <div class="card p-4 border-l-4 border-l-rose-500"><p class="text-xs text-slate-500">বার্ষিক মোট ব্যয়</p><p class="text-2xl font-extrabold text-rose-600 mt-1">${formatBDT(totalSpent)}</p></div>
+          <div class="card p-4 border-l-4 border-l-emerald-600"><p class="text-xs text-slate-500">বছরশেষে নিট উদ্বৃত্ত / ঘাটতি</p><p class="text-2xl font-extrabold ${endBalance>=0?'text-emerald-700':'text-rose-600'} mt-1">${formatBDT(endBalance)}</p></div>
+          <div class="card p-4 border-l-4 border-l-amber-500"><p class="text-xs text-slate-500">সর্বমোট অ্যাসেট ভ্যালু</p><p class="text-2xl font-extrabold text-amber-600 mt-1">${formatBDT(totalAssetsVal)}</p></div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base">মাসওয়ারি বরাদ্দ বনাম ব্যয় (${yr})</h3>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold no-print">Print রিপোর্ট</button>
+          </div>
+          <div class="relative h-64 w-full"><canvas id="shonsharBudgetChart"></canvas></div>
+        </div>
+
+        <div class="card p-5 overflow-x-auto">
+          <h3 class="font-bold text-base mb-3">বার্ষিক মাসওয়ারি সমন্বয় ও জের টেবিল (${yr})</h3>
+          <table class="w-full text-xs text-left">
+            <thead class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+              <tr>
+                <th class="py-2 pr-3">মাস</th>
+                <th class="py-2 pr-3 text-right">আগের মাসের জের (±)</th>
+                <th class="py-2 pr-3 text-right">এই মাসের বরাদ্দ</th>
+                <th class="py-2 pr-3 text-right">মোট প্রাপ্য</th>
+                <th class="py-2 pr-3 text-right">মোট ব্যয়</th>
+                <th class="py-2 text-right">সমাপনী উদ্বৃত্ত / ঘাটতি</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${rows.map(r => `
+                <tr>
+                  <td class="py-2 pr-3 font-bold">${r.name}</td>
+                  <td class="py-2 pr-3 text-right ${r.prevCarry>=0?'text-emerald-700':'text-rose-600'}">${formatBDT(r.prevCarry)}</td>
+                  <td class="py-2 pr-3 text-right font-semibold">${formatBDT(r.alloc)}</td>
+                  <td class="py-2 pr-3 text-right font-semibold">${formatBDT(r.available)}</td>
+                  <td class="py-2 pr-3 text-right text-rose-600 font-bold">${formatBDT(r.spent)}</td>
+                  <td class="py-2 text-right font-extrabold ${r.closing>=0?'text-emerald-700':'text-rose-600'}">${formatBDT(r.closing)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Default view === 'plan' (বাজেট প্রণয়ন ও সমন্বয়)
+  const monthIdx = Number(mk.slice(5, 7)) - 1;
+  const carryRows = calcBudgetAnnualCarryRows(Number(mk.slice(0, 4)));
+  const curRow = carryRows[monthIdx] || { prevCarry: 0, alloc: 0, available: 0, spent: 0, closing: 0 };
+
+  const activeBudgets = state.shonshar.budgets.filter(b =>
+    mode === 'monthly' ? (b.period === 'monthly' && b.monthKey === mk) : (b.period === 'annual' && Number(b.year) === yr)
+  );
+  const allCats = [...new Set([...state.shonshar.expenseCategories, ...state.shonshar.budgets.map(b => b.category)])];
+  const recentBExp = [...state.shonshar.budgetExpenses].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+
+  return `
+    <div class="space-y-5">
+      ${subNav}
+
+      <!-- Monthly Carry-Forward Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="card p-3.5 text-center">
+          <p class="text-[11px] text-slate-500">আগের মাসের জের (±)</p>
+          <p class="text-lg font-extrabold ${curRow.prevCarry>=0?'text-emerald-700':'text-rose-600'}">${formatBDT(curRow.prevCarry)}</p>
+        </div>
+        <div class="card p-3.5 text-center">
+          <p class="text-[11px] text-slate-500">এই মাসের বরাদ্দ</p>
+          <p class="text-lg font-extrabold text-teal-700 dark:text-teal-300">${formatBDT(curRow.alloc)}</p>
+        </div>
+        <div class="card p-3.5 text-center">
+          <p class="text-[11px] text-slate-500">মোট প্রাপ্য</p>
+          <p class="text-lg font-extrabold">${formatBDT(curRow.available)}</p>
+        </div>
+        <div class="card p-3.5 text-center">
+          <p class="text-[11px] text-slate-500">মোট ব্যয়</p>
+          <p class="text-lg font-extrabold text-rose-600">${formatBDT(curRow.spent)}</p>
+        </div>
+        <div class="card p-3.5 text-center col-span-2 sm:col-span-1 border-b-4 ${curRow.closing>=0?'border-b-emerald-600':'border-b-rose-500'}">
+          <p class="text-[11px] text-slate-500">উদ্বৃত্ত / ঘাটতি (পরবর্তী মাসে যাবে)</p>
+          <p class="text-lg font-extrabold ${curRow.closing>=0?'text-emerald-700':'text-rose-600'}">${formatBDT(curRow.closing)}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Create / Update Budget Allocation -->
+        <form onsubmit="addShonsharBudget(event)" class="card p-5 space-y-3 h-fit">
+          <h3 class="font-bold text-base">${mode==='monthly' ? `মাসিক বাজেট বরাদ্দ (${mk})` : `বার্ষিক বাজেট বরাদ্দ (${yr})`}</h3>
+          <label class="block text-xs font-semibold">খাত নির্বাচন করুন *
+            <select name="category" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+              ${allCats.map(c => `<option>${esc(c)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="block text-xs font-semibold">বরাদ্দের পরিমাণ (৳) *
+            <input name="allocated" type="number" step="any" min="1" required placeholder="যেমন: 10000" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-base font-bold" />
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold">+ বাজেট বরাদ্দ সংরক্ষণ করুন</button>
+          <p class="text-[11px] text-slate-500">মাসিক বাজেটের উদ্বৃত্ত/ঘাটতি স্বয়ংক্রিয়ভাবে পরবর্তী মাসের সাথে সমন্বয় হয় এবং বার্ষিক বাজেট ১২ মাসে ভাগ হয়ে রিপোর্টে দেখায়।</p>
+        </form>
+
+        <!-- Record Expense from Budget (Auto-adjusts Budget + Shonshar Main Balance) -->
+        <form onsubmit="addShonsharBudgetExpense(event)" class="card p-5 space-y-3 h-fit border-t-4 border-t-rose-500">
+          <h3 class="font-bold text-base">বাজেট খাত থেকে ব্যয় রেকর্ড করুন</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-semibold">বাজেটের খাত *
+              <select name="category" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+                ${allCats.map(c => `<option>${esc(c)}</option>`).join('')}
+              </select>
+            </label>
+            <label class="block text-xs font-semibold">ব্যয়ের পরিমাণ (৳) *
+              <input name="amount" type="number" step="any" min="0.01" required placeholder="0" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-base font-bold" />
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-semibold">ব্যালেন্সের খাত (ওয়ালেট)
+              <select name="wallet" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+                ${state.shonshar.wallets.map(w => `<option>${esc(w)}</option>`).join('')}
+              </select>
+            </label>
+            <label class="block text-xs font-semibold">তারিখ *
+              <input name="date" type="date" value="${todayISO()}" required class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+            </label>
+          </div>
+          <input name="note" placeholder="বিবরণ (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+          <label class="flex items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300 cursor-pointer">
+            <input name="deductMain" type="checkbox" checked class="accent-teal-700 w-4 h-4" /> সংসারখাতার মূল ব্যালেন্স থেকেও ব্যয় হিসেবে কাটুন
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">ব্যয় সমন্বয় ও রেকর্ড করুন</button>
+        </form>
+      </div>
+
+      <!-- Active Budget Allocations List -->
+      <div class="card p-5 space-y-3">
+        <h3 class="font-bold text-base">${mode==='monthly' ? `চলতি মাসের বাজেট তালিকা (${mk})` : `বার্ষিক বাজেট তালিকা (${yr})`}</h3>
+        ${activeBudgets.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো বাজেট বরাদ্দ যোগ করা হয়নি।</p>` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${activeBudgets.map(b => {
+              const spent = mode === 'monthly'
+                ? state.shonshar.budgetExpenses.filter(e => e.category === b.category && e.date.slice(0, 7) === mk).reduce((s, e) => s + Number(e.amount || 0), 0)
+                : state.shonshar.budgetExpenses.filter(e => e.category === b.category && Number(e.date.slice(0, 4)) === yr).reduce((s, e) => s + Number(e.amount || 0), 0);
+              const rem = Number(b.allocated || 0) - spent;
+              const pct = b.allocated > 0 ? Math.min(100, Math.round((spent / b.allocated) * 100)) : 0;
+              return `
+                <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-sm">${esc(b.category)}</p>
+                      <p class="text-[11px] text-slate-500">বরাদ্দ: <b>${formatBDT(b.allocated)}</b> • ব্যয়: <b class="text-rose-600">${formatBDT(spent)}</b></p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-bold ${rem>=0?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'}">${rem>=0?'বাকি ':'ঘাটতি '}${formatBDT(Math.abs(rem))}</span>
+                      <button onclick="deleteShonsharBudget('${b.id}')" class="p-1 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full ${rem>=0?'bg-teal-600':'bg-rose-500'}" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+
+      <!-- Recent Budget Expenses -->
+      <div class="card p-5 space-y-2.5">
+        <h3 class="font-bold text-base">সাম্প্রতিক বাজেট ব্যয়</h3>
+        ${recentBExp.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো বাজেট ব্যয় রেকর্ড করা হয়নি।</p>` :
+          recentBExp.map(e => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+              <div>
+                <p class="font-bold">${esc(e.category)} <span class="text-slate-400 font-normal">• ${e.date}</span></p>
+                <p class="text-slate-500">${esc(e.wallet || '')} ${e.note ? '• ' + esc(e.note) : ''}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-rose-600">− ${formatBDT(e.amount)}</span>
+                <button onclick="deleteBudgetExpense('${e.id}')" class="text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setShonsharBudgetView(v) { state.ui.shonsharBudgetView = v; saveState(); renderApp(); }
+function setShonsharBudgetMode(m) { state.ui.shonsharBudgetMode = m; saveState(); renderApp(); }
+function setShonsharBudgetYear(y) { state.ui.shonsharBudgetYear = Number(y); saveState(); renderApp(); }
+
+function addShonsharBudget(e) {
+  e.preventDefault();
+  ensureShonsharBudgetArrays();
+  const fd = new FormData(e.target);
+  const mode = state.ui.shonsharBudgetMode || 'monthly';
+  const cat = fd.get('category');
+  const allocated = Number(fd.get('allocated') || 0);
+  const mk = state.ui.shonsharMonth || currentMonthKey();
+  const yr = Number(state.ui.shonsharBudgetYear || mk.slice(0, 4));
+  const existing = state.shonshar.budgets.find(b =>
+    b.category === cat && b.period === mode && (mode === 'monthly' ? b.monthKey === mk : Number(b.year) === yr)
+  );
+  if (existing) existing.allocated = allocated;
+  else state.shonshar.budgets.push({ id: uid('bdg'), category: cat, period: mode, monthKey: mk, year: yr, allocated });
+  saveState(); renderApp(); showToast('বাজেট বরাদ্দ সংরক্ষিত হয়েছে');
+}
+
+function deleteShonsharBudget(id) {
+  ensureShonsharBudgetArrays();
+  state.shonshar.budgets = state.shonshar.budgets.filter(b => b.id !== id);
+  saveState(); renderApp();
+}
+
+function addShonsharBudgetExpense(e) {
+  e.preventDefault();
+  ensureShonsharBudgetArrays();
+  const fd = new FormData(e.target);
+  const amount = Number(fd.get('amount') || 0);
+  const category = fd.get('category');
+  const wallet = fd.get('wallet');
+  const date = fd.get('date');
+  const note = fd.get('note') || '';
+  let linkedTxId = '';
+  if (fd.get('deductMain')) {
+    linkedTxId = uid('shtx');
+    state.shonshar.transactions.push({
+      id: linkedTxId, type: 'expense', amount, category, wallet, date,
+      note: `[বাজেট] ${note}`.trim()
+    });
+  }
+  state.shonshar.budgetExpenses.push({ id: uid('bexp'), category, amount, date, wallet, note, linkedTxId });
+  state.ui.shonsharMonth = date.slice(0, 7);
+  saveState(); renderApp();
+  showToast(linkedTxId ? 'বাজেট ও সংসারখাতার মূল ব্যালেন্স থেকে ব্যয় কাটা হয়েছে' : 'বাজেট ব্যয় রেকর্ড হয়েছে');
+}
+
+function deleteBudgetExpense(id) {
+  ensureShonsharBudgetArrays();
+  const item = state.shonshar.budgetExpenses.find(e => e.id === id);
+  if (item && item.linkedTxId) {
+    state.shonshar.transactions = state.shonshar.transactions.filter(t => t.id !== item.linkedTxId);
+  }
+  state.shonshar.budgetExpenses = state.shonshar.budgetExpenses.filter(e => e.id !== id);
+  saveState(); renderApp();
+}
+
+function addShonsharAsset(e) {
+  e.preventDefault();
+  ensureShonsharBudgetArrays();
+  const fd = new FormData(e.target);
+  const name = fd.get('name').trim();
+  const description = (fd.get('description') || '').trim();
+  const value = Number(fd.get('value') || 0);
+  const purchaseDate = fd.get('purchaseDate');
+  state.shonshar.assets.push({ id: uid('ast'), name, description, value, purchaseDate });
+  if (fd.get('deductBalance') && value > 0) {
+    state.shonshar.transactions.push({
+      id: uid('shtx'), type: 'expense', amount: value, category: 'অন্যান্য খরচ',
+      wallet: state.shonshar.wallets[0], date: purchaseDate, note: `[অ্যাসেট ক্রয়] ${name}`
+    });
+  }
+  saveState(); renderApp(); showToast('অ্যাসেট সংরক্ষিত হয়েছে');
+}
+
+function openEditAssetModal(id) {
+  ensureShonsharBudgetArrays();
+  const a = state.shonshar.assets.find(x => x.id === id);
+  if (!a) return;
+  openModal('অ্যাসেট এডিট করুন', `
+    <form onsubmit="submitEditAsset(event, '${a.id}')" class="space-y-3 text-sm">
+      <label class="block text-xs font-semibold">অ্যাসেটের নাম *
+        <input name="name" required value="${esc(a.name)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      </label>
+      <label class="block text-xs font-semibold">বিবরণ
+        <textarea name="description" rows="2" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent">${esc(a.description || '')}</textarea>
+      </label>
+      <label class="block text-xs font-semibold">মূল্য (৳) *
+        <input name="value" type="number" step="any" min="0" required value="${Number(a.value)}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent font-bold" />
+      </label>
+      <label class="block text-xs font-semibold">ক্রয়ের তারিখ *
+        <input name="purchaseDate" type="date" required value="${esc(a.purchaseDate || todayISO())}" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" />
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">বাতিল</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">আপডেট করুন</button>
+      </div>
+    </form>
+  `);
+}
+
+function submitEditAsset(e, id) {
+  e.preventDefault();
+  const a = state.shonshar.assets.find(x => x.id === id);
+  if (!a) return;
+  const fd = new FormData(e.target);
+  a.name = fd.get('name').trim();
+  a.description = (fd.get('description') || '').trim();
+  a.value = Number(fd.get('value') || 0);
+  a.purchaseDate = fd.get('purchaseDate');
+  saveState(); closeModal(); renderApp(); showToast('অ্যাসেট আপডেট হয়েছে');
+}
+
+function deleteShonsharAsset(id) {
+  ensureShonsharBudgetArrays();
+  state.shonshar.assets = state.shonshar.assets.filter(a => a.id !== id);
+  saveState(); renderApp();
+}
+
 // 10. CHARTS INITIALIZATION (Chart.js)
 // =========================================================================
 function initChartsForCurrentView() {
@@ -2698,6 +3181,30 @@ function initChartsForCurrentView() {
           datasets: [
             { label: 'জমা', data: carry.map(r => r.due), backgroundColor: '#10b981', borderRadius: 4 },
             { label: 'প্রদান', data: carry.map(r => r.paid), backgroundColor: '#f59e0b', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { color: textCol }, grid: { color: gridCol } }, x: { ticks: { color: textCol }, grid: { display: false } } },
+          plugins: { legend: { labels: { color: textCol } } }
+        }
+      });
+    }
+  }
+
+
+  if (state.ui.module === 'shonshar' && state.ui.shonsharTab === 'budget' && state.ui.shonsharBudgetView === 'annual') {
+    const el = document.getElementById('shonsharBudgetChart');
+    if (el) {
+      const yr = Number(state.ui.shonsharBudgetYear || (state.ui.shonsharMonth || currentMonthKey()).slice(0, 4));
+      const rows = calcBudgetAnnualCarryRows(yr);
+      chartInstances.bdg = new Chart(el, {
+        type: 'bar',
+        data: {
+          labels: rows.map(r => r.name.slice(0, 4)),
+          datasets: [
+            { label: 'বরাদ্দ', data: rows.map(r => r.alloc), backgroundColor: '#0f766e', borderRadius: 5 },
+            { label: 'ব্যয়', data: rows.map(r => r.spent), backgroundColor: '#ef4444', borderRadius: 5 }
           ]
         },
         options: {
