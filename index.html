@@ -436,6 +436,23 @@ function createDefaultState() {
       bookTarget: { targetBooks: 2, targetPages: 300 },
       books: [], // {id, title, totalPages, readPages, completed}
       names99Done: [],
+      prayerPrefs: {
+        district: 'চাঁদপুর',
+        lat: 23.2333,
+        lng: 90.6667,
+        tz: 6,
+        method: 'karachi',
+        asrSchool: 'hanafi',
+        iftarAlarmEnabled: true,
+        iftarAlarmSound: 'makkah1',
+        iftarVolume: 0.9,
+        lastAlarmDate: '',
+        fajrOffset: 0,
+        dhuhrOffset: 0,
+        asrOffset: 0,
+        maghribOffset: 0,
+        ishaOffset: 0
+      },
       duas: [
         {
           id: 'dua_rabbana',
@@ -509,7 +526,7 @@ function loadState() {
     return {
       ui: { ...def.ui, ...(parsed.ui || {}) },
       branding: { ...def.branding, ...(parsed.branding || {}) },
-      amol: { ...def.amol, ...(parsed.amol || {}) },
+      amol: { ...def.amol, ...(parsed.amol || {}), prayerPrefs: { ...def.amol.prayerPrefs, ...((parsed.amol && parsed.amol.prayerPrefs) || {}) } },
       sadaqah: { ...def.sadaqah, ...(parsed.sadaqah || {}) },
       shonshar: { ...def.shonshar, ...(parsed.shonshar || {}), budgets: (parsed.shonshar && Array.isArray(parsed.shonshar.budgets)) ? parsed.shonshar.budgets : [], budgetExpenses: (parsed.shonshar && Array.isArray(parsed.shonshar.budgetExpenses)) ? parsed.shonshar.budgetExpenses : [], assets: (parsed.shonshar && Array.isArray(parsed.shonshar.assets)) ? parsed.shonshar.assets : [] }
     };
@@ -612,7 +629,7 @@ async function hydrateStateFromIDB() {
     state = {
       ui: { ...def.ui, ...(saved.ui || {}) },
       branding: { ...def.branding, ...(saved.branding || {}) },
-      amol: { ...def.amol, ...(saved.amol || {}) },
+      amol: { ...def.amol, ...(saved.amol || {}), prayerPrefs: { ...def.amol.prayerPrefs, ...((saved.amol && saved.amol.prayerPrefs) || {}) } },
       sadaqah: { ...def.sadaqah, ...(saved.sadaqah || {}) },
       shonshar: { ...def.shonshar, ...(saved.shonshar || {}), budgets: (saved.shonshar && Array.isArray(saved.shonshar.budgets)) ? saved.shonshar.budgets : [], budgetExpenses: (saved.shonshar && Array.isArray(saved.shonshar.budgetExpenses)) ? saved.shonshar.budgetExpenses : [], assets: (saved.shonshar && Array.isArray(saved.shonshar.assets)) ? saved.shonshar.assets : [] }
     };
@@ -1159,6 +1176,7 @@ function renderAmolModule() {
   const tabs = [
     ['dashboard', 'Dashboard', 'layout-dashboard'],
     ['salat', 'Salat', 'clock'],
+    ['times', 'সময়সূচি ও আজান', 'alarm-clock'],
     ['fasting', 'Fasting', 'sunset'],
     ['study', 'Study', 'book-open'],
     ['dua', 'Add Dua', 'scroll-text'],
@@ -1170,6 +1188,7 @@ function renderAmolModule() {
   let tabHtml = '';
   if (state.ui.amolTab === 'dashboard') tabHtml = renderAmolDashboard(log, sal, pct);
   else if (state.ui.amolTab === 'salat') tabHtml = renderAmolSalat(log, sal);
+  else if (state.ui.amolTab === 'times') tabHtml = renderAmolPrayerTimes();
   else if (state.ui.amolTab === 'fasting') tabHtml = renderAmolFasting(log, totals);
   else if (state.ui.amolTab === 'study') tabHtml = renderAmolStudy(log);
   else if (state.ui.amolTab === 'dua') tabHtml = renderAmolDua();
@@ -1258,6 +1277,7 @@ function renderAmolDashboard(log, sal, pct) {
 
   return `
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <div class="lg:col-span-3">${renderCompactPrayerBanner()}</div>
     <!-- Digital Tasbih -->
     <div class="card p-5 flex flex-col items-center">
       <div class="w-full flex items-center justify-between mb-3">
@@ -1502,6 +1522,9 @@ function renderAmolFasting(log, totals) {
             </div>
           `).join('')}
       </div>
+    </div>
+    <div class="lg:col-span-2">
+      ${renderSunnahFastingTrackerCard()}
     </div>
   </div>`;
 }
@@ -4505,8 +4528,756 @@ function triggerPWAInstall() {
   });
 }
 
+
+// =========================================================================
+// PRAYER TIMES, FORBIDDEN TIMES, TAHAJJUD, DUHA, MAKKAH ADHAN ALARM &
+// SUNNAH / AYYAM AL-BEED FASTING TRACKER
+// =========================================================================
+
+const BD_DISTRICTS = [
+  { name: 'চাঁদপুর', lat: 23.2333, lng: 90.6667 },
+  { name: 'ঢাকা', lat: 23.8103, lng: 90.4125 },
+  { name: 'কুমিল্লা', lat: 23.4607, lng: 91.1809 },
+  { name: 'চট্টগ্রাম', lat: 22.3569, lng: 91.7832 },
+  { name: 'সিলেট', lat: 24.8949, lng: 91.8687 },
+  { name: 'রাজশাহী', lat: 24.3745, lng: 88.6042 },
+  { name: 'খুলনা', lat: 22.8456, lng: 89.5403 },
+  { name: 'বরিশাল', lat: 22.7010, lng: 90.3535 },
+  { name: 'রংপুর', lat: 25.7439, lng: 89.2752 },
+  { name: 'ময়মনসিংহ', lat: 24.7471, lng: 90.4203 },
+  { name: 'নোয়াখালী', lat: 22.8696, lng: 91.0994 },
+  { name: 'ফেনী', lat: 23.0159, lng: 91.3976 },
+  { name: 'লক্ষ্মীপুর', lat: 22.9425, lng: 90.8415 },
+  { name: 'ব্রাহ্মণবাড়িয়া', lat: 23.9571, lng: 91.1119 },
+  { name: 'নারায়ণগঞ্জ', lat: 23.6238, lng: 90.5000 },
+  { name: 'গাজীপুর', lat: 24.0023, lng: 90.4264 },
+  { name: 'টাঙ্গাইল', lat: 24.2513, lng: 89.9167 },
+  { name: 'কক্সবাজার', lat: 21.4272, lng: 92.0058 },
+  { name: 'বগুড়া', lat: 24.8465, lng: 89.3776 },
+  { name: 'দিনাজপুর', lat: 25.6217, lng: 88.6354 },
+  { name: 'যশোর', lat: 23.1634, lng: 89.2182 },
+  { name: 'কুষ্টিয়া', lat: 23.9013, lng: 89.1205 },
+  { name: 'পাবনা', lat: 24.0064, lng: 89.2372 },
+  { name: 'ফরিদপুর', lat: 23.6071, lng: 89.8429 },
+  { name: 'মাদারীপুর', lat: 23.1641, lng: 90.1897 },
+  { name: 'কিশোরগঞ্জ', lat: 24.4449, lng: 90.7766 }
+];
+
+const ADHAN_SOUNDS = {
+  makkah1: { label: 'মক্কার আজান ১ (মসজিদুল হারাম)', url: 'https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Makkah.mp3' },
+  makkah2: { label: 'মক্কার আজান ২ (মসজিদুল হারাম)', url: 'https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Makkah2.mp3' },
+  madinah: { label: 'মদিনার আজান (মসজিদে নববী)', url: 'https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Madinah.mp3' },
+  chime:   { label: 'সফট চাইম (সম্পূর্ণ অফলাইন)', url: '' },
+  custom:  { label: 'নিজের আপলোড করা আজান (MP3)', url: '' }
+};
+
+function getPrayerPrefs() {
+  if (!state.amol.prayerPrefs) {
+    state.amol.prayerPrefs = {
+      district: 'চাঁদপুর', lat: 23.2333, lng: 90.6667, tz: 6,
+      method: 'karachi', asrSchool: 'hanafi',
+      iftarAlarmEnabled: true, iftarAlarmSound: 'makkah1', iftarVolume: 0.9, lastAlarmDate: '',
+      fajrOffset: 0, dhuhrOffset: 0, asrOffset: 0, maghribOffset: 0, ishaOffset: 0
+    };
+  }
+  return state.amol.prayerPrefs;
+}
+
+// Pure-JS Solar / Astronomical Prayer Time Calculation
+function calcPrayerTimesForDate(dateStr, prefs) {
+  const p = prefs || getPrayerPrefs();
+  const [Y, M, D] = (dateStr || todayISO()).split('-').map(Number);
+  const lat = Number(p.lat) || 23.2333;
+  const lng = Number(p.lng) || 90.6667;
+  const tz = Number(p.tz) || 6;
+
+  let y = Y, m = M;
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + D + B - 1524.5;
+
+  const d2r = Math.PI / 180;
+  const r2d = 180 / Math.PI;
+  const fixAngle = (a) => ((a % 360) + 360) % 360;
+  const fixHour = (h) => ((h % 24) + 24) % 24;
+
+  const sunPos = (j) => {
+    const d = j - 2451545.0;
+    const g = fixAngle(357.529 + 0.98560028 * d);
+    const q = fixAngle(280.459 + 0.98564736 * d);
+    const L = fixAngle(q + 1.915 * Math.sin(g * d2r) + 0.020 * Math.sin(2 * g * d2r));
+    const e = 23.439 - 0.00000036 * d;
+    const RA = r2d * Math.atan2(Math.cos(e * d2r) * Math.sin(L * d2r), Math.cos(L * d2r)) / 15;
+    const decl = r2d * Math.asin(Math.sin(e * d2r) * Math.sin(L * d2r));
+    const eqt = q / 15 - fixHour(RA);
+    return { decl, eqt };
+  };
+
+  const computeMidDay = (t) => {
+    const eqt = sunPos(jd + t).eqt;
+    return fixHour(12 - eqt);
+  };
+
+  const computeTimeAngle = (angle, t, dir) => {
+    const decl = sunPos(jd + t).decl;
+    const midday = computeMidDay(t);
+    const num = -Math.sin(angle * d2r) - Math.sin(decl * d2r) * Math.sin(lat * d2r);
+    const den = Math.cos(decl * d2r) * Math.cos(lat * d2r);
+    const val = Math.max(-1, Math.min(1, num / den));
+    const H = r2d * Math.acos(val) / 15;
+    return midday + (dir === 'ccw' ? -H : H);
+  };
+
+  const computeAsr = (factor, t) => {
+    const decl = sunPos(jd + t).decl;
+    const angle = -r2d * Math.atan(1 / (factor + Math.tan(Math.abs(lat - decl) * d2r)));
+    return computeTimeAngle(angle, t, 'cw');
+  };
+
+  const methodAngles = p.method === 'mwl' ? { fajr: 18, isha: 17, ishaMin: 0 }
+                     : p.method === 'umm_al_qura' ? { fajr: 18.5, isha: 0, ishaMin: 90 }
+                     : { fajr: 18, isha: 18, ishaMin: 0 };
+
+  const tzAdjust = (h) => h + tz - lng / 15;
+
+  const fajrH = tzAdjust(computeTimeAngle(methodAngles.fajr, 5/24, 'ccw')) + (Number(p.fajrOffset) || 0) / 60;
+  const sunriseH = tzAdjust(computeTimeAngle(0.833, 6/24, 'ccw'));
+  const dhuhrH = tzAdjust(computeMidDay(12/24)) + 2/60 + (Number(p.dhuhrOffset) || 0) / 60;
+  const asrFactor = p.asrSchool === 'shafi' ? 1 : 2;
+  const asrH = tzAdjust(computeAsr(asrFactor, 15/24)) + (Number(p.asrOffset) || 0) / 60;
+  const sunsetH = tzAdjust(computeTimeAngle(0.833, 18/24, 'cw'));
+  const maghribH = sunsetH + 1/60 + (Number(p.maghribOffset) || 0) / 60;
+  const ishaH = methodAngles.ishaMin > 0
+    ? maghribH + methodAngles.ishaMin / 60
+    : tzAdjust(computeTimeAngle(methodAngles.isha, 20/24, 'cw')) + (Number(p.ishaOffset) || 0) / 60;
+
+  const toDateObj = (hoursFloat) => {
+    const dt = new Date(Y, M - 1, D, 0, 0, 0, 0);
+    dt.setSeconds(Math.round(hoursFloat * 3600));
+    return dt;
+  };
+
+  const fajr = toDateObj(fajrH);
+  const sunrise = toDateObj(sunriseH);
+  const dhuhr = toDateObj(dhuhrH);
+  const asr = toDateObj(asrH);
+  const sunset = toDateObj(sunsetH);
+  const maghrib = toDateObj(maghribH);
+  const isha = toDateObj(ishaH);
+
+  // Forbidden (Makruh) windows
+  const forbMorningStart = new Date(sunrise.getTime());
+  const forbMorningEnd = new Date(sunrise.getTime() + 18 * 60000);
+  const forbNoonStart = new Date(dhuhr.getTime() - 10 * 60000);
+  const forbNoonEnd = new Date(dhuhr.getTime());
+  const forbEveningStart = new Date(sunset.getTime() - 18 * 60000);
+  const forbEveningEnd = new Date(sunset.getTime());
+
+  // Salatud Duha (Ishraq-Chasht)
+  const duhaStart = new Date(forbMorningEnd.getTime());
+  const duhaEnd = new Date(forbNoonStart.getTime());
+
+  // Tahajjud (last 1/3 of night: from sunset to next day's fajr)
+  const nextFajrMs = fajr.getTime() + 24 * 3600000;
+  const nightMs = nextFajrMs - sunset.getTime();
+  const tahajjudStart = new Date(sunset.getTime() + nightMs * (2 / 3));
+  const tahajjudEnd = new Date(nextFajrMs);
+
+  return {
+    dateStr: dateStr || todayISO(),
+    fajr, sahriEnd: fajr, sunrise, dhuhr, asr, sunset, maghrib, iftar: maghrib, isha,
+    duhaStart, duhaEnd,
+    tahajjudStart, tahajjudEnd,
+    forbMorningStart, forbMorningEnd,
+    forbNoonStart, forbNoonEnd,
+    forbEveningStart, forbEveningEnd
+  };
+}
+
+function fmtTime12(dt) {
+  if (!dt || isNaN(dt.getTime())) return '--:--';
+  let h = dt.getHours();
+  const m = String(dt.getMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${m} ${ap}`;
+}
+
+function fmtDurationHMS(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${hh}:${mm}:${ss}`;
+}
+
+function getHijriParts(dateStr) {
+  const HIJRI_MONTHS_BN = [
+    "মুহাররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি",
+    "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান",
+    "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"
+  ];
+  const parts = (dateStr || todayISO()).split('-').map(Number);
+  let y = parts[0], m = parts[1], d = parts[2];
+  const offset = (state.amol && typeof state.amol.hijriOffset === 'number') ? state.amol.hijriOffset : 0;
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  let jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524 + offset;
+  let l = jd - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  const j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) + Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+  l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+  const hm = Math.floor((24 * l) / 709);
+  const hd = l - Math.floor((709 * hm) / 24);
+  const hy = 30 * n + j - 30;
+  return { hd, hm, hy, monthBn: HIJRI_MONTHS_BN[hm - 1] || '' };
+}
+
+function getAyyamAlBeedDates(refDateStr) {
+  const baseParts = (refDateStr || todayISO()).split('-').map(Number);
+  const curH = getHijriParts(refDateStr || todayISO());
+  const results = [];
+  const startDt = new Date(baseParts[0], baseParts[1] - 1, baseParts[2] - 35);
+  for (let i = 0; i <= 80; i++) {
+    const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i);
+    const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    const hp = getHijriParts(iso);
+    if (hp.hm === curH.hm && hp.hy === curH.hy && (hp.hd === 13 || hp.hd === 14 || hp.hd === 15)) {
+      results.push({ iso, hd: hp.hd, monthBn: hp.monthBn, hy: hp.hy, dayName: dt.toLocaleDateString('bn-BD', { weekday: 'short' }) });
+    }
+  }
+  return { curH, dates: results };
+}
+
+function getMonthMonThuDates(refDateStr) {
+  const [Y, M] = (refDateStr || todayISO()).split('-').map(Number);
+  const daysInMonth = new Date(Y, M, 0).getDate();
+  const out = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(Y, M - 1, d);
+    const dow = dt.getDay();
+    if (dow === 1 || dow === 4) {
+      const iso = `${Y}-${String(M).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      out.push({ iso, day: d, label: dow === 1 ? 'সোমবার' : 'বৃহস্পতিবার', short: dow === 1 ? 'সোম' : 'বৃহঃ' });
+    }
+  }
+  return out;
+}
+
+function isDateFasted(iso) {
+  const mLogs = (state.amol.logs && state.amol.logs[state.amol.activeMemberId]) || {};
+  return !!(mLogs[iso] && mLogs[iso].fasting && mLogs[iso].fasting.type && mLogs[iso].fasting.type !== 'No Fast');
+}
+
+function toggleSunnahFast(iso, fastLabel) {
+  const mid = state.amol.activeMemberId;
+  if (!state.amol.logs[mid]) state.amol.logs[mid] = {};
+  if (!state.amol.logs[mid][iso]) {
+    state.amol.logs[mid][iso] = getAmolDayLog(iso);
+  }
+  const cur = state.amol.logs[mid][iso].fasting || { type: 'No Fast', note: '' };
+  if (cur.type && cur.type !== 'No Fast') {
+    state.amol.logs[mid][iso].fasting = { type: 'No Fast', note: '' };
+    showToast(`${iso}: সিয়াম আনচেক করা হয়েছে`);
+  } else {
+    state.amol.logs[mid][iso].fasting = { type: 'Nafl Fast', note: fastLabel };
+    showToast(`${iso}: ${fastLabel} সিয়াম সংরক্ষিত হয়েছে`);
+  }
+  saveState();
+  renderApp();
+}
+
+function getForbiddenStatus(now, pt) {
+  if (now >= pt.forbMorningStart && now <= pt.forbMorningEnd) return { active: true, label: 'সকাল (সূর্যোদয়ের সময়)' };
+  if (now >= pt.forbNoonStart && now <= pt.forbNoonEnd) return { active: true, label: 'দুপুর (জাওয়াল / ঠিক দুপুর)' };
+  if (now >= pt.forbEveningStart && now <= pt.forbEveningEnd) return { active: true, label: 'বিকাল (সূর্যাস্তের সময়)' };
+  return { active: false, label: '' };
+}
+
+function getNextCountdownTarget(now, pt) {
+  if (now < pt.iftar) {
+    return { label: 'ইফতারের বাকি সময়', target: pt.iftar, timeStr: fmtTime12(pt.iftar), type: 'iftar' };
+  }
+  const nextSahri = new Date(pt.sahriEnd.getTime() + 24 * 3600000);
+  return { label: 'পরবর্তী সাহরীর শেষ সময় পর্যন্ত', target: nextSahri, timeStr: fmtTime12(nextSahri), type: 'sahri' };
+}
+
+// --- Makkah Adhan Audio Player & Alarm Modal ---
+let activeAdhanAudio = null;
+let activeChimeTimer = null;
+
+function playOfflineChime(volume = 0.8) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [392.0, 493.88, 587.33, 783.99, 587.33];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.28 * volume, ctx.currentTime + i * 0.45 + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.45 + 0.9);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.45);
+      osc.stop(ctx.currentTime + i * 0.45 + 0.95);
+    });
+  } catch (e) {}
+}
+
+function stopAdhan() {
+  if (activeAdhanAudio) {
+    try { activeAdhanAudio.pause(); activeAdhanAudio.currentTime = 0; } catch (e) {}
+    activeAdhanAudio = null;
+  }
+  if (activeChimeTimer) {
+    clearInterval(activeChimeTimer);
+    activeChimeTimer = null;
+  }
+  const modal = document.getElementById('iftar-alarm-modal');
+  if (modal) modal.remove();
+}
+
+function playAdhan(showModal = false, reasonText = 'ইফতারের সময় হয়েছে — আলহামদুলিল্লাহ!') {
+  stopAdhan();
+  const prefs = getPrayerPrefs();
+  const snd = ADHAN_SOUNDS[prefs.iftarAlarmSound] || ADHAN_SOUNDS.makkah1;
+  if (prefs.iftarAlarmSound === 'youtube_custom') { prefs.iftarAlarmSound = 'makkah1'; }
+  const vol = Math.max(0.1, Math.min(1, Number(prefs.iftarVolume) || 0.9));
+
+  if (showModal) {
+    const div = document.createElement('div');
+    div.id = 'iftar-alarm-modal';
+    div.className = 'fixed inset-0 z-[999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4';
+    div.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-amber-400 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-700 dark:text-emerald-300 animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300">${esc(reasonText)}</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">${esc(snd.label)}</p>
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-right border border-amber-200 dark:border-amber-800">
+          <p class="font-arabic text-xl leading-loose text-amber-900 dark:text-amber-200" dir="rtl">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p>
+          <p class="text-xs text-slate-700 dark:text-slate-300 text-left mt-1">পিপাসা মিটেছে, শিরা-উপশিরা সিক্ত হয়েছে এবং আল্লাহ চাহেন তো সওয়াব নির্ধারিত হয়েছে।</p>
+        </div>
+        <button onclick="stopAdhan()" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg">আজান বন্ধ করুন</button>
+      </div>
+    `;
+    document.body.appendChild(div);
+  }
+
+  const playUrl = (prefs.iftarAlarmSound === 'custom' && prefs.customAdhanDataUrl) ? prefs.customAdhanDataUrl : snd.url;
+  if (playUrl) {
+    try {
+      const audio = new Audio(playUrl);
+      audio.volume = vol;
+      activeAdhanAudio = audio;
+      audio.play().catch(() => {
+        playOfflineChime(vol);
+        showToast('ব্রাউজার অডিও ব্লক করেছে বা ইন্টারনেট নেই — টেস্ট বাটনে ক্লিক করে অনুমতি দিন');
+      });
+      return;
+    } catch (e) {}
+  }
+  playOfflineChime(vol);
+  activeChimeTimer = setInterval(() => playOfflineChime(vol), 3500);
+}
+
+function toggleIftarAlarm(checked) {
+  const p = getPrayerPrefs();
+  p.iftarAlarmEnabled = !!checked;
+  saveState();
+  if (checked && 'Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+  showToast(checked ? 'ইফতারে মক্কার আজান অ্যালার্ম চালু হয়েছে' : 'ইফতার আজান অ্যালার্ম বন্ধ করা হয়েছে');
+  renderApp();
+}
+
+function changeAdhanSound(val) {
+  const p = getPrayerPrefs();
+  p.iftarAlarmSound = val;
+  saveState();
+  showToast('আজানের সাউন্ড পরিবর্তন করা হয়েছে');
+}
+
+function changeAdhanVolume(val) {
+  const p = getPrayerPrefs();
+  p.iftarVolume = Number(val);
+  saveState();
+  if (activeAdhanAudio) activeAdhanAudio.volume = p.iftarVolume;
+}
+
+function uploadCustomAdhanMP3(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) {
+    showToast('ফাইলটি ৮ MB-এর বেশি — ছোট MP3 ফাইল দিন');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const p = getPrayerPrefs();
+    p.customAdhanDataUrl = reader.result;
+    p.customAdhanName = file.name;
+    p.iftarAlarmSound = 'custom';
+    saveState();
+    showToast(`কাস্টম আজান সেভ হয়েছে: ${file.name}`);
+    renderApp();
+  };
+  reader.readAsDataURL(file);
+}
+
+function changePrayerDistrict(name) {
+  const d = BD_DISTRICTS.find(x => x.name === name);
+  if (!d) return;
+  const p = getPrayerPrefs();
+  p.district = d.name;
+  p.lat = d.lat;
+  p.lng = d.lng;
+  saveState();
+  showToast(`লোকেশন আপডেট: ${d.name}`);
+  renderApp();
+}
+
+function changePrayerMethod(val) {
+  getPrayerPrefs().method = val;
+  saveState();
+  renderApp();
+}
+
+function changeAsrSchool(val) {
+  getPrayerPrefs().asrSchool = val;
+  saveState();
+  renderApp();
+}
+
+function detectGPSLocation() {
+  if (!navigator.geolocation) {
+    showToast('এই ব্রাউজারে GPS সাপোর্ট নেই');
+    return;
+  }
+  showToast('আপনার বর্তমান লোকেশন খোঁজা হচ্ছে...');
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const p = getPrayerPrefs();
+      p.lat = Number(pos.coords.latitude.toFixed(4));
+      p.lng = Number(pos.coords.longitude.toFixed(4));
+      p.district = `GPS (${p.lat}, ${p.lng})`;
+      saveState();
+      showToast('GPS লোকেশন সফলভাবে যুক্ত হয়েছে');
+      renderApp();
+    },
+    () => showToast('GPS লোকেশন পাওয়া যায়নি — জেলা নির্বাচন করুন')
+  );
+}
+
+// --- Compact Prayer & Iftar Countdown Banner (Shown on Amol Dashboard) ---
+function renderCompactPrayerBanner() {
+  const p = getPrayerPrefs();
+  const today = todayISO();
+  const pt = calcPrayerTimesForDate(today, p);
+  const now = new Date();
+  const target = getNextCountdownTarget(now, pt);
+  const forb = getForbiddenStatus(now, pt);
+
+  return `
+  <div class="card p-3.5 sm:p-4 bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 text-white border-0 shadow-md">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] text-emerald-200">
+          <span class="px-2 py-0.5 rounded-full bg-white/10 font-semibold">${esc(p.district)}</span>
+          <span>সাহরী শেষ: <strong class="text-white">${fmtTime12(pt.sahriEnd)}</strong></span>
+          <span>ইফতার: <strong class="text-amber-300">${fmtTime12(pt.iftar)}</strong></span>
+          <span>তাহাজ্জুদ (১/৩): <strong class="text-sky-200">${fmtTime12(pt.tahajjudStart)}</strong></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="live-iftar-label" class="text-xs font-semibold text-amber-200">${target.label}:</span>
+          <span id="live-iftar-countdown" class="font-mono text-lg sm:text-xl font-extrabold text-amber-300 tracking-wider">${fmtDurationHMS(target.target - now)}</span>
+          <span id="live-forbidden-badge" class="${forb.active ? '' : 'hidden'} px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold animate-pulse">নিষিদ্ধ সময় চলছে: ${esc(forb.label)}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="playAdhan(true, 'মক্কার আজান টেস্ট')" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold">টেস্ট আজান</button>
+        <button onclick="setAmolTab('times')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">পূর্ণ সময়সূচি →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- Sunnah (Mon/Thu) & Ayyam al-Beed (13, 14, 15 Hijri) Fasting Tracker Card ---
+function renderSunnahFastingTrackerCard() {
+  const refDate = state.amol.selectedDate || todayISO();
+  const monThu = getMonthMonThuDates(refDate);
+  const monThuDone = monThu.filter(d => isDateFasted(d.iso)).length;
+
+  const ayyam = getAyyamAlBeedDates(refDate);
+  const ayyamDone = ayyam.dates.filter(d => isDateFasted(d.iso)).length;
+
+  return `
+  <div class="card p-5 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 class="font-bold text-base">সুন্নাহ ও আইয়ামে বীজ সিয়াম ট্র‍্যাকার</h3>
+        <p class="text-xs text-slate-500">প্রতি সোমবার ও বৃহস্পতিবার এবং আরবি প্রতি মাসের ১৩, ১৪ ও ১৫ তারিখ</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">সোম/বৃহঃ: ${monThuDone}/${monThu.length}</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">আইয়ামে বীজ: ${ayyamDone}/${ayyam.dates.length}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-3">
+        <h4 class="font-bold text-sm text-emerald-900 dark:text-emerald-200">প্রতি সোমবার ও বৃহস্পতিবার (চলতি মাস)</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          ${monThu.map(d => {
+            const done = isDateFasted(d.iso);
+            const isToday = d.iso === todayISO();
+            return `
+              <button type="button" onclick="toggleSunnahFast('${d.iso}', '${d.label} সুন্নাহ সিয়াম')"
+                class="p-2.5 rounded-xl border text-left transition ${done ? 'bg-emerald-700 text-white border-emerald-700' : isToday ? 'bg-amber-50 dark:bg-amber-900/30 border-amber-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400'}">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold">${d.short}</span>
+                  <span class="text-xs">${done ? '✓' : '○'}</span>
+                </div>
+                <p class="text-[11px] ${done ? 'text-emerald-100' : 'text-slate-500'} mt-0.5">${d.iso.slice(5)}</p>
+              </button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 space-y-3">
+        <h4 class="font-bold text-sm text-purple-900 dark:text-purple-200">আইয়ামে বীজ — ${esc(ayyam.curH.monthBn)} ${ayyam.curH.hy} (১৩, ১৪, ১৫)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${ayyam.dates.length === 0 ? `<p class="text-xs text-slate-500 col-span-3">এই মাসের তারিখ পাওয়া যায়নি।</p>` : ayyam.dates.map(d => {
+            const done = isDateFasted(d.iso);
+            const isToday = d.iso === todayISO();
+            return `
+              <button type="button" onclick="toggleSunnahFast('${d.iso}', 'আইয়ামে বীজ (${d.hd} ${esc(d.monthBn)})')"
+                class="p-3 rounded-xl border text-center transition ${done ? 'bg-purple-700 text-white border-purple-700' : isToday ? 'bg-amber-50 dark:bg-amber-900/30 border-amber-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-purple-400'}">
+                <p class="text-lg font-extrabold">${d.hd} ${done ? '✓' : ''}</p>
+                <p class="text-[11px] font-semibold ${done ? 'text-purple-100' : 'text-slate-600 dark:text-slate-300'}">${esc(d.monthBn)}</p>
+                <p class="text-[10px] ${done ? 'text-purple-200' : 'text-slate-500'} mt-0.5">${d.iso} (${d.dayName})</p>
+              </button>`;
+          }).join('')}
+        </div>
+        <p class="text-[11px] text-slate-500">টিপস: হিজরি তারিখ চাঁদ দেখার ওপর নির্ভর করে ±১ দিন হলে উপরের হিজরি ব্যাজের <strong>− / +</strong> বাটনে সমন্বয় করুন।</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- Full Amol Sub-Tab: সময়সূচি ও আজান ---
+function renderAmolPrayerTimes() {
+  const p = getPrayerPrefs();
+  const dateStr = state.amol.selectedDate || todayISO();
+  const pt = calcPrayerTimesForDate(dateStr, p);
+  const todayPt = calcPrayerTimesForDate(todayISO(), p);
+  const now = new Date();
+  const target = getNextCountdownTarget(now, todayPt);
+  const forb = getForbiddenStatus(now, todayPt);
+
+  const farzRows = [
+    ['ফজর (Fajr)', pt.fajr, 'সাহরীর শেষ সময়'],
+    ['যোহর (Dhuhr)', pt.dhuhr, 'দুপুর'],
+    ['আসর (Asr)', pt.asr, p.asrSchool === 'hanafi' ? 'হানাফি' : 'শাফেয়ী'],
+    ['মাগরিব (Maghrib)', pt.maghrib, 'ইফতারের সময়'],
+    ['এশা (Isha)', pt.isha, 'রাত']
+  ];
+
+  const specialRows = [
+    ['সাহরীর শেষ সময়', fmtTime12(pt.sahriEnd), 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200'],
+    ['ইফতারের সময়', fmtTime12(pt.iftar), 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200'],
+    ['সূর্যোদয়', fmtTime12(pt.sunrise), 'bg-orange-50 dark:bg-orange-950/40 border-orange-200 dark:border-orange-800 text-orange-900 dark:text-orange-200'],
+    ['সূর্যাস্ত', fmtTime12(pt.sunset), 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'],
+    ['সালাতুদ দুহা (ইশরাক/চাশত)', `${fmtTime12(pt.duhaStart)} – ${fmtTime12(pt.duhaEnd)}`, 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'],
+    ['তাহাজ্জুদ (রাতের শেষ ১/৩ শুরু)', `${fmtTime12(pt.tahajjudStart)} – ${fmtTime12(pt.tahajjudEnd)}`, 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200']
+  ];
+
+  const forbRows = [
+    ['সকাল (সূর্যোদয়ের সময়)', `${fmtTime12(pt.forbMorningStart)} – ${fmtTime12(pt.forbMorningEnd)}`, now >= todayPt.forbMorningStart && now <= todayPt.forbMorningEnd],
+    ['দুপুর (জাওয়াল / ঠিক দুপুর)', `${fmtTime12(pt.forbNoonStart)} – ${fmtTime12(pt.forbNoonEnd)}`, now >= todayPt.forbNoonStart && now <= todayPt.forbNoonEnd],
+    ['বিকাল (সূর্যাস্তের সময়)', `${fmtTime12(pt.forbEveningStart)} – ${fmtTime12(pt.forbEveningEnd)}`, now >= todayPt.forbEveningStart && now <= todayPt.forbEveningEnd]
+  ];
+
+  return `
+  <div class="space-y-5">
+    <div class="card p-5 bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white border-0 shadow-lg space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-xs text-emerald-200 font-semibold">${esc(p.district)} • ${dateStr} • ${getHijriDate(dateStr)}</p>
+          <p id="live-iftar-label" class="text-sm font-bold text-amber-200 mt-1">${target.label}</p>
+          <div class="flex flex-wrap items-baseline gap-3 mt-1">
+            <span id="live-iftar-countdown" class="font-mono text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-wider">${fmtDurationHMS(target.target - now)}</span>
+            <span class="text-xs text-emerald-100">সময়: ${target.timeStr}</span>
+          </div>
+          <p id="live-forbidden-badge" class="${forb.active ? '' : 'hidden'} inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold animate-pulse">
+            এখন নিষিদ্ধ সময় চলছে: ${esc(forb.label)}
+          </p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-3.5 text-right min-w-[160px]">
+          <p class="text-[11px] text-emerald-200">বর্তমান সময়</p>
+          <p id="live-now-clock" class="font-mono text-xl font-bold text-white">${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/15 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <label class="md:col-span-4 flex items-center gap-2.5 cursor-pointer bg-white/10 px-3.5 py-2.5 rounded-xl">
+          <input type="checkbox" ${p.iftarAlarmEnabled ? 'checked' : ''} onchange="toggleIftarAlarm(this.checked)" class="w-4 h-4 accent-amber-400" />
+          <span class="text-xs sm:text-sm font-bold">ইফতারে মক্কার আজান অ্যালার্ম</span>
+        </label>
+        <select onchange="changeAdhanSound(this.value)" class="md:col-span-4 px-3 py-2.5 rounded-xl bg-slate-900/70 border border-white/20 text-xs sm:text-sm text-white">
+          ${Object.entries(ADHAN_SOUNDS).map(([k, v]) => `<option value="${k}" ${p.iftarAlarmSound === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+        </select>
+        <div class="md:col-span-4 flex items-center gap-2">
+          <button onclick="playAdhan(true, 'মক্কার আজান টেস্ট')" class="flex-1 px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold">টেস্ট আজান</button>
+          <button onclick="stopAdhan()" class="px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">বন্ধ</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-[11px] text-emerald-100/90">
+        <span class="flex items-center gap-2">ভলিউম:
+          <input type="range" min="0.1" max="1" step="0.1" value="${p.iftarVolume}" oninput="changeAdhanVolume(this.value)" class="w-24 accent-amber-400" />
+        </span>
+        <label class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer font-semibold">
+          + নিজের MP3 আজান সেট করুন
+          <input type="file" accept="audio/*" onchange="uploadCustomAdhanMP3(this)" class="hidden" />
+        </label>
+        ${p.customAdhanName ? `<span class="text-amber-200">(${esc(p.customAdhanName)})</span>` : ''}
+        <span>দ্রষ্টব্য: ইফতারে স্বয়ংক্রিয় আজান বাজার জন্য অ্যাপ বা ট্যাব খোলা রাখুন এবং অন্তত একবার <strong>টেস্ট আজান</strong> চেপে ব্রাউজার অডিও অনুমতি দিন।</span>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">৫ ওয়াক্ত সালাতের সময়সূচি</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        ${farzRows.map(([name, dt, note]) => `
+          <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-center">
+            <p class="text-xs font-semibold text-slate-500">${note}</p>
+            <p class="text-sm font-bold mt-0.5">${name}</p>
+            <p class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">${fmtTime12(dt)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">সাহরী, ইফতার, সূর্যোদয়, সূর্যাস্ত, দুহা ও তাহাজ্জুদ</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${specialRows.map(([label, timeTxt, cls]) => `
+          <div class="p-4 rounded-2xl border ${cls}">
+            <p class="text-xs font-bold opacity-80">${label}</p>
+            <p class="text-lg font-extrabold mt-1">${timeTxt}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card p-5 border border-rose-200 dark:border-rose-900/60">
+      <h3 class="font-bold text-base text-rose-700 dark:text-rose-400 mb-3">নামাজের নিষিদ্ধ (মাকরূহ) সময় শুরু ও শেষ</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        ${forbRows.map(([title, range, isNow]) => `
+          <div class="p-4 rounded-2xl border ${isNow ? 'bg-rose-600 text-white border-rose-600 shadow-lg' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'}">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold">${title}</p>
+              ${isNow ? '<span class="px-2 py-0.5 rounded-full bg-white text-rose-700 text-[10px] font-bold">চলছে</span>' : ''}
+            </div>
+            <p class="text-base font-extrabold mt-1">${range}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    ${renderSunnahFastingTrackerCard()}
+
+    <div class="card p-5">
+      <h3 class="font-bold text-base mb-3">লোকেশন ও সময়সূচি সেটিংস</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-500">জেলা নির্বাচন করুন</label>
+          <select onchange="changePrayerDistrict(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            ${BD_DISTRICTS.map(d => `<option value="${esc(d.name)}" ${p.district === d.name ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}
+            ${!BD_DISTRICTS.some(d => d.name === p.district) ? `<option value="${esc(p.district)}" selected>${esc(p.district)}</option>` : ''}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">ক্যালকুলেশন পদ্ধতি</label>
+          <select onchange="changePrayerMethod(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            <option value="karachi" ${p.method === 'karachi' ? 'selected' : ''}>Karachi / Islamic Foundation BD (18°/18°)</option>
+            <option value="mwl" ${p.method === 'mwl' ? 'selected' : ''}>Muslim World League (18°/17°)</option>
+            <option value="umm_al_qura" ${p.method === 'umm_al_qura' ? 'selected' : ''}>Umm al-Qura (Makkah)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">আসরের মাযহাব</label>
+          <select onchange="changeAsrSchool(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            <option value="hanafi" ${p.asrSchool === 'hanafi' ? 'selected' : ''}>হানাফি (বাংলাদেশ প্রচলিত)</option>
+            <option value="shafi" ${p.asrSchool === 'shafi' ? 'selected' : ''}>শাফেয়ী / হাম্বলী / মালিকী</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button type="button" onclick="detectGPSLocation()" class="w-full px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold">GPS দিয়ে লোকেশন নিন</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- Live 1-Second Ticker for Countdown & Auto Iftar Makkah Adhan Alarm ---
+let prayerTickerStarted = false;
+function startPrayerClockTicker() {
+  if (prayerTickerStarted) return;
+  prayerTickerStarted = true;
+  setInterval(() => {
+    const p = getPrayerPrefs();
+    const today = todayISO();
+    const pt = calcPrayerTimesForDate(today, p);
+    const now = new Date();
+    const target = getNextCountdownTarget(now, pt);
+    const forb = getForbiddenStatus(now, pt);
+
+    const lblEl = document.getElementById('live-iftar-label');
+    if (lblEl) lblEl.textContent = target.label;
+
+    const cdEl = document.getElementById('live-iftar-countdown');
+    if (cdEl) cdEl.textContent = fmtDurationHMS(target.target - now);
+
+    const clkEl = document.getElementById('live-now-clock');
+    if (clkEl) clkEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    const forbEl = document.getElementById('live-forbidden-badge');
+    if (forbEl) {
+      if (forb.active) {
+        forbEl.classList.remove('hidden');
+        forbEl.textContent = `এখন নিষিদ্ধ সময় চলছে: ${forb.label}`;
+      } else {
+        forbEl.classList.add('hidden');
+      }
+    }
+
+    const diffMs = now.getTime() - pt.iftar.getTime();
+    if (p.iftarAlarmEnabled && p.lastAlarmDate !== today && diffMs >= 0 && diffMs < 45000) {
+      p.lastAlarmDate = today;
+      saveState();
+      playAdhan(true, 'ইফতারের সময় হয়েছে — আলহামদুলিল্লাহ!');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('ইফতারের সময় হয়েছে!', { body: `${p.district} — মক্কার আজান বাজছে (${fmtTime12(pt.iftar)})` });
+        } catch (e) {}
+      }
+    }
+  }, 1000);
+}
+
+
 // Init on load
-window.addEventListener('DOMContentLoaded', async () => { await hydrateStateFromIDB(); renderApp(); setupDynamicPWA(); });
+window.addEventListener('DOMContentLoaded', async () => { await hydrateStateFromIDB(); renderApp(); setupDynamicPWA(); startPrayerClockTicker(); });
 </script>
 </body>
 </html>
