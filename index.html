@@ -1443,20 +1443,73 @@ function renderAmolSalat(log, sal) {
         </select>
         <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold">+ Add Prayer</button>
       </form>
-      <div class="space-y-2">
+      <div class="space-y-3">
         ${state.amol.extraPrayers.length === 0 ? `<p class="text-xs text-slate-500">এখনো কোনো অতিরিক্ত নামাজ প্ল্যান যোগ করা হয়নি।</p>` :
           state.amol.extraPrayers.map(ep => {
-            const done = (log.extraDone || []).includes(ep.id);
+            const doneToday = (log.extraDone || []).includes(ep.id);
+            const mLogs = (state.amol.logs && state.amol.logs[state.amol.activeMemberId]) || {};
+            const totalDays = parseExtraPlanDays(ep.duration);
+            const startStr = ep.startDate || state.amol.selectedDate || todayISO();
+            const isExpanded = (ep.expanded !== false);
+            const planDates = getExtraPlanDates(startStr, totalDays || 7);
+            const completedCount = planDates.filter(d => (mLogs[d.iso] && (mLogs[d.iso].extraDone || []).includes(ep.id))).length;
+            const pct = planDates.length > 0 ? Math.round((completedCount / planDates.length) * 100) : 0;
+            const endStr = totalDays ? planDates[planDates.length - 1].iso : 'চলমান';
+            const todayIso = todayISO();
+
             return `
-              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                <label class="flex items-center gap-2.5 cursor-pointer">
-                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleExtraPrayer('${ep.id}')" class="w-4 h-4 accent-emerald-700" />
-                  <div>
-                    <p class="text-sm font-bold ${done ? 'line-through text-emerald-700' : ''}">${esc(ep.name)}</p>
-                    <p class="text-[11px] text-slate-500">${esc(ep.duration)} • শুরু: ${ep.startDate}</p>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50/50 dark:bg-slate-900/40">
+                <div class="p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" ${doneToday ? 'checked' : ''} onchange="toggleExtraPrayer('${ep.id}')" class="w-4 h-4 accent-emerald-700" title="নির্বাচিত দিনের (${state.amol.selectedDate}) জন্য টিক দিন" />
+                    <div>
+                      <p class="text-sm font-bold ${doneToday ? 'line-through text-emerald-700 dark:text-emerald-400' : ''}">${esc(ep.name)}</p>
+                      <p class="text-[11px] text-slate-500">${esc(ep.duration)} • শুরু: ${startStr}${totalDays ? ` • শেষ: ${endStr}` : ''}</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${completedCount === planDates.length && totalDays ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'}">
+                      ${completedCount}/${planDates.length} দিন (${pct}%)
+                    </span>
+                    <button type="button" onclick="toggleExtraPlanExpand('${ep.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-[11px] font-semibold">
+                      ${isExpanded ? 'লুকান ▲' : 'দৈনিক তালিকা ▼'}
+                    </button>
+                    <button type="button" onclick="removeExtraPrayer('${ep.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg" title="প্ল্যান মুছুন"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                   </div>
-                </label>
-                <button onclick="removeExtraPrayer('${ep.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <div class="px-3.5 pb-2">
+                  <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-emerald-600 transition-all duration-300" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                ${isExpanded ? `
+                  <div class="px-3.5 pb-3.5 pt-1">
+                    <p class="text-[11px] text-slate-500 mb-2">${totalDays ? `মোট ${totalDays} দিনের দৈনিক উপস্থাপন — যেকোনো দিনে ক্লিক করে সম্পন্ন (✓) বা অসম্পন্ন করুন:` : 'চলমান প্ল্যান (শুরুর পর প্রথম ৭ দিন):'}</p>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 gap-2 ${planDates.length > 42 ? 'max-h-72 overflow-y-auto pr-1' : ''}">
+                      ${planDates.map(d => {
+                        const isDone = !!(mLogs[d.iso] && (mLogs[d.iso].extraDone || []).includes(ep.id));
+                        const isToday = d.iso === todayIso;
+                        const isSelected = d.iso === state.amol.selectedDate;
+                        return `
+                          <button type="button" onclick="toggleExtraPrayerOnDate('${ep.id}', '${d.iso}')"
+                            class="p-2 rounded-xl border text-center transition select-none ${isDone
+                              ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+                              : isToday
+                                ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 text-slate-900 dark:text-amber-100'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400'} ${isSelected ? 'ring-2 ring-emerald-400/70' : ''}"
+                            title="দিন ${d.dayNum} (${d.iso}) — ক্লিক করে টিক দিন">
+                            <div class="flex items-center justify-between text-[10px] font-bold ${isDone ? 'text-emerald-100' : 'text-slate-500'}">
+                              <span>দিন ${d.dayNum}</span>
+                              <span class="text-xs font-extrabold">${isDone ? '✓' : '○'}</span>
+                            </div>
+                            <p class="text-[11px] font-bold mt-0.5 leading-tight">${d.shortLabel}</p>
+                            ${isToday ? `<span class="inline-block mt-0.5 px-1 rounded text-[9px] font-bold ${isDone ? 'bg-white/20 text-white' : 'bg-amber-200 text-amber-900'}">আজ</span>` : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
@@ -3310,12 +3363,49 @@ function addExtraPrayer(e) {
   state.amol.extraPrayers.push({ id: uid('ep'), name: fd.get('name'), duration: fd.get('duration'), startDate: state.amol.selectedDate });
   saveState(); renderApp(); showToast('অতিরিক্ত নামাজ প্ল্যান যোগ হয়েছে');
 }
-function toggleExtraPrayer(id) {
-  const log = getAmolDayLog();
-  if (!log.extraDone) log.extraDone = [];
-  const i = log.extraDone.indexOf(id);
-  if (i >= 0) log.extraDone.splice(i, 1); else log.extraDone.push(id);
+function parseExtraPlanDays(duration) {
+  const m = String(duration || '').match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+function getExtraPlanDates(startStr, count) {
+  const parts = (startStr || todayISO()).split('-').map(Number);
+  const startDt = new Date(parts[0], parts[1] - 1, parts[2]);
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i);
+    const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    out.push({ dayNum: i + 1, iso, shortLabel: `${MONTHS[dt.getMonth()]} ${dt.getDate()}` });
+  }
+  return out;
+}
+function toggleExtraPlanExpand(id) {
+  const ep = state.amol.extraPrayers.find(x => x.id === id);
+  if (!ep) return;
+  ep.expanded = (ep.expanded === false) ? true : false;
   saveState(); renderApp();
+}
+function toggleExtraPrayerOnDate(id, dateStr) {
+  const mid = state.amol.activeMemberId;
+  if (!state.amol.logs[mid]) state.amol.logs[mid] = {};
+  if (!state.amol.logs[mid][dateStr]) {
+    state.amol.logs[mid][dateStr] = getAmolDayLog(dateStr);
+  }
+  const dayLog = state.amol.logs[mid][dateStr];
+  if (!dayLog.extraDone) dayLog.extraDone = [];
+  const i = dayLog.extraDone.indexOf(id);
+  const ep = state.amol.extraPrayers.find(x => x.id === id);
+  if (i >= 0) {
+    dayLog.extraDone.splice(i, 1);
+    showToast(`${dateStr}: অসম্পন্ন করা হয়েছে`);
+  } else {
+    dayLog.extraDone.push(id);
+    showToast(`${dateStr}: ${ep ? ep.name : 'সালাত প্ল্যান'} সম্পন্ন ✓`);
+  }
+  saveState(); renderApp();
+}
+function toggleExtraPrayer(id) {
+  toggleExtraPrayerOnDate(id, state.amol.selectedDate);
 }
 function removeExtraPrayer(id) { state.amol.extraPrayers = state.amol.extraPrayers.filter(x => x.id !== id); saveState(); renderApp(); }
 function setFastingType(type) { getAmolDayLog().fasting.type = type; saveState(); renderApp(); }
