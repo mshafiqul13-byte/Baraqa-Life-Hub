@@ -836,12 +836,18 @@ function calcSadaqahMonthlyCarry(year) {
 }
 
 function calcShonsharMonthStats(monthKey) {
+  const prevTxs = state.shonshar.transactions.filter(t => t.date.slice(0, 7) < monthKey);
+  const prevIncome = prevTxs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const prevExpense = prevTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const prevCarry = prevIncome - prevExpense;
+
   const txs = state.shonshar.transactions.filter(t => t.date.slice(0, 7) === monthKey);
   const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
   const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
-  const balance = income - expense;
-  const pct = income > 0 ? Math.min(999, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
-  return { income, expense, balance, pct, txs };
+  const totalIncome = prevCarry + income;
+  const balance = totalIncome - expense;
+  const pct = totalIncome > 0 ? Math.min(999, Math.round((expense / totalIncome) * 100)) : (expense > 0 ? 100 : 0);
+  return { prevCarry, income, totalIncome, expense, balance, pct, txs };
 }
 
 function calcShonsharWallets() {
@@ -2059,6 +2065,12 @@ function renderSadaqahDashboard() {
             <div class="p-2 rounded bg-slate-50 dark:bg-slate-800/60"><p class="text-slate-500">মাসিক ±</p><p class="font-bold">${formatBDT(netRow.net)}</p></div>
             <div class="p-2 rounded bg-emerald-50 dark:bg-emerald-950/40"><p class="text-slate-500">সমাপনী জের</p><p class="font-bold text-emerald-700 dark:text-emerald-400">${formatBDT(netRow.closing)}</p></div>
           </div>
+          <div class="mt-3 p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 text-center space-y-1">
+            <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">আগের জের + বর্তমান মাসের জমা</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${formatBDT(netRow.prevCarry)} + ${formatBDT(netRow.due)}</p>
+            <p class="text-emerald-600 dark:text-emerald-400 font-bold text-sm leading-none">↓</p>
+            <p class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-300">মোট ব্যালেন্স: ${formatBDT(netRow.prevCarry + netRow.due)}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -2386,8 +2398,12 @@ function renderShonsharDashboard() {
     <!-- 4 Summary Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
       <div class="card p-4 border-l-4 border-l-emerald-600">
-        <p class="text-xs text-slate-500">মোট আয় (জমা)</p>
-        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">${formatBDT(m.income)}</p>
+        <p class="text-xs text-slate-500 font-semibold">মোট আয়</p>
+        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">${formatBDT(m.totalIncome)}</p>
+        <div class="mt-1.5 pt-1.5 border-t border-slate-200 dark:border-slate-700/80 text-[10px] sm:text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+          <p class="text-slate-500 dark:text-slate-400">গত মাসের উদ্বৃত্ত + বর্তমান মাসের জমা</p>
+          <p class="font-bold text-emerald-700 dark:text-emerald-400">${formatBDT(m.prevCarry)} + ${formatBDT(m.income)}</p>
+        </div>
       </div>
       <div class="card p-4 border-l-4 border-l-rose-500">
         <p class="text-xs text-slate-500">মোট ব্যয় (খরচ)</p>
@@ -3536,15 +3552,26 @@ function toggleInstitutionMonth(instId, mk) {
   if (!inst.paid) inst.paid = {};
   const nowPaid = !inst.paid[mk];
   inst.paid[mk] = nowPaid;
-  if (nowPaid && state.sadaqah.autoDeductInst) {
+  const ref = `${instId}_${mk}`;
+  const amt = Number(inst.monthlyAmount || 0);
+  if (nowPaid) {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== ref);
     state.sadaqah.transactions.push({
-      id: uid('stx'), type: 'expense', amount: Number(inst.monthlyAmount), category: inst.category,
-      date: mk + '-01', month: mk, note: `প্রতিষ্ঠান: ${inst.name} (${mk})`, sourceRef: `${instId}_${mk}`
+      id: uid('stx'), type: 'expense', amount: amt, category: inst.category,
+      date: mk + '-01', month: mk, note: `প্রতিষ্ঠান: ${inst.name} (${mk})`, sourceRef: ref
     });
-  } else if (!nowPaid) {
-    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== `${instId}_${mk}`);
+    state.shonshar.transactions = state.shonshar.transactions.filter(t => t.sourceRef !== ref);
+    state.shonshar.transactions.push({
+      id: uid('shtx'), type: 'expense', amount: amt, category: 'দান / সাদাকাহ',
+      wallet: state.shonshar.wallets[0], date: mk + '-01',
+      note: `[সাদাকাহ] প্রতিষ্ঠান: ${inst.name} (${mk})`, sourceRef: ref
+    });
+  } else {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== ref);
+    state.shonshar.transactions = state.shonshar.transactions.filter(t => t.sourceRef !== ref);
   }
-  saveState(); renderApp(); showToast(nowPaid ? 'পেইড হিসেবে চিহ্নিত' : 'বাকি হিসেবে চিহ্নিত');
+  saveState(); renderApp();
+  showToast(nowPaid ? 'পেইড: সাদাকাহ ও সংসার খাতা উভয় ব্যালেন্স থেকে সমন্বিত হয়েছে' : 'বাকি হিসেবে চিহ্নিত ও এন্ট্রি সরানো হয়েছে');
 }
 function removeInstitution(id) { state.sadaqah.institutions = state.sadaqah.institutions.filter(i => i.id !== id); saveState(); renderApp(); }
 function setFridayAmount(v) { state.sadaqah.fridayAmount = Math.max(1, Number(v || 100)); saveState(); renderApp(); }
@@ -3552,15 +3579,26 @@ function setFridayFilter(f) { state.ui.sadaqahFridayFilter = f; saveState(); ren
 function toggleFridayPaid(dt) {
   const nowPaid = !state.sadaqah.fridaysPaid[dt];
   state.sadaqah.fridaysPaid[dt] = nowPaid;
-  if (nowPaid && state.sadaqah.autoDeductFriday) {
+  const ref = `fri_${dt}`;
+  const amt = Number(state.sadaqah.fridayAmount || 0);
+  if (nowPaid) {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== ref);
     state.sadaqah.transactions.push({
-      id: uid('stx'), type: 'expense', amount: Number(state.sadaqah.fridayAmount), category: state.sadaqah.fridayCategory,
-      date: dt, month: dt.slice(0, 7), note: `শুক্রবারের সাদাকা (${dt})`, sourceRef: `fri_${dt}`
+      id: uid('stx'), type: 'expense', amount: amt, category: state.sadaqah.fridayCategory,
+      date: dt, month: dt.slice(0, 7), note: `শুক্রবারের সাদাকা (${dt})`, sourceRef: ref
     });
-  } else if (!nowPaid) {
-    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== `fri_${dt}`);
+    state.shonshar.transactions = state.shonshar.transactions.filter(t => t.sourceRef !== ref);
+    state.shonshar.transactions.push({
+      id: uid('shtx'), type: 'expense', amount: amt, category: 'দান / সাদাকাহ',
+      wallet: state.shonshar.wallets[0], date: dt,
+      note: `[সাদাকাহ] শুক্রবারের সাদাকা (${dt})`, sourceRef: ref
+    });
+  } else {
+    state.sadaqah.transactions = state.sadaqah.transactions.filter(t => t.sourceRef !== ref);
+    state.shonshar.transactions = state.shonshar.transactions.filter(t => t.sourceRef !== ref);
   }
   saveState(); renderApp();
+  showToast(nowPaid ? 'পেইড: শুক্রবারের সাদাকা ও সংসার খাতা থেকে সমন্বিত হয়েছে' : 'অসম্পন্ন করা হয়েছে ও এন্ট্রি সরানো হয়েছে');
 }
 function addSadaqahCategory(e) {
   e.preventDefault();
@@ -3607,11 +3645,30 @@ function setShonsharFilter(k, v) { state.ui[k] = v; saveState(); renderApp(); }
 function addSavingsTx(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const savId = uid('sav');
+  const type = fd.get('type');
+  const amt = Number(fd.get('amount') || 0);
+  const cat = fd.get('category');
+  const date = fd.get('date');
+  const note = fd.get('note') || '';
   state.shonshar.savingsTx.push({
-    id: uid('sav'), type: fd.get('type'), amount: Number(fd.get('amount') || 0),
-    category: fd.get('category'), date: fd.get('date'), note: fd.get('note') || ''
+    id: savId, type, amount: amt, category: cat, date, note
   });
-  saveState(); renderApp(); showToast('সেভিংস এন্ট্রি সংরক্ষিত হয়েছে');
+  if (type === 'deposit' && amt > 0) {
+    state.shonshar.transactions.push({
+      id: uid('shtx'),
+      type: 'expense',
+      amount: amt,
+      category: 'সঞ্চয় / সেভিংস',
+      wallet: state.shonshar.wallets[0],
+      date,
+      note: `সেভিংস জমা: ${cat}${note ? ' - ' + note : ''}`,
+      sourceRef: savId
+    });
+    saveState(); renderApp(); showToast(`${formatBDT(amt)} সেভিংসে জমা ও মূল ব্যালেন্স থেকে ব্যয় হিসেবে সমন্বিত হয়েছে`);
+  } else {
+    saveState(); renderApp(); showToast('সেভিংস এন্ট্রি সংরক্ষিত হয়েছে');
+  }
 }
 function addShonsharDebt(e) {
   e.preventDefault();
